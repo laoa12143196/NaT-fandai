@@ -185,7 +185,7 @@ pub fn store_snapshot_with_catalog_and_states(
                     installed,
                     "community_wasm",
                     None,
-                    Some("Agent2API 社区"),
+                    Some("NaT反代 社区"),
                     false,
                     &mut store_items,
                 );

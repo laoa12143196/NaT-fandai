@@ -72,7 +72,7 @@ use crate::server::logging;
 pub(crate) fn run(store: &AccountStore) {
     import_legacy_auth_json(store);
     // 启动期数据迁移（一次读、一次写，见 store_admin::migrate_startup）：
-    //   ① 历史账号补 `provider: "workbuddy"`（Agent2API 惰性迁移，§3.2）
+    //   ① 历史账号补 `provider: "workbuddy"`（NaT反代 惰性迁移，§3.2）
     //   ② 优先级去重 —— 逐 provider 分组重编号，相对顺序保持不变
     //      （所以升级后实际转发顺序不变）
     //   ③ Cline 拆池改名（`provider: "cline"` + `pool` → cline-free / cline-pass）

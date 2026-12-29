@@ -1,6 +1,6 @@
 import { hasServerSettings } from './desktop-connection'
 /**
- * Agent2API · 设置页的**模型层**（桥类型 / 字段表 / 纯函数 / 页面文案）。
+ * NaT反代 · 设置页的**模型层**（桥类型 / 字段表 / 纯函数 / 页面文案）。
  *
  * 从 settings-page.tsx 拆出来：那一份「五个分类 + 十来个面板 + 一个确认框」的视图层装完
  * 已超过项目约定的单文件体量，而这一层的边界很清楚 —— 没有 JSX、没有状态。依赖单向

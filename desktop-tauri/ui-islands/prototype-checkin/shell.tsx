@@ -38,7 +38,7 @@ export default function Shell() {
       <aside className='proto-app-side'>
         <div className='proto-brand'>
           <img src='/assets/app-icon-192.png' alt='' />
-          <div><strong>Agent2API</strong><span>多提供商本地网关</span></div>
+          <div><strong>NaT反代</strong><span>多提供商本地网关</span></div>
         </div>
         <div className='proto-app-nav'>
           {APP_NAV.map(group => <div className='proto-nav-group' key={group.group}>
@@ -59,7 +59,7 @@ export default function Shell() {
 
       <div className='proto-main'>
         <header className='proto-topbar'>
-          <div className='proto-crumb'><span>Agent2API</span><b>/</b><strong>签到中心</strong></div>
+          <div className='proto-crumb'><span>NaT反代</span><b>/</b><strong>签到中心</strong></div>
           <div className='proto-top-actions'>
             <Badge variant='success' shape='tag'><BadgeDot />网关运行中</Badge>
             <Badge variant='outline' shape='tag'><BadgeDot />43 个账号可用</Badge>

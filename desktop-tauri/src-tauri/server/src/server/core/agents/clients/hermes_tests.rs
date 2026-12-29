@@ -28,10 +28,10 @@ display:
 ";
             std::fs::write(&config_path, original_yaml).unwrap();
 
-            // 1. Apply + set as default for Agent2API (OpenAI Chat -> chat_completions)
+            // 1. Apply + set as default for NaT反代 (OpenAI Chat -> chat_completions)
             let mut p1 = Profile::new(
                 "hermes-a2a",
-                "Agent2API",
+                "NaT反代",
                 "openai_chat",
                 "http://127.0.0.1:3065/v1",
             );

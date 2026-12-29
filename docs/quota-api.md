@@ -1,6 +1,6 @@
 # Read-only provider quota API
 
-`GET /v1/quota` exposes provider-level summaries of usage snapshots that Agent2API has already collected. It never refreshes accounts or queries an upstream balance service.
+`GET /v1/quota` exposes provider-level summaries of usage snapshots that NaT反代 has already collected. It never refreshes accounts or queries an upstream balance service.
 
 ## Enable access
 

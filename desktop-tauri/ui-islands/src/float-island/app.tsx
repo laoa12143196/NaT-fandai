@@ -500,7 +500,7 @@ export function FloatIslandApp() {
                 <span className={`fi-dot ${online ? 'is-online' : 'is-offline'}`} />
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    Agent2API
+                    NaT反代
                   </div>
                   <div style={{ fontSize: 10.5, color: 'var(--isl-text-3)' }}>
                     {online

@@ -585,7 +585,7 @@ export function DesktopServers() {
           {!state.servers.length && (
             <Empty className='rounded-md border border-dashed border-border py-5'>
               <EmptyTitle>{t('还没有添加远端服务器')}</EmptyTitle>
-              <EmptyDescription>{t('添加 NAS、Docker 或其他主机上的 Agent2API 地址。')}</EmptyDescription>
+              <EmptyDescription>{t('添加 NAS、Docker 或其他主机上的 NaT反代 地址。')}</EmptyDescription>
             </Empty>
           )}
         </CardContent>

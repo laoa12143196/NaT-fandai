@@ -45,7 +45,7 @@ export function ScriptPluginInstallNotice({ open, updating = false, source, vers
         </div>
         <Alert variant='warning'>{t('脚本不是安全沙箱，可以访问网关所在电脑的文件和网络。不要安装来历不明的插件。')}</Alert>
         <div className='space-y-1.5 rounded-md border border-hairline bg-surface-inset px-3.5 py-3'>
-          <p className='m-0 font-medium text-foreground'>{t('Magpie 官方和社区插件均通过兼容方式接入 Agent2API，不保证 100% 可用。')}</p>
+          <p className='m-0 font-medium text-foreground'>{t('Magpie 官方和社区插件均通过兼容方式接入 NaT反代，不保证 100% 可用。')}</p>
           <p className='m-0'>{t('登录、模型调用、模型列表、余额查询和签到等功能，可能因插件实现或上游变化而不可用。')}</p>
           <p className='m-0'>{t('签到及附带任务默认允许，实际执行遵循签到中心的开关和计划。')}</p>
           <p className='m-0 text-muted-foreground'>{t('部分插件的附带任务可能消耗额度、发送对话或创建及解散群聊。')}</p>

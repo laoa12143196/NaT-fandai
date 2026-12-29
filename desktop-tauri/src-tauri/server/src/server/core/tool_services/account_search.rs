@@ -619,7 +619,7 @@ pub async fn test_provider(store: &AccountStore, provider: &str, key_id: Option<
     let result = match prepare(store, provider, &entry).await {
         Ok(source) => source.search(
             store,
-            "Agent2API connectivity check",
+            "NaT反代 connectivity check",
             timeout,
             Some(5),
             LongQueryPolicy::Truncate,

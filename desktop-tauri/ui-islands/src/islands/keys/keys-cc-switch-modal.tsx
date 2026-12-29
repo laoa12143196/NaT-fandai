@@ -73,7 +73,7 @@ function buildCcSwitchDeepLink(options: {
   const params = new URLSearchParams()
   params.set('resource', 'provider')
   params.set('app', options.app)
-  params.set('name', options.name.trim() || 'Agent2API')
+  params.set('name', options.name.trim() || 'NaT反代')
   if (options.endpoint.trim()) {
     params.set('endpoint', options.endpoint.trim().replace(/\/+$/, ''))
   }
@@ -208,7 +208,7 @@ export function CcSwitchModal({
   const [baseOrigin, setBaseOrigin] = React.useState('http://127.0.0.1:3065')
   const [name, setName] = React.useState(() => {
     const keyName = (entry.name || '').trim()
-    return keyName ? `Agent2API · ${keyName}` : 'Agent2API'
+    return keyName ? `NaT反代 · ${keyName}` : 'NaT反代'
   })
   const [endpoint, setEndpoint] = React.useState('http://127.0.0.1:3065')
   const [endpointDirty, setEndpointDirty] = React.useState(false)
@@ -377,7 +377,7 @@ export function CcSwitchModal({
                 id='ccsw-name'
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder='Agent2API'
+                placeholder='NaT反代'
               />
             </div>
 

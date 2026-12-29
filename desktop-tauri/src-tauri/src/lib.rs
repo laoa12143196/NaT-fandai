@@ -89,9 +89,9 @@ pub const MAIN_WINDOW_LABEL: &str = "main";
 /// 判据取 `debug_assertions`，与下面「开发态不做安装迁移 / 自启刷新」同一个口径。
 pub fn app_title() -> &'static str {
     if cfg!(debug_assertions) {
-        "[Dev]Agent2API·多提供商本地网关"
+        "[Dev]NaT反代·多提供商本地网关"
     } else {
-        "Agent2API · 多提供商本地网关"
+        "NaT反代 · 多提供商本地网关"
     }
 }
 
@@ -123,7 +123,7 @@ const FORCE_EXIT_AFTER: std::time::Duration = std::time::Duration::from_secs(300
 fn report_startup_failure(app: &tauri::AppHandle, error: &str) {
     // 控制台诊断保持原有语言和内容；只有面向用户的原生对话框参与本地化。
     let log_message = format!(
-        "Agent2API 启动已中止：{error}\n\n\
+        "NaT反代 启动已中止：{error}\n\n\
          本次未改动、未删除任何旧数据，也未创建新配置目录。\
          排除原因（磁盘空间、文件占用、权限）后重新打开本程序即可自动重试迁移。"
     );

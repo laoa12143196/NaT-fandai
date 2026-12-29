@@ -554,7 +554,7 @@ export function ProfileDialog({ client, profile, creating, onClose }: {
                         value={draft.name}
                         disabled={busy}
                         autoComplete='off'
-                        placeholder={client.supportsGateway ? 'Agent2API' : t('填写配置名称')}
+                        placeholder={client.supportsGateway ? 'NaT反代' : t('填写配置名称')}
                         onChange={e => update({ name: e.currentTarget.value })}
                       />
                     </Field>

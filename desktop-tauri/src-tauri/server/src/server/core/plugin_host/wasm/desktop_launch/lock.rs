@@ -40,7 +40,7 @@ pub fn isolated_lock(profile_root: &Path) -> Result<ClientLock, String> {
 fn acquire_lock_keys(keys: &[String]) -> Result<ClientLock, String> {
     #[cfg(windows)]
     let directory = std::env::var_os("LOCALAPPDATA").map(std::path::PathBuf::from)
-        .ok_or("当前用户的客户端占位目录不可用")?.join("Agent2API/desktop-client-locks");
+        .ok_or("当前用户的客户端占位目录不可用")?.join("NaT反代/desktop-client-locks");
     #[cfg(not(windows))]
     let directory = crate::paths::config_dir().join("desktop-client-locks");
     super::paths::checked(&directory, true)?;

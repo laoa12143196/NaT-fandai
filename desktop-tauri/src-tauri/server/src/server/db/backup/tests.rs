@@ -155,7 +155,7 @@ fn invalid_sql_and_newer_backups_cannot_replace_the_database() {
             let escape = home.join("outside.db");
             let escaped = escape.to_string_lossy().replace('\'', "''");
             let cases = [
-                "not an Agent2API backup".to_string(),
+                "not an NaT反代 backup".to_string(),
                 format!("{BACKUP_SQL_HEADER}\nCREATE TABLE kv (key TEXT, value TEXT);"),
                 format!("{BACKUP_SQL_HEADER}\nBEGIN; CREATE TABLE kv (key TEXT, value TEXT);"),
                 format!(

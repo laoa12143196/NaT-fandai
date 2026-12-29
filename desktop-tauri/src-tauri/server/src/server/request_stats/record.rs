@@ -534,7 +534,7 @@ pub struct NewRequestEntry {
     /// 上游按请求上报的积分消耗（可空：`None` = 没上报，不是 0；见
     /// `RequestEntry::credit`）
     pub credit: Option<f64>,
-    /// 实际承载本次请求的 provider id（Agent2API 改造 W2b-T3 新增填入，
+    /// 实际承载本次请求的 provider id（NaT反代 改造 W2b-T3 新增填入，
     /// W4 接上持久化：见 `normalize` 末尾的透传）。
     ///
     /// `None` = 一次都没发出去就失败了（请求体非法 / 模型不存在 / 无可用账号），

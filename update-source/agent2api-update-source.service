@@ -1,0 +1,31 @@
+[Unit]
+Description=NaT反代 self-hosted update source
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agent2api-update
+Group=agent2api-update
+WorkingDirectory=/opt/agent2api-update-source
+EnvironmentFile=/etc/agent2api-update-source.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/agent2api-update-source/server.mjs
+Restart=on-failure
+RestartSec=3
+
+# 数据目录需要在首次启动前创建并归该用户所有：
+#   install -d -o agent2api-update -g agent2api-update /var/lib/agent2api-update-source
+# 若使用其它数据目录，请同时修改下方的 ReadWritePaths。
+ReadWritePaths=/var/lib/agent2api-update-source
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

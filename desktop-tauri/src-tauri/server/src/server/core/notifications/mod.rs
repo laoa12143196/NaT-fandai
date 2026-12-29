@@ -21,7 +21,7 @@ const SCOPE: SecretScope = SecretScope::PanelCaptcha;
 
 pub const DEFAULT_TELEGRAM_API_BASE: &str = "https://api.telegram.org";
 pub const DEFAULT_BARK_SERVER_URL: &str = "https://api.day.app";
-pub const DEFAULT_BARK_GROUP: &str = "Agent2API";
+pub const DEFAULT_BARK_GROUP: &str = "NaT反代";
 
 #[derive(Clone, Debug, Default)]
 pub struct EventSwitches {

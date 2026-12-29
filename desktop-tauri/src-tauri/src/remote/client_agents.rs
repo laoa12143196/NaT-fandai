@@ -683,7 +683,7 @@ mod tests {
         assert!(looks_like_not_found("Not found: GET /api/tools/custom-mcps/foo/install-spec"));
         assert!(looks_like_not_found("not found: GET /api/tools/custom-skills/bar/package"));
         assert!(looks_like_not_found("HTTP 404"));
-        assert!(looks_like_not_found("服务器未返回 Agent2API 数据（HTTP 404 Not Found）"));
+        assert!(looks_like_not_found("服务器未返回 NaT反代 数据（HTTP 404 Not Found）"));
         assert!(looks_like_not_found("Not Found"));
         assert!(looks_like_not_found("接口不存在"));
 

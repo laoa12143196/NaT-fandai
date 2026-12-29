@@ -20,7 +20,7 @@ pub fn ensure_script() -> Result<PathBuf, String> {
         if bytes == SCRIPT.as_bytes() {
             return Ok(path);
         }
-        if !bytes.starts_with(b"// Agent2API MCP Streamable HTTP bridge") {
+        if !bytes.starts_with(b"// NaT反代 MCP Streamable HTTP bridge") {
             return Err("HTTP MCP 桥接脚本路径已有其他文件，未覆盖".into());
         }
     }

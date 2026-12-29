@@ -422,7 +422,7 @@ mod tests {
         };
         let mut stale_profile = Profile::new(
             "agent2api-main",
-            "Agent2API",
+            "NaT反代",
             "responses",
             "http://127.0.0.1:3065/v1",
         );
@@ -517,7 +517,7 @@ mod tests {
     #[test]
     fn edit_preserves_explicit_context_override_while_still_healing_reasoning_levels() {
         let def = registry::find("codex").expect("codex def");
-        let mut old = Profile::new("p1", "Agent2API", "responses", "http://127.0.0.1:3065/v1");
+        let mut old = Profile::new("p1", "NaT反代", "responses", "http://127.0.0.1:3065/v1");
         old.kind = "gateway".into();
         old.model = "gpt-6.3-astra".into();
         old.models = vec![Model {

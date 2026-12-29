@@ -41,7 +41,7 @@ use temp::TempRestoreDb;
 
 /// 导出文件的第一行。导入端只认带这个前缀的文件 —— 用户的其它 SQL
 /// （手写、别处导出）即便语法正确也拒绝，避免「恢复成了半份陌生数据」。
-pub const BACKUP_SQL_HEADER: &str = "-- Agent2API SQLite 导出";
+pub const BACKUP_SQL_HEADER: &str = "-- NaT反代 SQLite 导出";
 
 /// 文件头里记录「导出时账号加密密钥指纹」的注释行前缀（值在冒号之后）。
 /// 放在 `BACKUP_SQL_HEADER` 之后，是**注释行**，不影响「以头部前缀开头」的判定。

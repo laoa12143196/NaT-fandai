@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
   <key>NSLocalNetworkUsageDescription</key>
-  <string>Agent2API 需要访问局域网中的服务和其他 Agent2API 节点。</string>
+  <string>NaT反代 需要访问局域网中的服务和其他 NaT反代 节点。</string>
 </dict>
 </plist>

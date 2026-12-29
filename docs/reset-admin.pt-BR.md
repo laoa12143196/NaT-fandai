@@ -23,7 +23,7 @@ modo WAL; gravar enquanto ele está em execução pode ser sobrescrito ou bloque
 | --- | --- |
 | Desktop Windows | Clique com o botão direito no ícone da bandeja → **Sair** (fechar a janela não basta: por padrão ela vai para a bandeja e o processo continua) |
 | Desktop macOS / Linux | Ícone da bandeja / barra de menus → **Sair** (no macOS, `Cmd+Q` e confirme que o ícone desapareceu) |
-| Servidor Windows | PowerShell como administrador: `Stop-Service Agent2API` |
+| Servidor Windows | PowerShell como administrador: `Stop-Service NaT反代` |
 | Servidor Linux | `sudo systemctl stop agent2api` |
 | Docker | No diretório do compose: `docker compose stop` |
 

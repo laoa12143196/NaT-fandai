@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaT反代 更新源 · 发布后台</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8884; --muted: #888; --accent: #2563eb; --danger: #dc2626; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.6 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; background: Canvas; color: CanvasText; }
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    section { border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 16px 0; }
+    label { display: block; margin: 10px 0 4px; color: var(--muted); }
+    input, textarea, button { font: inherit; }
+    input[type=text], input[type=password], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
+    textarea { min-height: 96px; resize: vertical; }
+    button { padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.danger { color: var(--danger); }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .release { border-top: 1px solid var(--line); padding: 14px 0; }
+    .release:first-child { border-top: 0; }
+    .tag { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 600; }
+    .badge { display: inline-block; padding: 0 8px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; margin-left: 6px; }
+    .badge.draft { color: #b45309; border-color: #b45309; }
+    .badge.published { color: #15803d; border-color: #15803d; }
+    .muted { color: var(--muted); }
+    .files { margin: 8px 0; padding-left: 18px; }
+    .files a { color: var(--accent); word-break: break-all; }
+    pre#log { white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 6px; margin: 12px 0 0; }
+    progress { width: 100%; height: 8px; }
+    code { word-break: break-all; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>NaT反代 更新源</h1>
+  <p class="sub">上传全量安装包 → 发布版本 → 客户端即可在「软件更新」中看到升级提示。</p>
+
+  <section>
+    <h2>管理令牌</h2>
+    <div class="row">
+      <input id="token" type="password" placeholder="UPDATE_SOURCE_TOKEN" autocomplete="off" style="flex:1;min-width:220px">
+      <button id="save-token">保存并读取</button>
+      <span id="conn" class="muted"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>上传并发布新版本</h2>
+    <div class="grid2">
+      <div>
+        <label for="version">版本号（必填，如 3.7.0 或 3.7.0-beta.1）</label>
+        <input id="version" type="text" placeholder="3.7.0" autocomplete="off">
+      </div>
+      <div>
+        <label for="name">版本名称（可选）</label>
+        <input id="name" type="text" placeholder="留空使用版本号" autocomplete="off">
+      </div>
+    </div>
+    <label for="notes">更新说明（支持 Markdown，会显示在客户端更新弹窗）</label>
+    <textarea id="notes" placeholder="## 核心更新&#10;&#10;1. 新增：...&#10;2. 修复：..."></textarea>
+    <label for="files">选择本次版本的全量包（可多选：桌面安装包 / APK / IPA / 服务端 tar.gz）</label>
+    <input id="files" type="file" multiple>
+    <div class="row" style="margin-top:14px">
+      <button id="publish" class="primary">上传并发布</button>
+      <span class="muted">文件按原始文件名保存；同一草稿版本可多次补传。</span>
+    </div>
+    <progress id="progress" max="100" value="0" hidden></progress>
+    <pre id="log" hidden></pre>
+  </section>
+
+  <section>
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">版本列表</h2>
+      <button id="refresh">刷新</button>
+    </div>
+    <div id="releases"></div>
+  </section>
+
+  <section>
+    <h2>强制更新策略（可选）</h2>
+    <p class="muted">最低版本以下的客户端会被要求先升级；留空表示不强制。修改后点击保存。</p>
+    <div class="grid2">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:14px">正式版</h3>
+        <label>最低版本 minimumVersion</label><input id="stable-min" type="text" placeholder="3.7.0">
+        <label>目标版本 targetVersion</label><input id="stable-target" type="text" placeholder="3.7.0">
+        <label>提示文案 message</label><input id="stable-msg" type="text">
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:14px">beta 版</h3>
+        <label>最低版本 minimumVersion</label><input id="beta-min" type="text" placeholder="3.7.0-beta.1">
+        <label>目标版本 targetVersion</label><input id="beta-target" type="text" placeholder="3.7.0-beta.1">
+        <label>提示文案 message</label><input id="beta-msg" type="text">
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px"><button id="save-force">保存强制更新策略</button></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const tokenInput = $('token');
+tokenInput.value = sessionStorage.getItem('updateSourceToken') || '';
+
+function token() { return tokenInput.value.trim(); }
+async function api(path, options = {}) {
+  const headers = Object.assign({}, options.headers || {}, { 'X-Update-Token': token() });
+  if (options.body && !(options.body instanceof File) && typeof options.body !== 'string') {
+    headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify(options.body);
+  }
+  const response = await fetch(path, { ...options, headers });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+  if (!response.ok) throw new Error((data && data.error) || `HTTP ${response.status}`);
+  return data;
+}
+function logLine(text) {
+  const log = $('log');
+  log.hidden = false;
+  log.textContent += `${new Date().toLocaleTimeString()}  ${text}\n`;
+  log.scrollTop = log.scrollHeight;
+}
+function formatSize(size) {
+  if (!Number.isFinite(size)) return '';
+  if (size >= 1024 * 1024) return `${(size / 1024 / 1024).toFixed(1)} MB`;
+  if (size >= 1024) return `${(size / 1024).toFixed(1)} KB`;
+  return `${size} B`;
+}
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function uploadFile(tag, file) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', `/api/admin/releases/${encodeURIComponent(tag)}/assets/${encodeURIComponent(file.name)}`);
+    xhr.setRequestHeader('X-Update-Token', token());
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        $('progress').hidden = false;
+        $('progress').value = Math.round((event.loaded / event.total) * 100);
+        logLine(`上传 ${file.name}：${Math.round((event.loaded / event.total) * 100)}%`);
+      }
+    };
+    xhr.onload = () => {
+      let data = null;
+      try { data = JSON.parse(xhr.responseText || 'null'); } catch { data = null; }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+      else reject(new Error((data && data.error) || `上传失败 HTTP ${xhr.status}`));
+    };
+    xhr.onerror = () => reject(new Error(`上传 ${file.name} 失败：网络错误`));
+    xhr.send(file);
+  });
+}
+
+async function loadReleases() {
+  const data = await api('/api/admin/releases');
+  $('conn').textContent = `已连接 · ${data.repository}`;
+  const root = $('releases');
+  if (!data.releases.length) {
+    root.innerHTML = '<p class="muted">还没有版本。</p>';
+    return;
+  }
+  root.innerHTML = data.releases.map((release) => {
+    const state = release.draft
+      ? '<span class="badge draft">草稿</span>'
+      : '<span class="badge published">已发布</span>';
+    const assets = release.assets.length
+      ? `<ul class="files">${release.assets.map((a) => `<li><a href="${escapeHtml(a.url)}" target="_blank" rel="noreferrer">${escapeHtml(a.name)}</a> <span class="muted">${formatSize(a.size)} · sha256 ${escapeHtml(a.sha256.slice(0, 12))}…</span></li>`).join('')}</ul>`
+      : '<p class="muted">尚未上传安装包。</p>';
+    const notes = release.notes ? `<div class="muted" style="white-space:pre-wrap">${escapeHtml(release.notes.slice(0, 500))}${release.notes.length > 500 ? '…' : ''}</div>` : '';
+    const actions = release.draft
+      ? `<button data-action="publish" data-tag="${escapeHtml(release.tag)}">发布</button> <button class="danger" data-action="delete" data-tag="${escapeHtml(release.tag)}">删除</button>`
+      : `<button data-action="unpublish" data-tag="${escapeHtml(release.tag)}">撤回为草稿</button>`;
+    return `<div class="release">
+      <div><span class="tag">${escapeHtml(release.tag)}</span>${state} <span class="muted">${escapeHtml(release.name || '')}</span></div>
+      <div class="muted">创建：${escapeHtml(release.createdAt || '')}${release.publishedAt ? ` · 发布：${escapeHtml(release.publishedAt)}` : ''}</div>
+      ${assets}${notes}
+      <div class="row" style="margin-top:8px">${actions}</div>
+    </div>`;
+  }).join('');
+}
+
+async function loadApp() {
+  const data = await api('/api/admin/app');
+  const force = data.app.forceUpdate || {};
+  for (const channel of ['stable', 'beta']) {
+    const rule = force[channel] || {};
+    $(`${channel}-min`).value = rule.minimumVersion || '';
+    $(`${channel}-target`).value = rule.targetVersion || '';
+    $(`${channel}-msg`).value = rule.message || '';
+  }
+}
+
+async function refreshAll() {
+  if (!token()) { $('conn').textContent = '请输入管理令牌'; return; }
+  try {
+    await loadReleases();
+    await loadApp();
+  } catch (error) {
+    $('conn').textContent = `读取失败：${error.message}`;
+  }
+}
+
+$('save-token').addEventListener('click', () => {
+  sessionStorage.setItem('updateSourceToken', token());
+  refreshAll();
+});
+$('refresh').addEventListener('click', refreshAll);
+
+$('publish').addEventListener('click', async () => {
+  const button = $('publish');
+  const version = $('version').value.trim();
+  const files = Array.from($('files').files || []);
+  if (!version) { alert('请填写版本号'); return; }
+  if (!files.length) { alert('请选择至少一个安装包'); return; }
+  button.disabled = true;
+  $('log').hidden = false;
+  $('log').textContent = '';
+  try {
+    const release = await api('/api/admin/releases', {
+      method: 'POST',
+      body: { version, name: $('name').value.trim(), notes: $('notes').value },
+    });
+    logLine(`已创建草稿 ${release.tag}`);
+    for (const file of files) {
+      logLine(`开始上传 ${file.name}（${formatSize(file.size)}）`);
+      const result = await uploadFile(release.tag, file);
+      logLine(`上传完成 ${file.name} · sha256 ${result.assets.find((a) => a.name === file.name)?.sha256 || ''}`);
+    }
+    await api(`/api/admin/releases/${encodeURIComponent(release.tag)}/publish`, { method: 'POST' });
+    logLine(`已发布 ${release.tag}，客户端下一次检查即可看到更新。`);
+    $('version').value = '';
+    $('name').value = '';
+    $('notes').value = '';
+    $('files').value = '';
+    await refreshAll();
+  } catch (error) {
+    logLine(`失败：${error.message}（未完成的版本保留在草稿中，可在下方继续处理）`);
+    await loadReleases().catch(() => {});
+  } finally {
+    button.disabled = false;
+    $('progress').hidden = true;
+    $('progress').value = 0;
+  }
+});
+
+$('releases').addEventListener('click', async (event) => {
+  const target = event.target.closest('button[data-action]');
+  if (!target) return;
+  const { action, tag } = target.dataset;
+  try {
+    if (action === 'publish') {
+      await api(`/api/admin/releases/${encodeURIComponent(tag)}/publish`, { method: 'POST' });
+    } else if (action === 'unpublish') {
+      await api(`/api/admin/releases/${encodeURIComponent(tag)}/unpublish`, { method: 'POST' });
+    } else if (action === 'delete') {
+      if (!confirm(`确定删除草稿 ${tag} 及其已上传的文件？`)) return;
+      await api(`/api/admin/releases/${encodeURIComponent(tag)}`, { method: 'DELETE' });
+    }
+    await loadReleases();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+$('save-force').addEventListener('click', async () => {
+  const read = (channel) => {
+    const rule = {};
+    const min = $(`${channel}-min`).value.trim();
+    const target = $(`${channel}-target`).value.trim();
+    const message = $(`${channel}-msg`).value.trim();
+    if (min) rule.minimumVersion = min;
+    if (target) rule.targetVersion = target;
+    if (message) rule.message = message;
+    return rule;
+  };
+  try {
+    await api('/api/admin/app', {
+      method: 'PUT',
+      body: { forceUpdate: { stable: read('stable'), beta: read('beta') } },
+    });
+    alert('强制更新策略已保存');
+    await loadApp();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+if (token()) refreshAll();
+</script>
+</body>
+</html>

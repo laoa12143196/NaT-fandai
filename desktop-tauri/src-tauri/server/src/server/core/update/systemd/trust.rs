@@ -36,8 +36,22 @@ async fn fetch(tag: &str) -> Result<VerifiedRelease, UpdateError> {
         .redirect(reqwest::redirect::Policy::none())
         .user_agent("agent2api-service-updater")
         .build().map_err(|error| UpdateError::new(error.to_string()))?;
-    let fallback_index_url = format!("{}/app.json", website::API_BASE);
-    let index_bytes = get_with_fallback(&client, website::CDN_APP_INDEX_URL, &fallback_index_url, 64 * 1024).await?;
+    let custom = website::custom_source_configured();
+    let custom_base = if custom {
+        Some(website::custom_source_base().ok_or_else(|| {
+            UpdateError::new(
+                "自建更新源地址无效：AGENT2API_UPDATE_SOURCE_URL 必须是无查询串的 https 地址（本机回环可用 http）",
+            )
+        })?)
+    } else {
+        None
+    };
+    let index_bytes = if let Some(base) = &custom_base {
+        get(&client, &format!("{base}/app.json"), 64 * 1024).await?
+    } else {
+        let fallback_index_url = format!("{}/app.json", website::API_BASE);
+        get_with_fallback(&client, website::CDN_APP_INDEX_URL, &fallback_index_url, 64 * 1024).await?
+    };
     let index: Value = serde_json::from_slice(&index_bytes)
         .map_err(|_| UpdateError::new("官网更新索引格式异常"))?;
     if index["schema"] != 1 { return Err(UpdateError::new("官网更新索引版本不受支持")); }
@@ -46,7 +60,11 @@ async fn fetch(tag: &str) -> Result<VerifiedRelease, UpdateError> {
     if !valid_repo(repository) { return Err(UpdateError::new("官网更新索引的仓库标识无效")); }
     let expected_tag = format!("v{tag}");
     let mut matched_release: Option<Value> = None;
-    if let Ok(feed_bytes) = get(&client, website::CDN_RELEASES_URL, 4 * 1024 * 1024).await {
+    let feed_url = match &custom_base {
+        Some(base) => format!("{base}/releases.json"),
+        None => website::CDN_RELEASES_URL.to_string(),
+    };
+    if let Ok(feed_bytes) = get(&client, &feed_url, 4 * 1024 * 1024).await {
         if let Ok(feed) = serde_json::from_slice::<Value>(&feed_bytes) {
             if feed["repository"].as_str() == Some(repository) {
                 matched_release = feed["releases"]
@@ -63,6 +81,9 @@ async fn fetch(tag: &str) -> Result<VerifiedRelease, UpdateError> {
     let release = match matched_release {
         Some(release) => release,
         None => {
+            if custom {
+                return Err(UpdateError::new("自建更新源中未找到待安装版本，现有程序未修改"));
+            }
             let url = format!("{}/repos/{repository}/releases/tags/v{tag}", website::API_BASE);
             serde_json::from_slice(&get(&client, &url, 2 * 1024 * 1024).await?)
                 .map_err(|_| UpdateError::new("官网发布信息格式异常"))?

@@ -162,7 +162,7 @@ export function ServerSetupView() {
         <div style={{ margin: 'auto 0', width: '100%' }}>
           <DashboardCard
             icon='server'
-            title='连接到 Agent2API 网关'
+            title='连接到 NaT反代 网关'
             subtitle='输入运行在电脑或服务器上的网关地址即可开始管理'
           >
             <input

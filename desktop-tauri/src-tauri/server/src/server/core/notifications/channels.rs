@@ -50,8 +50,8 @@ pub async fn send_test(payload: &Map<String, Value>) -> Result<&'static str, (i3
     if !draft.is_empty() {
         apply_patch(&mut settings, &draft).map_err(|msg| (400, msg))?;
     }
-    let title = "Agent2API 通知测试";
-    let body = "这是一条来自 Agent2API 的测试通知，当前通道配置正常。";
+    let title = "NaT反代 通知测试";
+    let body = "这是一条来自 NaT反代 的测试通知，当前通道配置正常。";
     let data = json!({
         "test": true,
         "channel": channel,
@@ -97,7 +97,7 @@ pub async fn send_webhook(
         "body": body,
         "event": event,
         "timestamp": logging::now_ms(),
-        "source": "Agent2API",
+        "source": "NaT反代",
         "data": data,
     });
     let mut req = client

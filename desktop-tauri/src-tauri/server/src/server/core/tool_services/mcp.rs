@@ -61,7 +61,7 @@ pub fn web_search_spec() -> McpSpec {
             "title": "Web Search",
             "version": super::WEB_SEARCH_VERSION,
         }),
-        instructions: "Batched web search and page fetching. Upstream providers are chosen by the Agent2API administrator; callers only pass queries or urls.",
+        instructions: "Batched web search and page fetching. Upstream providers are chosen by the NaT反代 administrator; callers only pass queries or urls.",
         tools: vec![
             json!({
                 "name": "web_search",
@@ -118,7 +118,7 @@ pub fn vision_spec() -> McpSpec {
             "title": "Vision Analysis",
             "version": super::VISION_VERSION,
         }),
-        instructions: "Analyze images with a vision model selected by the Agent2API administrator. Pass image URLs or data URIs together with a prompt; the model reply is returned as text.",
+        instructions: "Analyze images with a vision model selected by the NaT反代 administrator. Pass image URLs or data URIs together with a prompt; the model reply is returned as text.",
         tools: vec![json!({
             "name": "image_analyze",
             "title": "Image analysis",

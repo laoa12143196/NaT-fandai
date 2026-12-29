@@ -20,7 +20,7 @@
 | --- | --- |
 | Windows 桌面端 | 托盤圖示右鍵 → **結束**（只關視窗不夠：預設是關到托盤，行程還在） |
 | macOS / Linux 桌面端 | 托盤 / 選單列圖示 → **結束**（macOS 也可 `Cmd+Q` 之後確認托盤圖示已消失） |
-| Windows 服務端 | 管理員 PowerShell：`Stop-Service Agent2API` |
+| Windows 服務端 | 管理員 PowerShell：`Stop-Service NaT反代` |
 | Linux 服務端 | `sudo systemctl stop agent2api` |
 | Docker | 在 compose 目錄執行 `docker compose stop` |
 

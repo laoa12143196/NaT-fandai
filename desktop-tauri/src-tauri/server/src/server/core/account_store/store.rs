@@ -455,7 +455,7 @@ impl AccountStore {
         self.get_current_entry()
     }
 
-    /// 指定 provider 的「当前账号」凭证与会话（Agent2API W2b-T3）。
+    /// 指定 provider 的「当前账号」凭证与会话（NaT反代 W2b-T3）。
     ///
     /// 判据与 `pick_current_for_provider` 逐条相同（启用 + 有凭证 + 按 (优先级, 加入时间)
     /// 取队首），只是先在**该 provider 的账号组**里缩一遍。转发层逐家尝试时用它拿

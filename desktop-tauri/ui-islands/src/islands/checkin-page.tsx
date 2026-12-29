@@ -17,7 +17,7 @@ import { loadVoucher } from './checkin-voucher-store'
 import { pluginTaskRunning } from '../../../ui-shared/plugin-task-types'
 
 /**
- * Agent2API · 签到中心（页面岛）。
+ * NaT反代 · 签到中心（页面岛）。
  *
  * ── 这一页为什么在网关里，而不是插件里 ──────────────────────
  * 它原先由插件包出 HTML/CSS/JS，网关用 iframe 托管。那条路的代价是**两个前端**：

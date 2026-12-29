@@ -1,8 +1,8 @@
 [package]
 name = "workbuddy-proxy-desktop"
 version = "3.7.8"
-description = "Agent2API 桌面端 — AI 路由网关与 Agent 客户端接管"
-authors = ["Agent2API"]
+description = "NaT反代 桌面端 — AI 路由网关与 Agent 客户端接管"
+authors = ["NaT反代"]
 edition = "2021"
 # MSRV 由 tauri-plugin-single-instance 2.5+ 决定（声明值为 1.90；此前由 rusqlite 0.40 决定为 1.88）。
 # 本机工具链是 1.95，能编；但声明值必须与实际要求一致 —— 声明过低

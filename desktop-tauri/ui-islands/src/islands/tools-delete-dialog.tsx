@@ -78,7 +78,7 @@ export function ToolDeleteDialog({
       </DialogHeader>
       <DialogBody className='flex flex-col gap-3'>
         <p className='text-sm'>
-          {t('确定要删除「{name}」吗？删除后将从 Agent2API 列表中移除且无法撤销。', { name: label })}
+          {t('确定要删除「{name}」吗？删除后将从 NaT反代 列表中移除且无法撤销。', { name: label })}
         </p>
         {desktop && installedCount > 0 && <label className='flex cursor-pointer items-start gap-2 rounded-md border border-border p-2.5 text-xs'>
           <Checkbox checked={alsoUninstall} onCheckedChange={checked => setAlsoUninstall(checked === true)} />

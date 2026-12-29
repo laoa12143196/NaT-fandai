@@ -36,7 +36,7 @@ export function ProxyRetirementDialog({ open, onClose, t, scope = '' }: {
             {t('代理订阅功能已下线')}
           </DialogTitle>
           <DialogDescription className='mt-3 text-xs leading-[1.9] text-subtle'>
-            {t('为降低维护成本、资源占用及合规风险，Agent2API 已停止提供代理订阅与内置代理内核相关功能。')}
+            {t('为降低维护成本、资源占用及合规风险，NaT反代 已停止提供代理订阅与内置代理内核相关功能。')}
           </DialogDescription>
           <div className='mt-5 divide-y divide-border overflow-hidden rounded-md border border-border bg-surface-2'>
             <Change retained={false} title={t('不再提供')}>

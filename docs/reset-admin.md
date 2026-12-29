@@ -20,7 +20,7 @@
 | --- | --- |
 | Windows 桌面端 | 托盘图标右键 → **退出**（只关窗口不够：默认是关到托盘，进程还在） |
 | macOS / Linux 桌面端 | 托盘 / 菜单栏图标 → **退出**（macOS 也可 `Cmd+Q` 之后确认托盘图标已消失） |
-| Windows 服务端 | 管理员 PowerShell：`Stop-Service Agent2API` |
+| Windows 服务端 | 管理员 PowerShell：`Stop-Service NaT反代` |
 | Linux 服务端 | `sudo systemctl stop agent2api` |
 | Docker | 在 compose 目录执行 `docker compose stop` |
 

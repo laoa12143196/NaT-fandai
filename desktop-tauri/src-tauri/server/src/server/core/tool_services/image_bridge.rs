@@ -58,7 +58,7 @@ fn ensure_script() -> Result<PathBuf, String> {
     resources::reject_links(&path)?;
     if let Some(bytes) = agents::files::read(&path)? {
         if bytes == SCRIPT.as_bytes() { return Ok(path); }
-        if !bytes.starts_with(b"// Agent2API image-generation bridge") {
+        if !bytes.starts_with(b"// NaT反代 image-generation bridge") {
             return Err("图片桥接路径已有其他文件，未覆盖".into());
         }
     }

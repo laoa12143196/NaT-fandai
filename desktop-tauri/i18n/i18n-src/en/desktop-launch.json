@@ -406,7 +406,7 @@
   "该账号没有可切换的完整凭证": "This account has no complete credentials for switching",
   "该账号没有可切换的完整凭证，请重新登录或导入完整凭证": "This account has no complete credentials for switching. Sign in again or import complete credentials",
   "该账号的独立窗口正在运行，继续将关闭并重启该独立窗口（不影响主窗口和其他窗口），请先保存未完成的内容": "This account's standalone window is running. Continuing will close and restart only this window without affecting the main window or other windows. Save your work first",
-  "该账号缺少新版 Antigravity 所需的授权权限（aicode），切号后客户端会自动退出并要求重新登录，建议先在本软件中重新登录。": "This account is missing the new Antigravity authorization scope (aicode). After switching, the client will automatically sign out and ask you to sign in again. Sign in again in Agent2API first.",
+  "该账号缺少新版 Antigravity 所需的授权权限（aicode），切号后客户端会自动退出并要求重新登录，建议先在本软件中重新登录。": "This account is missing the new Antigravity authorization scope (aicode). After switching, the client will automatically sign out and ask you to sign in again. Sign in again in NaT反代 first.",
   "该账号缺少邮箱，无法准备本机客户端身份，请重新网页登录": "This account has no email address for the local client identity. Sign in through the browser again",
   "请在服务器运行 sudo bash install.sh --upgrade 迁移至当前登录账号": "Run sudo bash install.sh --upgrade on the server to migrate to your login user account",
   "请确认本次切换凭证并启动客户端": "Confirm this credential switch and client start",

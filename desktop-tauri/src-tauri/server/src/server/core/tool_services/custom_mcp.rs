@@ -1,7 +1,7 @@
 //! 用户自定义 MCP 服务：统一登记、密钥加密存储、增删改与多客户端格式转换。
 //!
-//! 定位：用户在 Agent2API 里维护自己的远程 HTTP / SSE 或本地命令（stdio）MCP，
-//! 不经过 Agent2API 网关中转，而是通过「本机接入」一键同步到 Claude Code、Codex、
+//! 定位：用户在 NaT反代 里维护自己的远程 HTTP / SSE 或本地命令（stdio）MCP，
+//! 不经过 NaT反代 网关中转，而是通过「本机接入」一键同步到 Claude Code、Codex、
 //! Gemini CLI、OpenCode、Cursor、ZCode、DSH、Kimi、VS Code Copilot 等客户端。
 //!
 //! 安全边界：

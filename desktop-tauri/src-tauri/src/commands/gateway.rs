@@ -115,8 +115,8 @@ pub async fn api_request(request: ApiRequest, connection: Option<String>) -> Res
 pub async fn sync_branding_title(app: AppHandle, connection: Option<String>) -> Result<(), String> {
     if crate::remote::remote() { return crate::remote::title(&app, connection.as_deref()); }
     let branding = gateway::call("GET", "/api/panel/branding", None).await?;
-    let name = branding.get("displayName").and_then(Value::as_str).unwrap_or("Agent2API");
-    let title = if name == "Agent2API" {
+    let name = branding.get("displayName").and_then(Value::as_str).unwrap_or("NaT反代");
+    let title = if name == "NaT反代" {
         crate::app_title().to_string()
     } else if cfg!(debug_assertions) {
         format!("[Dev] {name}")

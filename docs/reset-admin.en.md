@@ -23,7 +23,7 @@ in WAL mode; writing while it is running may be overwritten or blocked by a lock
 | --- | --- |
 | Windows desktop | Right-click the tray icon → **Exit** (closing the window is not enough: it minimizes to tray by default) |
 | macOS / Linux desktop | Tray / menu bar icon → **Quit** (on macOS, `Cmd+Q` and confirm the tray icon disappears) |
-| Windows server | Admin PowerShell: `Stop-Service Agent2API` |
+| Windows server | Admin PowerShell: `Stop-Service NaT反代` |
 | Linux server | `sudo systemctl stop agent2api` |
 | Docker | In the compose directory: `docker compose stop` |
 

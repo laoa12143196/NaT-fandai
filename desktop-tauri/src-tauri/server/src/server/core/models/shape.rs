@@ -1,4 +1,4 @@
-//! 模型清单的「来源无关」形态工具（Agent2API 改造 W2a-T2 从 `models/mod.rs` 拆出）。
+//! 模型清单的「来源无关」形态工具（NaT反代 改造 W2a-T2 从 `models/mod.rs` 拆出）。
 //!
 //! ── 为什么单独一个文件 ──────────────────────────────────────
 //! 这些函数服务的是「一条模型记录 → /v1/models 的条目」「一批模型 id → 相近提示」
@@ -406,7 +406,7 @@ fn common_prefix_length(a: &str, b: &str) -> usize {
 ///   ③ 按编辑距离升序、公共前缀降序，取前 limit 个。
 ///
 /// 抽成独立函数（而不是只留 `ModelCatalog::suggest` 的方法体）是给聚合目录用的：
-/// Agent2API 之后 400 报错的提示要覆盖**所有 provider** 的模型名，而聚合层手里
+/// NaT反代 之后 400 报错的提示要覆盖**所有 provider** 的模型名，而聚合层手里
 /// 是若干家的清单数组，不该为了复用这段排序逻辑去拼一个临时 ModelCatalog。
 /// `ModelCatalog::suggest` 与聚合层都调这里，两处的判定口径永远一致。
 pub fn suggest_from(

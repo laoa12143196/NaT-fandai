@@ -336,7 +336,7 @@ pub fn title(app: &AppHandle, connection: Option<&str>) -> Result<(), String> {
     let (p, _, _) = store::current(connection)?;
     if let Some(w) = app.get_webview_window(crate::MAIN_WINDOW_LABEL) {
         w.set_title(&format!(
-            "{}Agent2API · {}",
+            "{}NaT反代 · {}",
             if cfg!(debug_assertions) { "[Dev] " } else { "" },
             if p.name.is_empty() { p.base } else { p.name }
         ))

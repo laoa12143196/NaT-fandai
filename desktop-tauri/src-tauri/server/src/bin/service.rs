@@ -59,7 +59,7 @@ use super::ShutdownSignal;
 
 /// 服务名：与 install-service.ps1 里 `sc.exe create` 的名字**必须逐字一致**
 /// （SCM 按名字把进程与注册项对上；不一致时服务会以 1053 启动失败）。
-pub const SERVICE_NAME: &str = "Agent2API";
+pub const SERVICE_NAME: &str = "NaT反代";
 
 /// 单次上报 StartPending 给 SCM 的等待提示，需远大于续报间隔以留足余量。
 const START_HINT: Duration = Duration::from_secs(30);

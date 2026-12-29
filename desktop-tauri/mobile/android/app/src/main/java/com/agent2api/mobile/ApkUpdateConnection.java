@@ -25,7 +25,7 @@ final class ApkUpdateConnection {
         URL target = new URL(startUrl);
         for (int hop = 0; hop < 5; hop++) {
             if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new Exception("已取消下载");
-            if (!isWebsiteAsset(target)) throw new Exception("更新包只能从 Agent2API 官网下载");
+            if (!isWebsiteAsset(target)) throw new Exception("更新包只能从 NaT反代 官网下载");
             HttpURLConnection connection = (HttpURLConnection) target.openConnection();
             connections.add(connection);
             try {

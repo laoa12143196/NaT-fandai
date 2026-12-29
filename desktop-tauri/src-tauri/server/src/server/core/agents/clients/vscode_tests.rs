@@ -73,7 +73,7 @@ fn write_and_read_roundtrip_all_three_protocols_and_preserve_copilot_group() {
         ),
     ] {
         let mut doc = files::parse(ConfigFormat::Jsonc, original).unwrap();
-        let mut profile = Profile::new("p-1", "Agent2API", protocol, base_url);
+        let mut profile = Profile::new("p-1", "NaT反代", protocol, base_url);
         profile.kind = "gateway".into();
         profile.auth_mode = "key".into();
         profile.api_key = "sk-test-secret".into();
@@ -81,7 +81,7 @@ fn write_and_read_roundtrip_all_three_protocols_and_preserve_copilot_group() {
         profile.models = vec![sample_model("claude-sonnet-4-5")];
 
         let source_id = write(&mut doc, &profile).unwrap();
-        assert_eq!(source_id, "Agent2API");
+        assert_eq!(source_id, "NaT反代");
         profile.native.source_id = source_id;
 
         let rendered = files::render(ConfigFormat::Jsonc, original, &doc).unwrap();
@@ -95,7 +95,7 @@ fn write_and_read_roundtrip_all_three_protocols_and_preserve_copilot_group() {
             .as_array()
             .unwrap()
             .iter()
-            .find(|item| string(item, "name") == "Agent2API")
+            .find(|item| string(item, "name") == "NaT反代")
             .unwrap();
         assert_eq!(string(added, "apiType"), expected_api_type);
         assert!(added.get("apiKey").is_none());
@@ -116,7 +116,7 @@ fn write_and_read_roundtrip_all_three_protocols_and_preserve_copilot_group() {
         assert_eq!(omni.auth_mode, "preserve");
         assert!(omni.api_key.is_empty());
 
-        let mine = live.iter().find(|p| p.name == "Agent2API").unwrap();
+        let mine = live.iter().find(|p| p.name == "NaT反代").unwrap();
         assert_eq!(mine.protocol, protocol);
         assert_eq!(mine.base_url, base_url);
         assert_eq!(mine.api_key, "sk-test-secret");
@@ -179,7 +179,7 @@ fn remove_models_and_delete_group_leave_other_entries_intact() {
     let mut doc = json!([
         { "name": "Copilot", "vendor": "copilot", "settings": {} },
         {
-            "name": "Agent2API",
+            "name": "NaT反代",
             "vendor": "customendpoint",
             "apiType": "chat-completions",
             "settings": {
@@ -193,13 +193,13 @@ fn remove_models_and_delete_group_leave_other_entries_intact() {
         }
     ]);
     let removed = HashSet::from(["m1"]);
-    remove_models(&mut doc, "Agent2API", &removed);
+    remove_models(&mut doc, "NaT反代", &removed);
     assert_eq!(doc[1]["models"].as_array().unwrap().len(), 1);
     assert_eq!(string(&doc[1]["models"][0], "id"), "m2");
     assert!(doc[1]["settings"].get("m1").is_none());
     assert_eq!(doc[1]["settings"]["m2"]["reasoningEffort"], json!("low"));
 
-    delete(&mut doc, "Agent2API");
+    delete(&mut doc, "NaT反代");
     assert_eq!(doc.as_array().unwrap().len(), 1);
     assert_eq!(string(&doc[0], "vendor"), "copilot");
 }
@@ -212,7 +212,7 @@ fn preview_redacts_request_headers_secrets() {
     change.after = Some(
         serde_json::to_vec_pretty(&json!([
             {
-                "name": "Agent2API",
+                "name": "NaT反代",
                 "vendor": "customendpoint",
                 "apiType": "chat-completions",
                 "models": [
@@ -236,7 +236,7 @@ fn preview_redacts_request_headers_secrets() {
     let plan = clients::Plan {
         changes: vec![change],
         warnings: Vec::new(),
-        profile: Profile::new("p-1", "Agent2API", "openai_chat", "http://127.0.0.1:3065/v1"),
+        profile: Profile::new("p-1", "NaT反代", "openai_chat", "http://127.0.0.1:3065/v1"),
         operation: "apply".into(),
     };
     let view = preview::plan_view(&plan).unwrap().to_string();
@@ -269,7 +269,7 @@ fn empty_file_plan_apply_edit_rename_and_delete_lifecycle() {
     let path = dir.path().join("chatLanguageModels.json");
     let def = registry::find("vscode-copilot").unwrap();
 
-    let mut profile = Profile::new("p-new", "Agent2API", "openai_chat", "http://127.0.0.1:13065/v1");
+    let mut profile = Profile::new("p-new", "NaT反代", "openai_chat", "http://127.0.0.1:13065/v1");
     profile.kind = "gateway".into();
     profile.auth_mode = "key".into();
     profile.api_key = "sk-local-1".into();
@@ -277,18 +277,18 @@ fn empty_file_plan_apply_edit_rename_and_delete_lifecycle() {
     profile.models = vec![sample_model("gpt-5"), sample_model("claude-sonnet-4-5")];
 
     let plan = clients::plan(def, &path, &profile, "apply", 13065).unwrap();
-    assert_eq!(plan.profile.native.source_id, "Agent2API");
+    assert_eq!(plan.profile.native.source_id, "NaT反代");
     let after = plan.changes[0].after.as_deref().unwrap();
     std::fs::write(&path, after).unwrap();
 
     let live = crate::server::core::agents::discover::read(def, &path).unwrap();
     assert_eq!(live.len(), 1);
-    assert_eq!(live[0].name, "Agent2API");
+    assert_eq!(live[0].name, "NaT反代");
     assert_eq!(live[0].models.len(), 2);
 
     // 重命名并删除其中一个模型
     let mut edited = live[0].clone();
-    edited.name = "Agent2API Pro".into();
+    edited.name = "NaT反代 Pro".into();
     edited.kind = "gateway".into();
     edited.auth_mode = "key".into();
     edited.api_key = "sk-local-1".into();
@@ -297,12 +297,12 @@ fn empty_file_plan_apply_edit_rename_and_delete_lifecycle() {
     let mut edit_plan = clients::plan(def, &path, &edited, "apply", 13065).unwrap();
     let wanted = HashSet::from(["gpt-5"]);
     clients::remove_models(def, &mut edit_plan, &live[0], &wanted).unwrap();
-    assert_eq!(edit_plan.profile.native.source_id, "Agent2API Pro");
+    assert_eq!(edit_plan.profile.native.source_id, "NaT反代 Pro");
     std::fs::write(&path, edit_plan.changes[0].after.as_deref().unwrap()).unwrap();
 
     let live2 = crate::server::core::agents::discover::read(def, &path).unwrap();
     assert_eq!(live2.len(), 1);
-    assert_eq!(live2[0].name, "Agent2API Pro");
+    assert_eq!(live2[0].name, "NaT反代 Pro");
     assert_eq!(live2[0].models.len(), 1);
     assert_eq!(live2[0].models[0].id, "gpt-5");
 

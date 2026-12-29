@@ -66,7 +66,7 @@ import {
 } from './keys/keys-types'
 
 /**
- * Agent2API · 网关 Key 页（列表 / 筛选搜索 / 并发上限 / 用量限制 / 弹窗）—— React 岛。
+ * NaT反代 · 网关 Key 页（列表 / 筛选搜索 / 并发上限 / 用量限制 / 弹窗）—— React 岛。
  * 对外接口：`window.wbKeysPanel = { load, render, visibleColumns }`。
  */
 

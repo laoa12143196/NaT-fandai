@@ -237,7 +237,7 @@ export const SERVICE_NAME: Record<string, string> = {
   'web-search': t('网络搜索'),
   vision: t('视觉分析'),
   'image-generation': t('图片生成'),
-  'plugin-builder': t('Agent2API插件制作'),
+  'plugin-builder': t('NaT反代插件制作'),
 }
 
 export const SERVICE_DESC: Record<string, string> = {
@@ -249,7 +249,7 @@ export const SERVICE_DESC: Record<string, string> = {
 
 /** 接入协议说明（列表页与详情页共用同一份文案） */
 export const PROTOCOL_DESC: Record<ToolProtocol, string> = {
-  skill: t('打包为 Agent Skill，由 Agent2API 面板安装到本机客户端目录。'),
+  skill: t('打包为 Agent Skill，由 NaT反代 面板安装到本机客户端目录。'),
   mcp: t('作为远程 MCP 服务，在支持 MCP 的客户端配置里填写地址即可接入。'),
   api: t('提供 REST API，任何能发 HTTP 请求的程序都可以携带网关 Key 直接调用。'),
 }

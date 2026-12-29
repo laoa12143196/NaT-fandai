@@ -1,5 +1,5 @@
 /**
- * Agent2API · 「测试模型」参数配置弹窗 —— React 岛（支持「连通性测试」与「指纹检测」双模式）。
+ * NaT反代 · 「测试模型」参数配置弹窗 —— React 岛（支持「连通性测试」与「指纹检测」双模式）。
  *
  * 点击「开始测试 / 开始指纹检测」后，测试任务交由 `model-test-runner.ts` 与全局任务中心
  * `model-test-tasks-store.ts` 托管执行，参数弹窗自动关闭并无缝切入 `ModelTestResultDialog`，

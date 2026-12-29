@@ -119,7 +119,7 @@ function McpConnectCard({ info, protocol }: { info: InstallInfo; protocol: ToolP
       [info.mcp.server_name]: {
         type: 'http',
         url: info.mcp.url,
-        headers: { Authorization: 'Bearer <Agent2API API Key>' },
+        headers: { Authorization: 'Bearer <NaT反代 API Key>' },
       },
     },
   }, null, 2)
@@ -278,7 +278,7 @@ function BuiltinToolDetail({ service, onBack, onChanged }: { service: ToolServic
 
     {loading ? <div className='flex items-center gap-2 text-sm text-subtle'><Spinner />{t('正在加载工具服务配置…')}</div>
       : service.protocol === 'mcp' && info ? <McpConnectCard info={info} protocol={service.protocol} />
-        : service.protocol === 'skill' && !standaloneSkill ? <Alert>{t('该协议通过 Agent2API 面板安装到本机客户端目录。')}</Alert> : null}
+        : service.protocol === 'skill' && !standaloneSkill ? <Alert>{t('该协议通过 NaT反代 面板安装到本机客户端目录。')}</Alert> : null}
 
     <div className='flex items-center gap-2'>
       <SegmentedControl value={tab} onValueChange={value => { if (value === 'config' || value === 'capabilities') setTab(value) }} options={[

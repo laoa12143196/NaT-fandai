@@ -214,7 +214,7 @@ mod tests {
 
                 let mut profile = Profile::new(
                     "gemini-gateway",
-                    "Agent2API",
+                    "NaT反代",
                     "gemini",
                     "http://127.0.0.1:3065",
                 );

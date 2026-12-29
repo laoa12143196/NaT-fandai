@@ -101,9 +101,9 @@ const BRIDGE_JS: &str = r#"
       message.startsWith('无法连接服务器') ||
       message.startsWith('等待服务器') ||
       message.startsWith('读取服务器响应失败') ||
-      message.startsWith('服务器未返回 Agent2API 数据（HTTP 502') ||
-      message.startsWith('服务器未返回 Agent2API 数据（HTTP 503') ||
-      message.startsWith('服务器未返回 Agent2API 数据（HTTP 504')
+      message.startsWith('服务器未返回 NaT反代 数据（HTTP 502') ||
+      message.startsWith('服务器未返回 NaT反代 数据（HTTP 503') ||
+      message.startsWith('服务器未返回 NaT反代 数据（HTTP 504')
     );
   };
   const emitNetworkStatus = (ok, reason = '') => {

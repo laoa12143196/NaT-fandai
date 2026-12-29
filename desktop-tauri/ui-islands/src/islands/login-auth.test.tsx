@@ -157,7 +157,7 @@ describe('登录与鉴权：RemoteLoginPage 交互流程', () => {
 
   async function renderLogin(entry: DesktopTarget) {
     await act(async () => {
-      root.render(<RemoteLoginPage entry={entry} brand={<div data-testid='brand'>Agent2API</div>} />)
+      root.render(<RemoteLoginPage entry={entry} brand={<div data-testid='brand'>NaT反代</div>} />)
     })
     await act(async () => {
       await Promise.resolve()

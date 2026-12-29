@@ -12,7 +12,7 @@ import { ScriptRepository } from '../../../ui-shared/plugins-script-catalog'
 import { openExternal } from './update-shared'
 
 export function packSourceLabel(source: PackInstallSource | undefined, signed: boolean): string {
-  if (source?.kind === 'community_wasm') return t('Agent2API 社区')
+  if (source?.kind === 'community_wasm') return t('NaT反代 社区')
   if (source?.kind === 'custom_source') {
     return source.source_name ? t('自定义源 · {name}', { name: source.source_name }) : t('自定义源')
   }
@@ -28,7 +28,7 @@ export function packSourceVariant(source: PackInstallSource | undefined, signed:
 }
 
 export function storeSourceLabel(item: StorePlugin): string {
-  if (item.sourceKind === 'community_wasm') return t('Agent2API 社区')
+  if (item.sourceKind === 'community_wasm') return t('NaT反代 社区')
   if (item.sourceKind === 'custom_source') return item.sourceName || t('自定义源')
   return t('官方')
 }

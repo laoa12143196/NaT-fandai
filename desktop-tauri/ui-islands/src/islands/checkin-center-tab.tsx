@@ -56,7 +56,7 @@ function EmptyState(): React.ReactElement {
   const hasAccounts = (store.center?.daily?.providers?.length ?? 0) > 0
   const missingPlugin = !hasFeature
   const message = missingPlugin
-    ? '还没有可签到的提供商。签到能力由提供商插件提供，请先到「插件」页安装 Agent2API 提供商插件。'
+    ? '还没有可签到的提供商。签到能力由提供商插件提供，请先到「插件」页安装 NaT反代 提供商插件。'
     : !hasAccounts
       ? '插件已安装，但还没有可签到的账号。到「账号」页添加并启用账号后，这里会自动出现。'
       : ''

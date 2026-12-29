@@ -194,7 +194,7 @@ if [ "$INCLUDE_MOBILE" = "1" ]; then
   # 接入 CI 之前的 tag 没有这个 artifact —— 提醒一句继续走。
   #
   # 与前面几个包不同，APK 的附件名**就是用户看到的文件名**：安装文档里写的是
-  # `Agent2API-<版本>.apk`，android job 已按这个形状重命名，这里原样上传即可。
+  # `NaT反代-<版本>.apk`，android job 已按这个形状重命名，这里原样上传即可。
   if [ -d dist/android-apk ]; then
     for file in dist/android-apk/*; do
       ASSETS+=("$file")
@@ -295,9 +295,9 @@ echo "  [6] 服务端包（无 GUI）：Release 里还有 windows-server-amd64.z
 echo "      两个平台的包解包后都应看到安装脚本 —— Linux: install.sh / agent2api.service"
 echo "      / agent2api.env.example；Windows: install-service.ps1"
 echo "  [7] 手机端 Android：Release 与官网下载页（agent2api.dev/downloads）中均有"
-echo "      Agent2API-${TAG#v}.apk（含 .sha256）；装上后能连接网关，设置页与「应用信息」"
+echo "      NaT反代-${TAG#v}.apk（含 .sha256）；装上后能连接网关，设置页与「应用信息」"
 echo "      版本号一致，且支持应用内从官网下载与校验更新"
-echo "  [8] 手机端 iOS：Release 与官网下载页中均有 Agent2API-${TAG#v}.ipa（含 .sha256），"
+echo "  [8] 手机端 iOS：Release 与官网下载页中均有 NaT反代-${TAG#v}.ipa（含 .sha256），"
 echo "      设置页可检查更新并跳转下载 IPA / 打开官网下载页（未签名包需自行重签）"
 echo "  [9] 官网与 CDN 更新源：确认 cdn.agent2api.dev/agent2api/feeds/updates/releases.json"
 echo "      与 agent2api.dev 接口已同步出 $TAG 且下载链接可访问"

@@ -280,10 +280,10 @@ export function pluginBatchItems(payload: PluginsPayload | null, t: PluginTransl
     const supported = pack.supportState !== 'legacy_unsupported'
     const officialUpdate = !update?.sourceKind || update.sourceKind === 'official'
     const thirdPartyUpdate = resolvePackThirdPartyUpdate(pack, update)
-    const packSource = pack.source?.kind === 'community_wasm' ? t('Agent2API 社区')
+    const packSource = pack.source?.kind === 'community_wasm' ? t('NaT反代 社区')
       : pack.source?.kind === 'custom_source' ? (pack.source.source_name || t('自定义源'))
         : pack.source?.kind === 'github_repo' ? t('GitHub 仓库')
-          : pack.source?.kind === 'local' ? t('本地导入') : t('Agent2API 官方')
+          : pack.source?.kind === 'local' ? t('本地导入') : t('NaT反代 官方')
     rows.push({ key: packSelectionKey(pack.id), kind: 'pack', id: pack.id, name: store?.name || pack.name || pack.id,
       icon: resolvePluginIconSrc(pack.icon || store?.icon, resolveIcon), version: pack.version, latest: update?.latest, sourceLabel: packSource,
       providers, installed: true, enabled: pack.enabled, installable: false, enableable: supported && pack.entryPresent && !pack.unavailableReason && !pack.updateRequired,
@@ -304,8 +304,8 @@ export function pluginBatchItems(payload: PluginsPayload | null, t: PluginTransl
     const providers = storeProviderIds(store)
     const needsUpgrade = store.hostCompatible === false || store.upgradeAppRequired === true
     const installable = Boolean(store.version && asset && !store.error && !needsUpgrade)
-    const storeSource = store.sourceKind === 'community_wasm' ? t('Agent2API 社区')
-      : store.sourceKind === 'custom_source' ? (store.sourceName || t('自定义源')) : t('Agent2API 官方')
+    const storeSource = store.sourceKind === 'community_wasm' ? t('NaT反代 社区')
+      : store.sourceKind === 'custom_source' ? (store.sourceName || t('自定义源')) : t('NaT反代 官方')
     rows.push({ key: packSelectionKey(store.id), kind: 'pack', id: store.id, name: store.name || store.id, icon: resolvePluginIconSrc(store.icon, resolveIcon),
       version: store.version, sourceLabel: storeSource, providers, installed: false, enabled: false,
       installable, enableable: false, updatable: false, active: activeOpIds.has(store.id), size: asset?.size,

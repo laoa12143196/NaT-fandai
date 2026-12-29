@@ -223,7 +223,7 @@ impl AccountStore {
     ///
     /// resetAt 为恢复时间戳；缺失时按第 3 条退避（首撞仍是旧的 10 分钟兜底）。
     ///
-    /// ── 冷却键的最终形态：provider × 账号 × 模型（Agent2API W2b-T3 确认）──
+    /// ── 冷却键的最终形态：provider × 账号 × 模型（NaT反代 W2b-T3 确认）──
     /// 落盘位置是 `accounts[i].rateLimits[model] = {status, code, resetAt, message, at, strikes, guessed}`，
     /// 即**冷却键挂在账号记录内部**，而每条账号记录只属于一个 provider
     /// （`record.provider()` 是单值）。所以「provider 维度」已经天然成立，

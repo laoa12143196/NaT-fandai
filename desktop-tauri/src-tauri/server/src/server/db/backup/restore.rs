@@ -25,7 +25,7 @@ pub(super) fn import(
     let header = sql_import::header(&mut backup.sql)?;
     let header = header.trim_start_matches('\u{feff}');
     if !header.trim_start().starts_with(BACKUP_SQL_HEADER) {
-        return Err("仅支持由 Agent2API 导出的整库备份（缺少文件头标记）".into());
+        return Err("仅支持由 NaT反代 导出的整库备份（缺少文件头标记）".into());
     }
     let warning = if backup.keys.is_none() {
         account_key_warning(parse_account_key_fingerprint(header))

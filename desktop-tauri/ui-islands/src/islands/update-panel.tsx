@@ -1253,7 +1253,7 @@ function UpdatePanel() {
       ? t('systemd 一键更新从官网获取并核验更新包，再由受限升级程序备份替换、重启并确认版本。服务运行账号、账号数据与配置均保持不变。')
       : isManualUpdate(snap.info) ? manualUpdateReason(snap.info) : selfUpdate
         ? t('容器内更新从官网获取更新包，校验后替换程序与界面并重启服务。账号与配置保留；Compose 镜像标签不变，重建容器时仍使用镜像中的版本。')
-        : t('软件与插件仅通过 Agent2API 官网检查和下载，安装前校验更新包。出网代理在「更新设置」中配置；指定代理失效时不会自动改走直连。')
+        : t('软件与插件仅通过 NaT反代 官网检查和下载，安装前校验更新包。出网代理在「更新设置」中配置；指定代理失效时不会自动改走直连。')
 
   const isWarning = !snap.stateError && !serviceActive && snap.phase === 'idle' && Boolean(snap.stateText) && (
     snap.info?.pendingRestart === true
@@ -1355,7 +1355,7 @@ function UpdatePanel() {
             type='button'
             size='sm'
             variant='outline'
-            title={t('在浏览器中打开 Agent2API 官方网站')}
+            title={t('在浏览器中打开 NaT反代 官方网站')}
             onClick={() => void openExternal(OFFICIAL_WEBSITE_URL)}
           >
             <GlobeIcon />

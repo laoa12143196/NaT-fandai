@@ -82,7 +82,7 @@ fn accepted_page(provider: Option<&str>) -> CallbackPage<'_> {
         kind: CallbackKind::Accepted,
         provider,
         title: "授权回调已接收",
-        desc: "正在后台为您核验凭证并完成保存，请返回 Agent2API 面板查看最终结果。",
+        desc: "正在后台为您核验凭证并完成保存，请返回 NaT反代 面板查看最终结果。",
         hint: "登录仍在面板中完成 · 此页面可先关闭",
     }
 }
@@ -100,7 +100,7 @@ pub(crate) fn expired_response(provider: Option<&str>) -> Response {
             kind: CallbackKind::Error,
             provider,
             title: "登录流程已过期",
-            desc: "当前登录链接已失效或已使用，请返回 Agent2API 面板重新发起网页登录。",
+            desc: "当前登录链接已失效或已使用，请返回 NaT反代 面板重新发起网页登录。",
             hint: "状态：登录流程不存在或已过期",
         },
     )
@@ -122,7 +122,7 @@ pub(crate) fn submission_response(
                     kind: CallbackKind::Error,
                     provider,
                     title: "登录未完成",
-                    desc: "本次授权未能完成，请返回 Agent2API 面板查看提示后重试。",
+                    desc: "本次授权未能完成，请返回 NaT反代 面板查看提示后重试。",
                     hint: &hint,
                 },
             )
@@ -133,7 +133,7 @@ pub(crate) fn submission_response(
                 kind: CallbackKind::Error,
                 provider,
                 title: "登录未完成",
-                desc: "登录回调仍需继续，请返回 Agent2API 面板重新发起网页登录。",
+                desc: "登录回调仍需继续，请返回 NaT反代 面板重新发起网页登录。",
                 hint: "状态：当前页面无法自动完成下一步授权",
             },
         ),
@@ -155,7 +155,7 @@ pub(crate) fn error_response(status_code: i32, provider: Option<&str>, reason: &
             kind: CallbackKind::Error,
             provider,
             title,
-            desc: "本次授权未能完成，请返回 Agent2API 面板重试。",
+            desc: "本次授权未能完成，请返回 NaT反代 面板重试。",
             hint: &hint,
         },
     )
@@ -176,7 +176,7 @@ pub(crate) fn raw_receipt_response(
         kind: CallbackKind::Error,
         provider: Some(provider),
         title: "登录未完成",
-        desc: "本次回调未通过校验，请返回 Agent2API 面板检查当前登录步骤。",
+        desc: "本次回调未通过校验，请返回 NaT反代 面板检查当前登录步骤。",
         hint: &hint,
     });
     raw_http_html(400, "Bad Request", &body)
@@ -289,7 +289,7 @@ fn format_reason_hint(message: &str) -> String {
         .unwrap_or(trimmed)
         .trim();
     if stripped.is_empty() {
-        "请返回 Agent2API 面板查看详情并重试".to_string()
+        "请返回 NaT反代 面板查看详情并重试".to_string()
     } else {
         format!("原因：{stripped}")
     }

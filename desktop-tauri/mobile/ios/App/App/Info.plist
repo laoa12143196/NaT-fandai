@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Agent2API</string>
+	<string>NaT反代</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -64,7 +64,7 @@
 	  直接失败且没有任何提示，用户完全不知道该去哪开权限。
 	-->
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>用于连接你在局域网里运行的 Agent2API 网关。</string>
+	<string>用于连接你在局域网里运行的 NaT反代 网关。</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_http._tcp</string>

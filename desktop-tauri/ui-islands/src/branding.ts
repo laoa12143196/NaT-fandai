@@ -64,7 +64,7 @@ export function useDesktopBranding(page?: string) {
     const api = bridge()
     const dev = api?.title?.startsWith('[Dev]') ? '[Dev] ' : ''
     const title = page ? `${dev}${branding.displayName} · ${page}`
-      : branding.displayName === 'Agent2API' ? api?.title || t('Agent2API · 多提供商本地网关') : `${dev}${branding.displayName}`
+      : branding.displayName === 'NaT反代' ? api?.title || t('NaT反代 · 多提供商本地网关') : `${dev}${branding.displayName}`
     const selected = target()
     applyDocumentBranding(branding, selected ? `${dev}${branding.displayName} · ${displayName(selected)}` : title)
     void api?.syncBrandingTitle?.().catch(() => {})

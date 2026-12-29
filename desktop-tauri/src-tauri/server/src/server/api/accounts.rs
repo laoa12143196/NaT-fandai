@@ -24,7 +24,7 @@
 //!   POST   /api/accounts/{id}/move      与相邻账号交换优先级 { direction: 'up' | 'down' }
 //!   DELETE /api/accounts/{id}           删除账号
 //!
-//! ── Agent2API 改造在本文件的行为 ─────────────────────────────
+//! ── NaT反代 改造在本文件的行为 ─────────────────────────────
 //!   - 列表响应的**形状是增量的**：每个账号对象多一个 `provider`、顶层多一个
 //!     `providers` 摘要（都由 `AccountStore::list_accounts` 组装，本文件不用改）；
 //!   - `POST /api/accounts` 按 payload 的 provider **穷举分派**（见 `add_account`）；

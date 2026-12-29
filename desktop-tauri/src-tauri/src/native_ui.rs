@@ -230,12 +230,12 @@ pub(crate) fn text_for(locale: Locale, key: TextKey) -> &'static str {
             "Reiniciar em modo de compatibilidade",
         ],
         TextKey::CompatibilityRestartMessage => [
-            "关闭 Agent2API 的硬件加速并重启，可能解决黑屏、白屏、画面不更新或点击无响应。此选择会保存到本机，下次启动继续使用兼容模式；可在设置中重新开启。重启期间网关会短暂中断。",
-            "關閉 Agent2API 的硬體加速並重新啟動，可能解決黑屏、白屏、畫面不更新或點擊無回應。此選擇會儲存到本機，下次啟動繼續使用相容模式；可在設定中重新開啟。重新啟動期間閘道會短暫中斷。",
-            "Disable hardware acceleration for Agent2API and restart. This may resolve a black or blank screen, stale rendering, or unresponsive clicks. This choice is saved on this device and compatibility mode will remain enabled on the next launch; you can re-enable hardware acceleration in Settings. The gateway will be briefly interrupted during the restart.",
-            "Agent2API のハードウェア アクセラレーションを無効にして再起動します。画面が真っ黒・真っ白になる、表示が更新されない、クリックに反応しないなどの問題が解決する場合があります。この選択はこのデバイスに保存され、次回起動時も互換モードが維持されます。設定でハードウェア アクセラレーションを再度有効にできます。再起動中はゲートウェイが一時的に中断します。",
-            "Agent2API의 하드웨어 가속을 끄고 다시 시작합니다. 검은 화면이나 흰 화면, 화면이 갱신되지 않거나 클릭에 응답하지 않는 문제를 해결할 수 있습니다. 이 선택은 이 기기에 저장되어 다음 시작에도 호환 모드가 유지되며, 설정에서 하드웨어 가속을 다시 켤 수 있습니다. 다시 시작하는 동안 게이트웨이가 잠시 중단됩니다.",
-            "Desative a aceleração de hardware do Agent2API e reinicie. Isso pode resolver tela preta ou em branco, imagem sem atualização ou cliques sem resposta. A escolha será salva neste dispositivo e o modo de compatibilidade continuará ativo na próxima inicialização; você pode reativar a aceleração em Configurações. O gateway será interrompido brevemente durante a reinicialização.",
+            "关闭 NaT反代 的硬件加速并重启，可能解决黑屏、白屏、画面不更新或点击无响应。此选择会保存到本机，下次启动继续使用兼容模式；可在设置中重新开启。重启期间网关会短暂中断。",
+            "關閉 NaT反代 的硬體加速並重新啟動，可能解決黑屏、白屏、畫面不更新或點擊無回應。此選擇會儲存到本機，下次啟動繼續使用相容模式；可在設定中重新開啟。重新啟動期間閘道會短暫中斷。",
+            "Disable hardware acceleration for NaT反代 and restart. This may resolve a black or blank screen, stale rendering, or unresponsive clicks. This choice is saved on this device and compatibility mode will remain enabled on the next launch; you can re-enable hardware acceleration in Settings. The gateway will be briefly interrupted during the restart.",
+            "NaT反代 のハードウェア アクセラレーションを無効にして再起動します。画面が真っ黒・真っ白になる、表示が更新されない、クリックに反応しないなどの問題が解決する場合があります。この選択はこのデバイスに保存され、次回起動時も互換モードが維持されます。設定でハードウェア アクセラレーションを再度有効にできます。再起動中はゲートウェイが一時的に中断します。",
+            "NaT反代의 하드웨어 가속을 끄고 다시 시작합니다. 검은 화면이나 흰 화면, 화면이 갱신되지 않거나 클릭에 응답하지 않는 문제를 해결할 수 있습니다. 이 선택은 이 기기에 저장되어 다음 시작에도 호환 모드가 유지되며, 설정에서 하드웨어 가속을 다시 켤 수 있습니다. 다시 시작하는 동안 게이트웨이가 잠시 중단됩니다.",
+            "Desative a aceleração de hardware do NaT反代 e reinicie. Isso pode resolver tela preta ou em branco, imagem sem atualização ou cliques sem resposta. A escolha será salva neste dispositivo e o modo de compatibilidade continuará ativo na próxima inicialização; você pode reativar a aceleração em Configurações. O gateway será interrompido brevemente durante a reinicialização.",
         ],
         TextKey::CompatibilityRestartFailed => [
             "无法以兼容模式重启",
@@ -286,36 +286,36 @@ pub(crate) fn text_for(locale: Locale, key: TextKey) -> &'static str {
             "Depois",
         ],
         TextKey::StartupFailureTitle => [
-            "Agent2API 无法启动",
-            "Agent2API 無法啟動",
-            "Agent2API Cannot Start",
-            "Agent2API を起動できません",
-            "Agent2API를 시작할 수 없음",
-            "Não foi possível iniciar o Agent2API",
+            "NaT反代 无法启动",
+            "NaT反代 無法啟動",
+            "NaT反代 Cannot Start",
+            "NaT反代 を起動できません",
+            "NaT反代를 시작할 수 없음",
+            "Não foi possível iniciar o NaT反代",
         ],
         TextKey::StartupFailureMessage => [
-            "Agent2API 启动已中止：{error}\n\n本次未改动、未删除任何旧数据，也未创建新配置目录。排除原因（磁盘空间、文件占用、权限）后重新打开本程序即可自动重试迁移。",
-            "Agent2API 啟動已中止：{error}\n\n本次未改動、未刪除任何舊資料，也未建立新設定目錄。排除原因（磁碟空間、檔案佔用、權限）後重新開啟本程式即可自動重試遷移。",
-            "Agent2API startup was aborted: {error}\n\nNo existing data was changed or deleted, and no new configuration directory was created. Resolve the cause (disk space, file locks, or permissions), then reopen the application to retry migration automatically.",
-            "Agent2API の起動を中止しました：{error}\n\n既存のデータの変更・削除は行わず、新しい設定ディレクトリも作成していません。原因（ディスク容量、ファイルの占有、権限）を解決してからアプリを再度開くと、移行が自動的に再試行されます。",
-            "Agent2API 시작이 중단되었습니다: {error}\n\n기존 데이터를 변경하거나 삭제하지 않았으며 새 구성 디렉터리도 만들지 않았습니다. 원인(디스크 공간, 파일 사용 중, 권한)을 해결한 후 프로그램을 다시 열면 마이그레이션이 자동으로 다시 시도됩니다.",
-            "A inicialização do Agent2API foi interrompida: {error}\n\nNenhum dado existente foi alterado ou excluído e nenhum novo diretório de configuração foi criado. Resolva a causa (espaço em disco, arquivos em uso ou permissões) e abra o programa novamente para tentar a migração automaticamente.",
+            "NaT反代 启动已中止：{error}\n\n本次未改动、未删除任何旧数据，也未创建新配置目录。排除原因（磁盘空间、文件占用、权限）后重新打开本程序即可自动重试迁移。",
+            "NaT反代 啟動已中止：{error}\n\n本次未改動、未刪除任何舊資料，也未建立新設定目錄。排除原因（磁碟空間、檔案佔用、權限）後重新開啟本程式即可自動重試遷移。",
+            "NaT反代 startup was aborted: {error}\n\nNo existing data was changed or deleted, and no new configuration directory was created. Resolve the cause (disk space, file locks, or permissions), then reopen the application to retry migration automatically.",
+            "NaT反代 の起動を中止しました：{error}\n\n既存のデータの変更・削除は行わず、新しい設定ディレクトリも作成していません。原因（ディスク容量、ファイルの占有、権限）を解決してからアプリを再度開くと、移行が自動的に再試行されます。",
+            "NaT反代 시작이 중단되었습니다: {error}\n\n기존 데이터를 변경하거나 삭제하지 않았으며 새 구성 디렉터리도 만들지 않았습니다. 원인(디스크 공간, 파일 사용 중, 권한)을 해결한 후 프로그램을 다시 열면 마이그레이션이 자동으로 다시 시도됩니다.",
+            "A inicialização do NaT反代 foi interrompida: {error}\n\nNenhum dado existente foi alterado ou excluído e nenhum novo diretório de configuração foi criado. Resolva a causa (espaço em disco, arquivos em uso ou permissões) e abra o programa novamente para tentar a migração automaticamente.",
         ],
         TextKey::DuplicateInstanceTitle => [
-            "Agent2API 已在运行",
-            "Agent2API 已在執行",
-            "Agent2API Is Already Running",
-            "Agent2API は既に実行されています",
-            "Agent2API가 이미 실행 중입니다",
-            "O Agent2API já está em execução",
+            "NaT反代 已在运行",
+            "NaT反代 已在執行",
+            "NaT反代 Is Already Running",
+            "NaT反代 は既に実行されています",
+            "NaT反代가 이미 실행 중입니다",
+            "O NaT反代 já está em execução",
         ],
         TextKey::DuplicateInstanceMessage => [
             "本程序已在另一个登录会话中运行（例如另一个远程桌面连接），同一时间只能运行一份。本会话不再重复启动，已在运行的网关不受影响。",
             "本程式已在另一個登入工作階段中執行（例如另一個遠端桌面連線），同一時間只能執行一份。本工作階段不再重複啟動，已在執行的閘道不受影響。",
-            "Agent2API is already running in another sign-in session (for example, another Remote Desktop connection), and only one instance can run at a time. It was not started again in this session; the running gateway is unaffected.",
-            "Agent2API は別のサインイン セッション（別のリモート デスクトップ接続など）で既に実行されており、同時に実行できるのは 1 つだけです。このセッションでは再度起動しません。実行中のゲートウェイには影響しません。",
-            "Agent2API가 다른 로그인 세션(예: 다른 원격 데스크톱 연결)에서 이미 실행 중이며 한 번에 하나만 실행할 수 있습니다. 이 세션에서는 다시 시작하지 않습니다. 실행 중인 게이트웨이에는 영향이 없습니다.",
-            "O Agent2API já está em execução em outra sessão de logon (por exemplo, outra conexão de Área de Trabalho Remota), e apenas uma instância pode ser executada por vez. Ele não foi iniciado novamente nesta sessão; o gateway em execução não é afetado.",
+            "NaT反代 is already running in another sign-in session (for example, another Remote Desktop connection), and only one instance can run at a time. It was not started again in this session; the running gateway is unaffected.",
+            "NaT反代 は別のサインイン セッション（別のリモート デスクトップ接続など）で既に実行されており、同時に実行できるのは 1 つだけです。このセッションでは再度起動しません。実行中のゲートウェイには影響しません。",
+            "NaT反代가 다른 로그인 세션(예: 다른 원격 데스크톱 연결)에서 이미 실행 중이며 한 번에 하나만 실행할 수 있습니다. 이 세션에서는 다시 시작하지 않습니다. 실행 중인 게이트웨이에는 영향이 없습니다.",
+            "O NaT反代 já está em execução em outra sessão de logon (por exemplo, outra conexão de Área de Trabalho Remota), e apenas uma instância pode ser executada por vez. Ele não foi iniciado novamente nesta sessão; o gateway em execução não é afetado.",
         ],
         TextKey::UncleanExitTitle => [
             "检测到上次异常退出",
@@ -326,20 +326,20 @@ pub(crate) fn text_for(locale: Locale, key: TextKey) -> &'static str {
             "Saída anormal anterior detectada",
         ],
         TextKey::UncleanExitMessage => [
-            "检测到 Agent2API 上次未能正常退出（可能是内存不足、程序崩溃或被系统强制结束）。\n\n本次已重新启动，运行日志位于：{path}",
-            "偵測到 Agent2API 上次未能正常結束（可能是記憶體不足、程式當機或被系統強制結束）。\n\n本次已重新啟動，執行日誌位於：{path}",
-            "Agent2API did not exit cleanly on the previous run (this may have been caused by low memory, a crash, or forced termination).\n\nThe app has restarted normally. Runtime logs are located at: {path}",
-            "前回の実行時に Agent2API が正常に終了しませんでした（メモリ不足、クラッシュ、または強制終了の可能性があります）。\n\n今回は正常に再起動しました。実行ログの場所：{path}",
-            "이전 실행에서 Agent2API가 정상적으로 종료되지 않았습니다(메모리 부족, 충돌 또는 강제 종료 때문일 수 있습니다).\n\n이번에는 정상적으로 다시 시작되었습니다. 실행 로그 위치: {path}",
-            "O Agent2API não foi encerrado corretamente na execução anterior (isso pode ter ocorrido por falta de memória, falha inesperada ou encerramento forçado).\n\nO aplicativo foi reiniciado normalmente. Os logs de execução ficam em: {path}",
+            "检测到 NaT反代 上次未能正常退出（可能是内存不足、程序崩溃或被系统强制结束）。\n\n本次已重新启动，运行日志位于：{path}",
+            "偵測到 NaT反代 上次未能正常結束（可能是記憶體不足、程式當機或被系統強制結束）。\n\n本次已重新啟動，執行日誌位於：{path}",
+            "NaT反代 did not exit cleanly on the previous run (this may have been caused by low memory, a crash, or forced termination).\n\nThe app has restarted normally. Runtime logs are located at: {path}",
+            "前回の実行時に NaT反代 が正常に終了しませんでした（メモリ不足、クラッシュ、または強制終了の可能性があります）。\n\n今回は正常に再起動しました。実行ログの場所：{path}",
+            "이전 실행에서 NaT反代가 정상적으로 종료되지 않았습니다(메모리 부족, 충돌 또는 강제 종료 때문일 수 있습니다).\n\n이번에는 정상적으로 다시 시작되었습니다. 실행 로그 위치: {path}",
+            "O NaT反代 não foi encerrado corretamente na execução anterior (isso pode ter ocorrido por falta de memória, falha inesperada ou encerramento forçado).\n\nO aplicativo foi reiniciado normalmente. Os logs de execução ficam em: {path}",
         ],
         TextKey::ExitFailureTitle => [
-            "Agent2API 未完成退出操作",
-            "Agent2API 未完成結束操作",
-            "Agent2API Could Not Finish Exiting",
-            "Agent2API の終了処理が完了していません",
-            "Agent2API 종료 작업을 완료하지 못함",
-            "O Agent2API não concluiu a operação de saída",
+            "NaT反代 未完成退出操作",
+            "NaT反代 未完成結束操作",
+            "NaT反代 Could Not Finish Exiting",
+            "NaT反代 の終了処理が完了していません",
+            "NaT反代 종료 작업을 완료하지 못함",
+            "O NaT反代 não concluiu a operação de saída",
         ],
         TextKey::ExitCleanupFailed => [
             "未能确认本地网关和插件已安全停止，已取消自动退出、重启或安装。程序和托盘将保持打开；请查看运行日志。不会自动重试或强制终止。",
@@ -489,20 +489,20 @@ pub(crate) fn text_for(locale: Locale, key: TextKey) -> &'static str {
         ],
         TextKey::Images => ["图片", "圖片", "Images", "画像", "이미지", "Imagens"],
         TextKey::EncryptedBackup => [
-            "Agent2API 加密备份",
-            "Agent2API 加密備份",
-            "Agent2API Encrypted Backup",
-            "Agent2API 暗号化バックアップ",
-            "Agent2API 암호화 백업",
-            "Backup criptografado do Agent2API",
+            "NaT反代 加密备份",
+            "NaT反代 加密備份",
+            "NaT反代 Encrypted Backup",
+            "NaT反代 暗号化バックアップ",
+            "NaT反代 암호화 백업",
+            "Backup criptografado do NaT反代",
         ],
         TextKey::DatabaseBackup => [
-            "Agent2API 备份",
-            "Agent2API 備份",
-            "Agent2API Backup",
-            "Agent2API バックアップ",
-            "Agent2API 백업",
-            "Backup do Agent2API",
+            "NaT反代 备份",
+            "NaT反代 備份",
+            "NaT反代 Backup",
+            "NaT反代 バックアップ",
+            "NaT反代 백업",
+            "Backup do NaT反代",
         ],
     };
     values[locale as usize]
@@ -661,11 +661,11 @@ mod tests {
             startup_failure_message_for(Locale::En, "migration failed: permission denied");
         assert!(
             message
-                .starts_with("Agent2API startup was aborted: migration failed: permission denied")
+                .starts_with("NaT反代 startup was aborted: migration failed: permission denied")
         );
         assert!(message.contains("No existing data was changed or deleted"));
 
         let chinese = startup_failure_message_for(Locale::ZhHans, "原始错误");
-        assert!(chinese.starts_with("Agent2API 启动已中止：原始错误\n\n"));
+        assert!(chinese.starts_with("NaT反代 启动已中止：原始错误\n\n"));
     }
 }

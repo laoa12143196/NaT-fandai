@@ -140,7 +140,7 @@ async fn probe_version_source(
             .header("Accept", "application/json")
             .header(
                 "User-Agent",
-                format!("Agent2API/{}", env!("CARGO_PKG_VERSION")),
+                format!("NaT反代/{}", env!("CARGO_PKG_VERSION")),
             )
             .timeout(VERSION_PROBE_TIMEOUT)
             .send(),
@@ -322,7 +322,7 @@ pub(super) fn client_headers() -> Vec<(String, String)> {
         (
             "User-Agent".into(),
             format!(
-                "codex_cli_rs/{} ({}; {}) Agent2API/{}",
+                "codex_cli_rs/{} ({}; {}) NaT反代/{}",
                 version(),
                 std::env::consts::OS,
                 std::env::consts::ARCH,

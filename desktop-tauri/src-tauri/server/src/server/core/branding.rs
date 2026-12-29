@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 use crate::server::db::Db;
 
 pub const KEY: &str = "panelBranding";
-pub const DEFAULT_NAME: &str = "Agent2API";
+pub const DEFAULT_NAME: &str = "NaT反代";
 pub const MAX_LOGO_BYTES: usize = 2 * 1024 * 1024;
 pub const MAX_NAME_CHARS: usize = 64;
 

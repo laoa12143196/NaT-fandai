@@ -1,4 +1,4 @@
-/* Agent2API · 桌面端渲染层 */
+/* NaT反代 · 桌面端渲染层 */
 /* global workbuddyDesktop, wbI18n */
 
 const api = window.workbuddyDesktop;

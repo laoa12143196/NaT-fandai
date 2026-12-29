@@ -88,9 +88,9 @@ export function BrandingSettingsPanel({ disabled = false }: { disabled?: boolean
       </div>
       <div className='space-y-2'>
         <Label htmlFor={`${id}-name`}>{t('显示名称')}</Label>
-        <Input id={`${id}-name`} value={name} disabled={locked} autoComplete='off' placeholder='Agent2API'
+        <Input id={`${id}-name`} value={name} disabled={locked} autoComplete='off' placeholder='NaT反代'
           onChange={event => { setName(event.target.value); setDirty(true) }} />
-        <p className='m-0 text-xs text-muted-foreground'>{t('最多 64 个字符，留空恢复为 Agent2API。')}</p>
+        <p className='m-0 text-xs text-muted-foreground'>{t('最多 64 个字符，留空恢复为 NaT反代。')}</p>
       </div>
       <div className='space-y-2'>
         <Label htmlFor={`${id}-logo`}>{t('品牌 Logo')}</Label>

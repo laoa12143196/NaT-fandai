@@ -488,7 +488,7 @@ pub async fn test_provider(provider: &str, key_id: Option<&str>, operation: &str
         let test_limit = api_provider_meta(provider)
             .map(|meta| meta.default_max_results.min(5))
             .unwrap_or(5);
-        search_with_request(provider, &request, "Agent2API connectivity check", test_limit).await
+        search_with_request(provider, &request, "NaT反代 connectivity check", test_limit).await
             .and_then(|sources| if sources.is_empty() {
                 Err(SearchError::new(SearchErrorCode::NoResults, "The search provider returned no results"))
             } else { Ok(sources.len()) })

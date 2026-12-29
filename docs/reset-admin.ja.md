@@ -22,7 +22,7 @@ WAL モードで動作しており、実行中に書き込むと上書きされ�
 | --- | --- |
 | Windows デスクトップ | トレイアイコンを右クリック → **終了**（ウィンドウを閉じるだけでは不十分。既定ではトレイに格納されプロセスは残ります） |
 | macOS / Linux デスクトップ | トレイ / メニューバーのアイコン → **終了**（macOS は `Cmd+Q` の後、トレイアイコンが消えたことを確認） |
-| Windows サーバー | 管理者 PowerShell：`Stop-Service Agent2API` |
+| Windows サーバー | 管理者 PowerShell：`Stop-Service NaT反代` |
 | Linux サーバー | `sudo systemctl stop agent2api` |
 | Docker | compose ディレクトリで `docker compose stop` |
 

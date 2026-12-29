@@ -1,6 +1,6 @@
 //! 桌面客户端自身更新（远端模式下不依赖本机网关与 SQLite 数据库）。
 //!
-//! 只访问 Agent2API 官网及官方 CDN，复用服务端同源的 URL 校验、版本比较、
+//! 只访问 NaT反代 官网及官方 CDN，复用服务端同源的 URL 校验、版本比较、
 //! 安装包挑选与 SHA-256 核验规则；下载落入受控的 `{config_dir}/updates`，
 //! 安装执行交给既有 `crate::exit::run_installer`。
 
@@ -298,7 +298,7 @@ async fn website_request(
     timeout_ms: Option<u64>,
 ) -> Result<reqwest::Response, String> {
     if !website::trusted_url(value) {
-        return Err("更新只允许访问 Agent2API 官网".to_string());
+        return Err("更新只允许访问 NaT反代 官网".to_string());
     }
     let download = website::download_url(value);
     let valid: fn(&str) -> bool = if website::api_url(value) {

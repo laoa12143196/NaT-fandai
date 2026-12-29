@@ -22,7 +22,7 @@
 | --- | --- |
 | Windows 데스크톱 | 트레이 아이콘 우클릭 → **종료**(창만 닫으면 부족합니다. 기본값이 트레이로 숨기므로 프로세스가 남습니다) |
 | macOS / Linux 데스크톱 | 트레이 / 메뉴 막대 아이콘 → **종료**(macOS는 `Cmd+Q` 후 트레이 아이콘이 사라졌는지 확인) |
-| Windows 서버 | 관리자 PowerShell: `Stop-Service Agent2API` |
+| Windows 서버 | 관리자 PowerShell: `Stop-Service NaT反代` |
 | Linux 서버 | `sudo systemctl stop agent2api` |
 | Docker | compose 디렉터리에서 `docker compose stop` |
 

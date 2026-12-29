@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agent2API
+# NaT反代
 
 **Gateway de roteamento de IA + gerenciamento de clientes Agent, unificando APIs de modelos e configurações locais**
 
@@ -18,7 +18,7 @@
 
 ---
 
-O Agent2API é um **gateway de roteamento de IA com gerenciamento de clientes Agent**. Ele conecta provedores personalizados a uma API unificada e centraliza o roteamento de contas, mapeamento de modelos, chaves do gateway e relatórios. Também permite importar, alternar e visualizar previamente as configurações de conexão de clientes Agent locais.
+O NaT反代 é um **gateway de roteamento de IA com gerenciamento de clientes Agent**. Ele conecta provedores personalizados a uma API unificada e centraliza o roteamento de contas, mapeamento de modelos, chaves do gateway e relatórios. Também permite importar, alternar e visualizar previamente as configurações de conexão de clientes Agent locais.
 
 ## ✨ Principais recursos
 
@@ -40,23 +40,23 @@ Agradecemos à Beichen API e à IPWO por patrocinarem este projeto.
 <table>
 <tr>
 <td width="180" align="center"><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><img src="../desktop-tauri/ui/assets/providers/beichen.png" alt="Beichen API" width="64" /><br /><strong>Beichen API</strong></a></td>
-<td><strong>Uma API para vários modelos de referência.</strong><br />A Beichen oferece uma API de IA intermediária compatível com OpenAI, com respostas em streaming e suporte à conexão de modelos de raciocínio prolongado. Selecione o primeiro cartão em Adicionar conta → Modelos de API no Agent2API e informe sua API Key junto ao endereço preenchido automaticamente.<br /><br /><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><strong>Cadastrar / Obter API Key ↗</strong></a></td>
+<td><strong>Uma API para vários modelos de referência.</strong><br />A Beichen oferece uma API de IA intermediária compatível com OpenAI, com respostas em streaming e suporte à conexão de modelos de raciocínio prolongado. Selecione o primeiro cartão em Adicionar conta → Modelos de API no NaT反代 e informe sua API Key junto ao endereço preenchido automaticamente.<br /><br /><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><strong>Cadastrar / Obter API Key ↗</strong></a></td>
 </tr>
 <tr>
 <td width="180" align="center"><a href="https://www.ipwo.net/?code=LQW28BAYK"><img src="../desktop-tauri/ui/assets/sponsors/ipwo.png" alt="IPWO" width="140" /><br /><strong>IPs residenciais IPWO</strong></a></td>
-<td><strong>Planos de proxies residenciais dinâmicos, estáticos e ilimitados.</strong><br />A IPWO oferece IPs residenciais em várias regiões, com seleção por país e cidade e suporte a HTTP(S) / SOCKS5. Adicione o endereço recebido na página "Proxy de rede" do Agent2API para usar com contas e rotas de serviço.<br /><br /><a href="https://www.ipwo.net/?code=LQW28BAYK"><strong>Ver planos / Obter IPs residenciais ↗</strong></a></td>
+<td><strong>Planos de proxies residenciais dinâmicos, estáticos e ilimitados.</strong><br />A IPWO oferece IPs residenciais em várias regiões, com seleção por país e cidade e suporte a HTTP(S) / SOCKS5. Adicione o endereço recebido na página "Proxy de rede" do NaT反代 para usar com contas e rotas de serviço.<br /><br /><a href="https://www.ipwo.net/?code=LQW28BAYK"><strong>Ver planos / Obter IPs residenciais ↗</strong></a></td>
 </tr>
 </table>
 
 ## 💬 Comunidade e suporte
 
-- **Grupos do QQ**: grupos de chat do Agent2API; pesquise o número do grupo no QQ para entrar.
+- **Grupos do QQ**: grupos de chat do NaT反代; pesquise o número do grupo no QQ para entrar.
   - Grupo 1: `1127656296`
   - Grupo 2: `1130894674`
   - Grupo 3: `1108276647`
 - **Grupo do Telegram**: <https://t.me/+9gM8YPvgRL02NGRl>
 - **🐛 Feedback e contribuições**: use [Issues](https://github.com/aimod-cc/Agent2API/issues) para relatar bugs ou propor recursos. Antes de abrir um pull request, leia o [Guia de PR](../.agents/skills/pr-guide/SKILL.md) (use o branch `main`, discuta novos recursos primeiro em uma issue e envie ajustes específicos de provedor ao repositório de plugins correspondente).
-- **💖 Doação**: se o Agent2API ajuda você, fique à vontade para [pagar um café ao autor](./SPONSOR.md); doações são voluntárias e não desbloqueiam nada.
+- **💖 Doação**: se o NaT反代 ajuda você, fique à vontade para [pagar um café ao autor](./SPONSOR.md); doações são voluntárias e não desbloqueiam nada.
 - **🤝 Patrocínio / negócios**: quer patrocinar o projeto ou divulgar seu produto aqui? Envie um e-mail para [541675139@qq.com](mailto:541675139@qq.com).
 
 ## 🚀 Início rápido
@@ -65,7 +65,7 @@ Três formas — escolha a que combina com o seu ambiente; **o guia completo de 
 
 | Forma | Artefato | Interface |
 | --- | --- | --- |
-| **Desktop** (Windows / macOS / Linux) | `Agent2API_<versão>_x64-setup.exe`, `_universal.dmg`, `_amd64.deb`, `_amd64.AppImage` | Janela do app |
+| **Desktop** (Windows / macOS / Linux) | `NaT反代_<versão>_x64-setup.exe`, `_universal.dmg`, `_amd64.deb`, `_amd64.AppImage` | Janela do app |
 | **Servidor** (Windows Server / Linux, sem GUI) | `agent2api-server-windows-amd64.zip`, `agent2api-server-linux-<arch>.tar.gz` | Painel no navegador |
 | **Docker** | `aimodcc/agent2api:latest` (amd64 / arm64) | Painel no navegador |
 
@@ -92,7 +92,7 @@ docker run -d --name agent2api --restart unless-stopped -p 3065:3065 -v ./data:/
 
 Em qualquer forma, abra o painel depois (`http://127.0.0.1:3065/`; use o IP do host nas formas servidor e Docker), registre o administrador e crie uma chave na página "Gateway Keys". Teste de conectividade: `curl http://127.0.0.1:3065/health`
 
-**Celular**: abra `http://<IP do gateway>:3065/m` no navegador (dá para "Adicionar à tela inicial" e virar um PWA em tela cheia). Para um ícone próprio, instale o `Agent2API-<versão>.apk` (Android) ou `Agent2API-<versão>.ipa` (iOS, não assinado — reassine você mesmo) do Release. Detalhes: [Instalação e implantação → Celular](install.pt-BR.md#celular).
+**Celular**: abra `http://<IP do gateway>:3065/m` no navegador (dá para "Adicionar à tela inicial" e virar um PWA em tela cheia). Para um ícone próprio, instale o `NaT反代-<versão>.apk` (Android) ou `NaT反代-<versão>.ipa` (iOS, não assinado — reassine você mesmo) do Release. Detalhes: [Instalação e implantação → Celular](install.pt-BR.md#celular).
 
 ## 📸 Guia visual e capturas de tela
 
@@ -192,7 +192,7 @@ npm run tauri:build        # Compila o instalador do desktop
 npm run build:icon         # Gera a imagem-fonte do ícone (rode após mudar o design do ícone e depois rode tauri icon)
 ```
 
-O artefato de build é `target/release/bundle/nsis/Agent2API_<versão>_x64-setup.exe` (cerca de 8,6 MB na 3.0; o `src-tauri/.cargo/config.toml` aponta o `target-dir` do cargo para o `target/` na raiz do projeto).
+O artefato de build é `target/release/bundle/nsis/NaT反代_<versão>_x64-setup.exe` (cerca de 8,6 MB na 3.0; o `src-tauri/.cargo/config.toml` aponta o `target-dir` do cargo para o `target/` na raiz do projeto).
 
 O `.dmg` do macOS **só pode ser compilado no macOS** (`npm --prefix desktop-tauri run build -- --target universal-apple-darwin`) — não há compilação cruzada a partir do Windows, então o artefato oficial sai do workflow `build` da CI (`macos-latest`, dois alvos mesclados). Os pacotes do desktop Linux saem do job `linux-desktop` do mesmo workflow (deb + AppImage); as imagens Docker e os pacotes de servidor usados na atualização dentro do contêiner saem do job `linux-server`, que reaproveita o caminho de compilação do Dockerfile, de modo que o executável dentro do pacote vem da mesma toolchain da imagem.
 

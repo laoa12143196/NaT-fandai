@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Agent2API 服务端安装脚本（Linux，无界面形态）。
+# NaT反代 服务端安装脚本（Linux，无界面形态）。
 #
 #   sudo bash install.sh                   安装 / 重装（默认以当前登录账号运行，不新建系统账号）
 #   sudo bash install.sh --user <用户名>   指定某个已存在的登录账号运行或切换（含 root）
@@ -263,7 +263,7 @@ write_service_unit() {
 
   cat > "$UNIT_PATH" <<EOF
 [Unit]
-Description=Agent2API 网关（多提供商本地网关，无界面服务形态）
+Description=NaT反代 网关（多提供商本地网关，无界面服务形态）
 Documentation=https://github.com/Agent2API/agent2api
 After=network-online.target
 Wants=network-online.target
@@ -399,12 +399,12 @@ configure_updater() {
   chown root:"$unit_group" "$state_dir/ready.json" || return 1
   chmod 0660 "$state_dir/ready.json" || return 1
   if [ ! -e "$CONF_DIR/updater.env" ]; then
-    printf '# 更新只通过官网获取；需要代理时可在此配置 HTTPS_PROXY。\n' > "$CONF_DIR/updater.env" || return 1
+    printf '# 默认从官网获取更新；需要代理时可在此配置 HTTPS_PROXY。\n# 使用自建更新源时，把与 agent2api.env 相同的\n# AGENT2API_UPDATE_SOURCE_URL / AGENT2API_UPDATE_SOURCE_REPOSITORY 写在这里。\n' > "$CONF_DIR/updater.env" || return 1
     chmod 0600 "$CONF_DIR/updater.env" || return 1
   fi
   cat > /etc/systemd/system/agent2api-updater.socket <<EOF || return 1
 [Unit]
-Description=Agent2API local update channel
+Description=NaT反代 local update channel
 [Socket]
 ListenStream=/run/agent2api-updater/control.sock
 SocketUser=root
@@ -418,7 +418,7 @@ WantedBy=sockets.target
 EOF
   cat > /etc/systemd/system/agent2api-updater@.service <<EOF || return 1
 [Unit]
-Description=Agent2API restricted update worker
+Description=NaT反代 restricted update worker
 CollectMode=inactive-or-failed
 [Service]
 Type=exec

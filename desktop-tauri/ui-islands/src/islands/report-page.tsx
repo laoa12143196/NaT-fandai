@@ -13,6 +13,7 @@ import {
 } from './report-charts'
 import { t } from '../i18n'
 import { ReportOverview } from './report/overview-panel'
+import { ReportRankingCard, ReportTotalCard } from './report/report-summary-showcase'
 import { RankPanel } from './report/rank-panel'
 import { ActivityPanel } from './report/activity-panel'
 import { CacheWindows, CacheTrendPanel } from './report/cache-panels'
@@ -553,6 +554,13 @@ function ReportPage() {
     return label || row.id
   }, [])
 
+  /** 参考稿里的 Token 排行：优先账号维度，没有账号数据时退回模型维度 */
+  const ranking = accountList && accountList.length
+    ? { title: t('账号 Token 排名'), kindLabel: t('账号'), rows: accountList as StatsGroup[] }
+    : modelList && modelList.length
+      ? { title: t('模型 Token 排名'), kindLabel: t('模型'), rows: modelList as StatsGroup[] }
+      : null
+
   const modelColors = React.useMemo(() => modelColorMap(modelList || (summary?.cacheTrend24h || []).flatMap(hour =>
     (hour.models || []).map(row => ({ model: row.model, label: row.label, tokens: row.tokens })))), [modelList, summary?.cacheTrend24h])
 
@@ -574,6 +582,10 @@ function ReportPage() {
           </div>
         </PageHeader>
         <ReportOverview summary={summary} loading={loading} />
+
+        <ReportTotalCard fallbackTokens={summary?.overview?.tokens} />
+
+        {ranking ? <ReportRankingCard title={ranking.title} rangeLabel={RANGE_LABEL[rangeKey] || ''} kindLabel={ranking.kindLabel} rows={ranking.rows} /> : null}
 
       {/* ── Top 提供商 / Top 账号（并排两张卡，各自独立判断显隐）── */}
       <div className='report-rank-grid'>

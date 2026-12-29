@@ -55,7 +55,7 @@ mod imp {
 
     /// 本产品用过的产品名。NSIS 在 currentUser 模式下把这些名字同时用作
     /// 安装目录名（`%LOCALAPPDATA%\<产品名>`）、卸载键名与快捷方式名。
-    const PRODUCT_NAMES: [&str; 2] = ["Agent2API", "WorkBuddy 本地代理"];
+    const PRODUCT_NAMES: [&str; 3] = ["NaT反代", "Agent2API", "WorkBuddy 本地代理"];
 
     /// 旧安装目录里可能出现的主程序文件名。
     ///

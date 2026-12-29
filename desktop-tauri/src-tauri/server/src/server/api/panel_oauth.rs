@@ -365,7 +365,7 @@ pub async fn get_oauth_callback(
             None => html_popup_result(
                 true,
                 &format!("{} 登录成功", result.provider_label),
-                "授权已完成，请返回 Agent2API 窗口，此页面即将自动关闭。",
+                "授权已完成，请返回 NaT反代 窗口，此页面即将自动关闭。",
             ),
             Some(err) => html_popup_result(
                 false,

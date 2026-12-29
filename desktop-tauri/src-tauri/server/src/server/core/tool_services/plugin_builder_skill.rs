@@ -1,4 +1,4 @@
-//! 「Agent2API插件制作」内置本地 Agent Skill 包。
+//! 「NaT反代插件制作」内置本地 Agent Skill 包。
 //!
 //! 纯规范与模板型 Skill：直接写入目标客户端的 skills 目录（`<root>/agent2api-plugin-builder/`），
 //! 无需网关 API Key、无需外部运行时脚本，也不暴露任何运行时 HTTP/MCP 端点。
@@ -9,7 +9,7 @@ use super::skill_package::SkillFile;
 
 pub const PLUGIN_BUILDER_SERVICE_ID: &str = "plugin-builder";
 pub const PLUGIN_BUILDER_SKILL_NAME: &str = "agent2api-plugin-builder";
-pub const PLUGIN_BUILDER_SKILL_VERSION: &str = "1.0.16";
+pub const PLUGIN_BUILDER_SKILL_VERSION: &str = "1.0.17";
 pub const PLUGIN_BUILDER_DOCS_URL: &str = "https://agent2api.dev/plugin-docs";
 
 const SKILL_MD: &str = include_str!("plugin_builder_assets/SKILL.md");
@@ -109,7 +109,7 @@ mod tests {
             .as_str()
             .expect("description must be a YAML string");
         assert!(desc.contains("plugin types: Provider Plugins"));
-        assert_eq!(doc["metadata"]["author"].as_str(), Some("Agent2API"));
+        assert_eq!(doc["metadata"]["author"].as_str(), Some("NaT反代"));
         assert_eq!(
             doc["metadata"]["version"].as_str(),
             Some(PLUGIN_BUILDER_SKILL_VERSION)

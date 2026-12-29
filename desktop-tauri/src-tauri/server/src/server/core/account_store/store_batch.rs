@@ -1,4 +1,4 @@
-//! 账号批量操作（Agent2API W3-T4 从 `store_crud.rs` 拆出，单文件行数约定）。
+//! 账号批量操作（NaT反代 W3-T4 从 `store_crud.rs` 拆出，单文件行数约定）。
 //!
 //!   batch_update  批量修改（启用状态 / 代理 / 并发 / 查询 / 限制器；逐账号调 apply_patch）
 //!   batch_remove  批量删除（不存在的 id 记入 failed，不中断整批）

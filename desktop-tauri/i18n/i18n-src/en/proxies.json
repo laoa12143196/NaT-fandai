@@ -40,7 +40,7 @@
   "下载线路 / 存放目录没能写进配置（本次下载已按新设置走，重启后会恢复原值）": "The route / folder could not be saved to the config (this download uses the new settings; they revert after a restart)",
   "不再提供": "No longer available",
   "不再提醒": "Do not show again",
-  "为降低维护成本、资源占用及合规风险，Agent2API 已停止提供代理订阅与内置代理内核相关功能。": "To reduce maintenance costs, resource usage and compliance risks, Agent2API no longer provides proxy subscriptions or built-in proxy kernel features.",
+  "为降低维护成本、资源占用及合规风险，NaT反代 已停止提供代理订阅与内置代理内核相关功能。": "To reduce maintenance costs, resource usage and compliance risks, NaT反代 no longer provides proxy subscriptions or built-in proxy kernel features.",
   "之前使用订阅节点？": "Previously using subscription nodes?",
   "也可以把二维码截图直接粘贴到弹窗里（Ctrl+V）": "You can also paste a QR code screenshot directly into this dialog (Ctrl+V)",
   "二维码里没有订阅链接": "No subscription URL found in the QR code",

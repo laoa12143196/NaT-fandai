@@ -204,7 +204,7 @@ impl AccountStore {
         let id = format!("user-{uid}");
         // 只读这一行（不再读全量）：既有记录是「更新」还是「新建」全靠它分支
         let existing = self.record_by_id(&_guard, &id);
-        // ── 撞 id 保护（Agent2API W3-T4）────────────────────────────
+        // ── 撞 id 保护（NaT反代 W3-T4）────────────────────────────
         // 小浣熊账号的 id 也是 `user-<数字>` 形态（`add_raccoon_account` 与
         // 旧数据导入都这么生成），而它的 userId 可能正好与某个 workbuddy 账号的
         // uid 相同（两家 id 空间独立）。若这里沿用既有记录，这条 workbuddy 会话

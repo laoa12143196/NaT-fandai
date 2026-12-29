@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "scope": "Brand-asset source and license inventory only; not runtime provider metadata.",
   "pathBasis": {
-    "desktopFile": "relative to Agent2API repository root",
+    "desktopFile": "relative to NaT反代 repository root",
     "pluginFile": "relative to Agent2Providers repository root"
   },
   "applicationLicenses": {
-    "Agent2API": {
+    "NaT反代": {
       "license": "AGPL-3.0",
       "licenseFile": "LICENSE"
     },

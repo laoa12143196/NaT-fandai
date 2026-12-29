@@ -808,7 +808,7 @@ async fn third_party_prepare(connection: Option<&str>, payload: &Value) -> Resul
                         PackInstallSource::CommunityWasm {
                             repository: repo.clone().unwrap_or_default(),
                         },
-                        "Agent2API 社区".to_string(),
+                        "NaT反代 社区".to_string(),
                     )
                 } else {
                     let sname = entry["sourceName"]

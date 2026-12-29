@@ -148,7 +148,7 @@ pub fn extract_user_data_dir(cmd: &[OsString]) -> Option<PathBuf> {
     None
 }
 
-/// 判断命令行中的 `--user-data-dir` 是否位于 Agent2API 托管的多开隔离根目录下。
+/// 判断命令行中的 `--user-data-dir` 是否位于 NaT反代 托管的多开隔离根目录下。
 pub fn is_managed_user_data_arg(cmd: &[OsString]) -> bool {
     is_under_root(cmd, &instances_root())
 }

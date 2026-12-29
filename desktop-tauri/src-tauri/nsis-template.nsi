@@ -5,7 +5,7 @@
 ; `!macro ReadPreviousInstallDir` 及其两处调用（见文件中部注释）。
 ;
 ; ── 为什么要 fork ──────────────────────────────────────────────
-; publisher 从 `aimod-cc` 改成 `Agent2API` 之后，上游用
+; publisher 从 `aimod-cc` 改成 `NaT反代` 之后，上游用
 ; `Software\<publisher>\<productName>` 定位旧安装目录，老用户升级时
 ; 读到空串，拼出 `uninstall.exe _?=`，卸载器当场失败。fork 的补丁按
 ; 「InstallLocation → 当前 publisher 键 → 旧 publisher 键」回退取目录。
@@ -89,7 +89,7 @@ ${StrLoc}
 !define ESTIMATEDSIZE "{{estimated_size}}"
 !define STARTMENUFOLDER "{{start_menu_folder}}"
 
-; Agent2API 补丁：publisher 改过名（aimod-cc → Agent2API），旧安装的
+; NaT反代 补丁：publisher 改过名（aimod-cc → NaT反代），旧安装的
 ; 目录记录不在 ${MANUPRODUCTKEY} 下。这个宏按三级顺序把上一次的安装
 ; 目录读进 $4，带引号的值先剥掉首尾引号（`_?=` 只认裸路径）。
 ; 使用方：.onInit 的 RestorePreviousInstallLocation、PageLeaveReinstall。

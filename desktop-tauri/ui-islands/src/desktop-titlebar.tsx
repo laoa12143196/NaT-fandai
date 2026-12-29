@@ -40,7 +40,7 @@ function TitleBar({ api }: { api: WindowBridge }) {
   }, [api, sync])
   const isMac = api.platform === 'macos'
   const selected = target()
-  const title = selected ? `${api.title?.startsWith('[Dev]') ? '[Dev] ' : ''}${branding.displayName} · ${displayName(selected)}` : branding.displayName === 'Agent2API' ? api.title || t('Agent2API · 多提供商本地网关')
+  const title = selected ? `${api.title?.startsWith('[Dev]') ? '[Dev] ' : ''}${branding.displayName} · ${displayName(selected)}` : branding.displayName === 'NaT反代' ? api.title || t('NaT反代 · 多提供商本地网关')
     : `${api.title?.startsWith('[Dev]') ? '[Dev] ' : ''}${branding.displayName}`
   return <WindowTitleBar className={isMac ? 'titlebar is-macos pl-[84px] pr-3.5' : 'titlebar'}>
     <div className='titlebar-brand pointer-events-none flex min-w-0 items-center gap-2 text-[12.5px] font-semibold [&_*]:pointer-events-none'>
@@ -56,11 +56,13 @@ function TitleBar({ api }: { api: WindowBridge }) {
 
 function mount() {
   if ((!document.getElementById('desktop-app') && !document.getElementById('login-app')) || !bridge?.platform || bridge.platform === 'web') return
+  // 主面板在 Windows / Linux 上把窗口控制并入应用顶栏；登录页仍使用独立标题栏。
+  if (document.getElementById('desktop-app') && !document.getElementById('login-app') && bridge.platform !== 'macos') return
   if (bridge.platform !== 'macos' && (!bridge.windowMinimize || !bridge.windowToggleMaximize || !bridge.windowClose)) return
   const container = document.createElement('div')
   document.body.prepend(container)
   document.body.classList.add('has-titlebar')
-  document.title = bridge.title || t('Agent2API · 多提供商本地网关')
+  document.title = bridge.title || t('NaT反代 · 多提供商本地网关')
   flushSync(() => createRoot(container).render(<TitleBar api={bridge} />))
 }
 

@@ -1,14 +1,14 @@
 ---
 name: agent2api-plugin-builder
-description: "Guide for building, packaging, testing, and publishing Agent2API third-party plugins across all three sandboxed plugin types: Provider Plugins (Agent & Web standalone WASM), Scheduled Task Plugins (QuickJS-NG single-file JS), and Local Usage Collector Plugins (offline read-only WASM). Use whenever the user wants to create, modify, debug, package, or publish an Agent2API plugin, provider adapter, check-in/keep-alive task script, or local client usage collector."
+description: "Guide for building, packaging, testing, and publishing NaT反代 third-party plugins across all three sandboxed plugin types: Provider Plugins (Agent & Web standalone WASM), Scheduled Task Plugins (QuickJS-NG single-file JS), and Local Usage Collector Plugins (offline read-only WASM). Use whenever the user wants to create, modify, debug, package, or publish an NaT反代 plugin, provider adapter, check-in/keep-alive task script, or local client usage collector."
 metadata:
-  author: Agent2API
+  author: NaT反代
   version: "1.0.16"
 ---
 
-# Agent2API Plugin Builder
+# NaT反代 Plugin Builder
 
-Use this skill whenever the user asks to create, adapt, package, test, or publish a plugin for **Agent2API**.
+Use this skill whenever the user asks to create, adapt, package, test, or publish a plugin for **NaT反代**.
 
 Online docs & templates: https://agent2api.dev/plugin-docs
 
@@ -18,11 +18,11 @@ Pick the plugin type first, then read **only** the corresponding reference manua
 
 | Need | Plugin Type | Runtime & Language | Read Reference |
 | --- | --- | --- | --- |
-| Connect a new Agent CLI / IDE or Web AI chat service to Agent2API's `/v1/*` gateway | **Provider Plugin** (Agent or Web) | No-WASI WASM (`wasm32-unknown-unknown`, Rust + `agent2api-wasm-sdk`) | `references/provider-plugin.md` |
+| Connect a new Agent CLI / IDE or Web AI chat service to NaT反代's `/v1/*` gateway | **Provider Plugin** (Agent or Web) | No-WASI WASM (`wasm32-unknown-unknown`, Rust + `agent2api-wasm-sdk`) | `references/provider-plugin.md` |
 | Run scheduled check-in, login keep-alive, quota polling, or notifications on Cron | **Scheduled Task Plugin** | Embedded QuickJS-NG sandbox (single-file `.js` or `.zip`) | `references/task-plugin.md` |
 | Collect token usage & latency from a local AI client's logs or SQLite DB | **Usage Collector Plugin** | Offline read-only WASM (`wasm32-unknown-unknown`, Rust + `agent2api-collector-sdk`) | `references/collector-plugin.md` |
 
-If the user only wants to connect a standard OpenAI / Anthropic / Gemini API-key service, remind them that Agent2API already supports **Custom Providers / API Templates** directly in the app without writing a plugin.
+If the user only wants to connect a standard OpenAI / Anthropic / Gemini API-key service, remind them that NaT反代 already supports **Custom Providers / API Templates** directly in the app without writing a plugin.
 
 ## 2. Hard Security Redlines (Never Violate)
 
@@ -31,7 +31,7 @@ If the user only wants to connect a standard OpenAI / Anthropic / Gemini API-key
    - Provider plugins: `wasm.json` `origins` accepts **exact** `https://host[:port]` origins and **constrained single-label subdomain wildcards** (`https://*.<registrable-domain>`, default port 443 only; no multi-level subdomains, no bare-domain match, no public suffixes or shared multi-tenant cloud/hosting domains, no paths, query strings, or credentials; direct connections still block private/loopback IPs and never follow redirects).
    - Collector plugins: **strictly offline and read-only** — zero network capabilities, only the 4 permitted capabilities (`collector.fs.v1`, `collector.sqlite.v1`, `clock.v1`, `runtime.platform.v1`), and at least one `allowed_roots` entry.
    - Task plugins: declare `permissions.domains`, `permissions.notify`, and (if using interactive CAPTCHA prompts) `permissions.captcha`; mark every password/cookie/token field with `"secret": true`.
-3. **No custom frontend bundles**: Never ship a `ui/` directory or `pack.json.ui` in provider or collector plugins. Agent2API renders declared login forms and task forms natively on desktop, web, and mobile.
+3. **No custom frontend bundles**: Never ship a `ui/` directory or `pack.json.ui` in provider or collector plugins. NaT反代 renders declared login forms and task forms natively on desktop, web, and mobile.
 4. **Honest verification status**: Keep `"verified": false` in `wasm.json` until verified end-to-end against real live accounts. Compiling or packaging alone does not equal live verification.
 5. **Never bypass anti-bot/CAPTCHA or spoof official identity**: Surface upstream restrictions or interactive verification to the user through host login interactions instead of spoofing prompts or bypassing checks.
 6. **Protect local user data during testing**: When running a local `agent2api-server` for smoke tests, always isolate with a temporary `AGENT2API_PROXY_HOME`, temporary `AGENT2API_PROXY_PORT`, and `AGENT2API_HOST=127.0.0.1` so the user's production `~/.agent2api` database is never touched.
@@ -46,7 +46,7 @@ If the user only wants to connect a standard OpenAI / Anthropic / Gemini API-key
    - Provider ZIP: `{id}-{version}-wasm32-unknown-unknown.zip` (ZIP ≤ 24 MiB, `.wasm` ≤ 16 MiB, files at ZIP root)
    - Task plugin: `script.js` (≤ 256 KB) or `{id}-{version}-task-script.zip` (≤ 2 MB)
    - Collector ZIP: `{id}-{version}-wasm32-unknown-unknown.zip` (ZIP ≤ 16 MiB, ≤ 128 entries, files at ZIP root)
-5. Test local import in Agent2API (`Plugins → More actions → Install from file`, or `Scheduled Tasks → Task Plugins → Import script / ZIP`), inspect the permission preview, and verify core behavior.
+5. Test local import in NaT反代 (`Plugins → More actions → Install from file`, or `Scheduled Tasks → Task Plugins → Import script / ZIP`), inspect the permission preview, and verify core behavior.
 
 ## 4. Publishing Third-Party Plugins (All 3 Categories)
 
@@ -62,7 +62,7 @@ Provider, Scheduled Task, and Usage Collector plugins all share the three third-
 4. Do not reuse official plugin ID prefixes or collide with already indexed IDs.
 
 ### Option B: Direct GitHub Install
-Users can paste `owner/repo` or the repository URL directly into Agent2API (**Plugins → More actions → Install from GitHub** or remote install dialog). Agent2API inspects the release archive and shows category-specific permission previews (`origins` + caps for providers, `allowed_roots` + read-only caps for collectors, domain allowlist + notify for tasks) before installation.
+Users can paste `owner/repo` or the repository URL directly into NaT反代 (**Plugins → More actions → Install from GitHub** or remote install dialog). NaT反代 inspects the release archive and shows category-specific permission previews (`origins` + caps for providers, `allowed_roots` + read-only caps for collectors, domain allowlist + notify for tasks) before installation.
 
 ### Option C: Custom Plugin Source (`schemaVersion: 2`, backward-compatible with `1`)
 Serve a static JSON file over public HTTPS (no localhost/private IPs) supporting all categories (`"agent"`, `"web"`, `"scheduled_task"`, `"local_collector"`):

@@ -2,7 +2,7 @@
 
 > 返回 [插件开发总览](./plugin-development.md)
 
-Agent2API 的 **提供商插件（Provider Plugin）** 用于将新的 AI 服务、Agent 账号体系或网页 AI 客户端接入网关的统一接口（OpenAI Chat / Responses / Images 与 Anthropic Messages）。
+NaT反代 的 **提供商插件（Provider Plugin）** 用于将新的 AI 服务、Agent 账号体系或网页 AI 客户端接入网关的统一接口（OpenAI Chat / Responses / Images 与 Anthropic Messages）。
 
 所有提供商插件均采用 **独立 WebAssembly 沙箱包**（目标三元组固定为 `wasm32-unknown-unknown`）：一份包跨 Windows / macOS / Linux / Docker 通用，不依赖 WASI，不允许携带可执行网页，只能通过受控宿主接口发起白名单内的网络请求与操作自身账号数据。
 
@@ -291,7 +291,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
 
 ### 4.3 本地导入验证
 
-1. 打开 Agent2API → 侧边栏 **「插件」** → 右上角 **「更多操作 → 从文件安装…」**。
+1. 打开 NaT反代 → 侧边栏 **「插件」** → 右上角 **「更多操作 → 从文件安装…」**。
 2. 拖入刚打好的 `.zip` 包，网关会先在临时区校验协议、ABI、入口、权限清单与沙箱规则并展示预览。
 3. 确认安装后，前往 **「添加账号」** 和 **「模型测试」** 验证登录、模型目录与真实对话转发；若启动失败，可在卡片底部点击 **「加载诊断」** 查看具体报错。
 
@@ -299,7 +299,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
 
 ## 五、发布给其他用户（社区自动收录 / 自定义源）
 
-1. **推荐：参与「Agent2API 社区」自动收录**
+1. **推荐：参与「NaT反代 社区」自动收录**
    - 将仓库公开托管在 GitHub，并确保发布的 Git Tag 根目录存在有效的 `pack.json` 与 `wasm.json`；
    - 创建正式 Release 并上传 `{id}-{version}-wasm32-unknown-unknown.zip`（建议同步上传 `.sha256` 文件）；
    - 在 GitHub 仓库 Topics 添加 **`agent2api-plugin`**，官网后台定时扫描通过校验后即自动上架。
@@ -325,7 +325,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - **统一放宽前置依赖与短信初始验证**：全部非阿里云 `login.captcha.*.v1`（含原有 `geetest`、`alicom4` 与新增 7 款）均放宽为搭配 `login.interaction.v1` 或 `login.sms.v1` 任一即可，且除极验三代外均支持在 `sms.challenge` 中声明为短信初始人机验证，同时全面支持交互式登录步骤与短信动态挑战。
   - **受控承载页隔离架构**：`tcaptcha`、`yidun`、`dingxiang`、`turnstile`、`recaptcha`、`hcaptcha` 经由主程序专用静态端点 `/api/plugin-captcha/frame/{engine}` 承载（按引擎严格 CSP、禁用 `connect-src 'self'`、`MessageChannel` 独占握手），避免空来源 `srcdoc` 触发风控或域名拒绝；对强绑官网域名的站点（如 Turnstile `110200`），可搭配桌面端 `login.webview-capture.v1` 兜底。
   - **`agent2api-wasm-sdk` 同步更新**：补齐 `login::{Tcaptcha, Geetest4, Yidun, Dingxiang, Turnstile, Recaptcha, Hcaptcha}`、`Captcha::*` 构造器与 `login::sms::Challenge::*` 变体。
-- **生效版本**：主程序 `3.7.7` 之后的发布版本、更新后的 `agent2api-wasm-sdk` 及内置「Agent2API 插件制作」Skill（`1.0.16`）。
+- **生效版本**：主程序 `3.7.7` 之后的发布版本、更新后的 `agent2api-wasm-sdk` 及内置「NaT反代 插件制作」Skill（`1.0.16`）。
 - **兼容性与迁移**
   - **既有官方与第三方插件 100% 向后兼容**：`protocol: 1`、`abi: 1` 及原有 `aliyun` / `geetest`（含无 `engine` 旧形态）/ `alicom4` / `login.sms.alicom4.v1` 保持不变，无需重编或修改。
   - **使用新验证能力的插件 + 旧版主程序（`<= 3.7.7`）**：旧版主程序在能力预检阶段会拒绝未识别的 `login.captcha.*.v1` 并提示升级主程序，请在 `pack.json` 标注相应 `min_app_version` 并先升级主程序。
@@ -336,7 +336,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - `pack.json` 新增可选 `"min_app_version"`（兼容别名 `"minAppVersion"`）；`wasm.json` 保持 `deny_unknown_fields`、32 KiB、UTF-8、嵌套深度与全层级禁重复键等全部安全边界，**严禁在 `wasm.json` 添加未支持顶层字段**。
   - `wasm.json` 校验重排为两阶段：先核对 `pack.json` 的 `min_app_version`、顶层 `abi`（高版本提示升级主程序、低版本提示更新插件）与 `requires`（防 DoS 上限 256；已下线能力提示更新插件，未知能力汇总并提示升级主程序），再执行严格反序列化；若反序列化失败，精准区分未知顶层字段或子声明未知字段/变体并提示升级主程序，仅语法/类型/缺字段/重复键报「Wasm 权限清单格式无效」。
   - 官方与第三方目录读取每个 `releases[]` 版本可选 `abi`、`requires`、`minAppVersion`（缺省回退顶层），补齐提供商插件 `requires` 校验；在当前更新通道内优先选中最高兼容版（记录 `latestIncompatibleVersion`），全部不兼容时仅写入独立兼容字段（`hostCompatible: false`、`upgradeAppRequired: true`、`missingCapabilities`、`compatibilityReason`），绝不置 `error: true`；快照读取实时重算、下载前拦截、后台自动更新跳过并记为 `skipped`（`"需升级主程序"`）。
-- **生效版本**：主程序 `3.7.6` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.15`）。
+- **生效版本**：主程序 `3.7.6` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.15`）。
 - **兼容性与迁移**：**100% 向后兼容旧插件**，`protocol: 1` 与 `abi: 1` 不变，无需强制修改或重编。
 
 ### 2026-12（3.7.5 之后）：提供商插件支持可选账号型批量网页抓取（`web-search.capabilities` / `web-fetch.fetch`）
@@ -344,7 +344,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
 - **变更内容**
   - **能力声明解耦扩展（`admin.action`: `web-search.capabilities`）**：在既有 `{ "version": 1, "search": true, "max_query_chars": ... }` 协议上新增可选布尔字段 `"fetch": true` 与可选上限 `"max_fetch_urls"`（范围 `1..=10`，省略时默认为 `10`）。搜索与抓取完全解耦：插件可只声明 `"search": true`（仅搜索）、只声明 `"fetch": true`（仅抓取，无需提供 `max_query_chars`），或同时声明两者；无需新增任何 `wasm.json` `requires` 能力或升级基础握手版本。
   - **账号型抓取动作（`admin.action`: `web-fetch.fetch`）**：入参为 `{ "urls": string[], "timeout_seconds": number }`；返回 `{ "pages": [{ "requestedUrl" | "requested_url"?, "url", "title"?, "content" | "markdown" | "text", "publishedDate" | "published_date"? }], "errors"?: [{ "url", "code"?, "message"? }] }`。宿主按 `max_fetch_urls` 对同一绑定账号自动分批串行调用、保持输入 URL 顺序、统一裁剪正文长度并将缺失条目补为 `no_results`，同时在 Skill / REST（`/api/web-search/fetch`）/ MCP 三通道统一校验网关 Key 的 `KeyScope` 提供商白名单，并支持「测试抓取」（`operation: "fetch"`）。
-- **生效版本**：主程序 `3.7.5` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.14`）。
+- **生效版本**：主程序 `3.7.5` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.14`）。
 - **兼容性与迁移**
   - **既有官方与第三方插件 100% 向后兼容**：`pack.json`（`protocol: 1`）、`wasm.json`（`abi: 1`）与 `requires` 均无变化；仅返回 `"search": true` 的既有搜索插件自动按 `fetch: false` 兼容，未实现该动作的插件行为不变。
   - **声明 `"fetch": true` 的新版插件 + 旧版主程序（`<= 3.7.5`）**：旧版主程序会忽略 `fetch` 字段（且要求 `search: true` 与 `max_query_chars` 才识别为搜索来源），无法在网页抓取中选择该插件；使用前请先升级主程序。
@@ -356,7 +356,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - **放宽 `managed_login.custom_loopback_profiles`**：移除按提供商前缀硬编码禁止迁移的旧限制，改为仅精确拦截 6 个内置旧版 profile ID 冲突；单配置 `ports` 上限由原有值放宽至 `16`、`authorization_origins` 上限放宽至 `48`，并取消仅限 `kiro` 的特例上限。
   - **声明式桌面端内置浏览器抓登录（`login.webview-capture.v1`）**：`wasm.json` 新增 `webview_capture`（依赖 `login.forms.v1`），网关在 `login.start` 中校验起始地址并注入 `webviewCapture`；桌面端仅按声明做只读读取，强制校验精确公网 HTTPS `target_origins`（须属于 `origins`）、基于公共后缀库的同站 `cookie_domains`（严禁跨站读取第三方 SSO Cookie）、所有声明的 `required_cookies` 与 `required_storage_keys` 均出现且非空、`stable_ms`（≤ 10 秒）防抖，以及可选 `include_user_agent` / `allow_https_popups`，严禁插件下发自定义脚本。
   - **声明式本机客户端只读凭据源（`desktop.credentials.declarative.v1`）**：`wasm.json` 新增 `desktop_credentials`（依赖 `accounts.cas.v1`、`login.forms.v1`），通过 `desktop.credentials.read`（接受 `{}` 或 `{ "sourceId": "..." }`）读取受限系统根目录下的 `json_file`（支持可选前后缀筛选与点路径字段投影）、只读 `sqlite`（安全标识符与精确键白名单）或 `keyring`，强制拦截敏感目录/凭据前缀、路径穿越与符号链接，沿用既有导入/已保存本机账号归属与前后快照一致性校验，并支持 `remote_snapshot: true` 供桌面端远端模式读取快照上传。
-- **生效版本**：主程序 `3.7.5` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.13`）。
+- **生效版本**：主程序 `3.7.5` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.13`）。
 - **兼容性与迁移**
   - **既有官方与第三方插件 100% 向后兼容**：`pack.json`（`protocol: 1`）、`wasm.json`（`abi: 1`）以及全部旧能力（`crypto.deepseek-pow.v1`、`crypto.monkeycode-cap.v1`、`desktop.credentials.v1`、`managed_login.loopback_profiles` 等）与旧抓窗分支均保留不变，无需修改或重编。
   - **使用新能力或放宽后回环上限的插件 + 旧版主程序（`<= 3.7.5`）**：旧版主程序会拒绝未知能力/清单字段或拦截超出旧上限的配置，安装前请先升级主程序。
@@ -386,7 +386,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - **放宽请求协议转换上限**：`protocol.convert.v1` 中 `protocol.request` 的入参与转换结果 JSON 大小上限由原先硬编码的 **4 MiB** 调整为自动对齐当前插件调用的单条消息通道上限（新版 SDK 插件 **128 MiB**、未导出 `a2a_message_limit` 的旧版 SDK 插件 **16 MiB**，并预留 11 字节宿主回包信封）；`init` 握手契约新增 `limits.protocolRequestBytes`（128 MiB），原有 `limits.protocolOutputBytes`（4 MiB）继续保留用于流式响应分片输出（`protocol.push`）。
   - **超限返回 413 而非 503**：`protocol.request` 超过通道上限时改用 `plugin_request_too_large` 错误码，网关映射为 HTTP **413**（不可重试的 `BadRequest` 硬停止），并明确给出体积、上限与操作建议（对话场景提示新建会话或减少图片，旧插件同步提示更新插件），避免客户端将尺寸超限误当 503 临时故障反复重试。
   - **补齐资源超限诊断透传**：完善 `plugin_resource_limit` 的宿主内置错误文案白名单（覆盖流式协议转换、运行内存预算、资源池、图片入场、调用次数与临时状态等所有宿主限制），且未知兜底分支会在服务端日志与非严格提供商错误中保留清洗后的底层原因，不再默默吞掉真实报错。
-- **生效版本**：主程序 `3.7.4` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.12`）。
+- **生效版本**：主程序 `3.7.4` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.12`）。
 - **兼容性与迁移**
   - **既有插件 100% 向后兼容，无需修改或重新打包**：`pack.json`（`protocol: 1`）、`wasm.json`（`abi: 1`）与 `requires` 能力清单均无变化；升级主程序后，基于新版 128 MiB SDK 构建的插件立即获得 128 MiB 请求协议转换空间，旧版 SDK 插件自动从 4 MiB 放宽至 16 MiB（若需 128 MiB，使用新版 `agent2api-wasm-sdk` 重新构建即可）。
   - **旧版主程序（`<= 3.7.4`）**：仍执行 4 MiB `protocol.request` 限制并折算为 503，升级主程序即可解决。
@@ -417,7 +417,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - `wasm.json` 的 `desktop_launch.clients[].resources[].storage` 新增 `"kind": "presence_file"`（字段 `location: { root, path }`，遵循既有安全路径校验与 Linux `home`/`installation` 限制，文件上限 4 KiB）：`desktop.launch.read` 暴露布尔存在态；`desktop.launch.prepare` 仅接受布尔值（`true` 原子创建空文件，`false` 删除文件），并与 `json_file`/`sqlite`/`keyring` 一致纳入文件锁、CAS 冲突检测、加密备份和一键原样回滚。
   - `"kind": "keyring"` 在 `desktop.launch.prepare` 中新增接受 `null` 作为删除该 Windows 凭据库条目的指令（同时保留加密备份，支持「恢复原凭证」还原）。
   - 宿主切号契约 `storage` 列表更新为 `["json_file", "sqlite", "keyring", "presence_file"]`，官方 `agent2api-wasm-antigravity` 同步适配 Antigravity 2.41+ 统一登录双槽位切号。
-- **生效版本**：主程序 `3.7.3` 之后的发布版本、更新后的 `agent2api-wasm-antigravity` 与内置「Agent2API 插件制作」Skill（`1.0.11`）。
+- **生效版本**：主程序 `3.7.3` 之后的发布版本、更新后的 `agent2api-wasm-antigravity` 与内置「NaT反代 插件制作」Skill（`1.0.11`）。
 - **兼容性与迁移**
   - **既有插件 100% 向后兼容**：`pack.json`（`protocol: 1`）与 `wasm.json`（`abi: 1`）无破坏性变更，未声明 `presence_file` 且仅向 `keyring` 传入对象的既有插件无需任何改动。
   - **使用 `presence_file` 或 `keyring: null` 的新版插件 + 旧版主程序（`<= 3.7.3`）**：旧版主程序加载时会因不识别 `presence_file` 而拦截清单，或写入阶段拒绝 `keyring` 的 `null` 值；请先升级主程序再升级插件。
@@ -428,7 +428,7 @@ my-demo-provider-0.1.0-wasm32-unknown-unknown.zip
   - `wasm.json` 新增可选字段 `sanitize_rules`（无需新增 `requires` 能力），允许提供商插件静态声明专属出站关键词替换规则（单插件最多 32 条，匹配与替换内容各最多 1024 字符，支持 `literal` / `regex`、正则删除重复清理与 `roles` 角色限定）。
   - 严格隔离生效范围：插件声明的规则**仅对该插件自身生效**，不受全局「应用提供商范围」限制、也不污染全局词表或其他提供商；若全局词表同时作用于该提供商，按「全局词表 → 插件规则」顺序执行；全局关键词替换总开关关闭时一并停用。
   - 透明可控与持久化：用户可在「设置 → 安全 → 关键词替换 → 插件自带规则」按来源查看、启停、编辑、删除或一键恢复插件默认规则；用户的修改与删除按规则 ID 持久化，插件升级或重启不会覆盖，卸载插件时自动清理。
-- **生效版本**：主程序 `3.6.11` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.10`）。
+- **生效版本**：主程序 `3.6.11` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.10`）。
 - **兼容性与迁移**
   - **既有插件 100% 向后兼容**：`pack.json`（`protocol: 1`）与 `wasm.json`（`abi: 1`）无破坏性变更，未声明 `sanitize_rules` 的插件行为完全不变。
   - **声明 `sanitize_rules` 的插件 + 旧版主程序（`<= 3.6.11`）**：旧版主程序加载清单时会因严格字段校验拒绝未知字段 `sanitize_rules`，请先升级主程序再安装此类插件。

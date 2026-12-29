@@ -456,7 +456,7 @@ mod tests {
                     ["language", "zh"],
                     ["languages[]", "zh"],
                     ["languages[]", "en"],
-                    ["keywords[]", "Agent2API"]
+                    ["keywords[]", "NaT反代"]
                 ]
             }
         });
@@ -471,7 +471,7 @@ mod tests {
         // 重复同名字段完整保留
         assert!(entries.contains(&json!(["languages[]", "zh"])));
         assert!(entries.contains(&json!(["languages[]", "en"])));
-        assert!(entries.contains(&json!(["keywords[]", "Agent2API"])));
+        assert!(entries.contains(&json!(["keywords[]", "NaT反代"])));
         assert_eq!(summary["file"]["bytes"], json!(8));
 
         // override 模式会覆盖 language，但绝不覆盖受保护的 model / file

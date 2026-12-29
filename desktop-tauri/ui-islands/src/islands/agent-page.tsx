@@ -234,7 +234,7 @@ function ClientDetail({client, tab, onTabChange, onOpenEditor}:{client:AgentClie
   const addReason = client.readError || client.storeError || (!client.writable ? client.supportNote : '')
   const add = () => {
     onTabChange('config')
-    onOpenEditor({ ...blankProfile(client, store.gateway), name: client.supportsGateway ? 'Agent2API' : '', gatewayKeyId: store.gatewayKeys[0]?.id || '' }, true)
+    onOpenEditor({ ...blankProfile(client, store.gateway), name: client.supportsGateway ? 'NaT反代' : '', gatewayKeyId: store.gatewayKeys[0]?.id || '' }, true)
   }
   return <>
     <div className='agent-dhead'><ClientAvatar client={client} size='lg'/><div className='agent-dtitle'><h3>{client.name}</h3>

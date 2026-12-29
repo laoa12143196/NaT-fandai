@@ -5,7 +5,7 @@ import type { PluginTranslate } from './plugins-store'
 import { summarizeNetworkError } from './updates'
 
 /**
- * 「Agent2API 社区」插件目录拉取异常时的板块级提示条与详情弹窗。
+ * 「NaT反代 社区」插件目录拉取异常时的板块级提示条与详情弹窗。
  * 与下方 Magpie 插件的 ScriptCatalogStatus 保持同一视觉与交互口径：
  * 共性网络失败不在每张插件卡片上刷屏，只在板块顶部给出一条轻量提醒，需要排查时再点「查看详情」。
  */

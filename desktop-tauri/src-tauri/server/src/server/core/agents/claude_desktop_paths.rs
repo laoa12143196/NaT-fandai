@@ -16,9 +16,9 @@ use std::path::{Path, PathBuf};
 pub const CONFIG_FILE: &str = "claude_desktop_config.json";
 pub const CONFIG_LIBRARY_DIR: &str = "configLibrary";
 pub const META_FILE: &str = "_meta.json";
-/// Agent2API 专属 3P profile ID（与 CC Switch 的 `...157210` 隔离，互不覆盖）。
+/// NaT反代 专属 3P profile ID（与 CC Switch 的 `...157210` 隔离，互不覆盖）。
 pub const AGENT2API_PROFILE_ID: &str = "00000000-0000-4000-8000-000000a2a001";
-pub const AGENT2API_PROFILE_NAME: &str = "Agent2API";
+pub const AGENT2API_PROFILE_NAME: &str = "NaT反代";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ClaudeDesktopPaths {

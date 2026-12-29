@@ -68,7 +68,7 @@ export const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     id: 'server-list',
     category: 'server',
     title: t('服务器列表'),
-    summary: t('添加、切换、编辑或删除 NAS、Docker 及其他主机上的 Agent2API 服务器'),
+    summary: t('添加、切换、编辑或删除 NAS、Docker 及其他主机上的 NaT反代 服务器'),
     keywords: '添加服务器 切换服务器 远端 nas docker remote server list',
     heading: t('服务器列表'),
     visible: () => hasServerSettings(),

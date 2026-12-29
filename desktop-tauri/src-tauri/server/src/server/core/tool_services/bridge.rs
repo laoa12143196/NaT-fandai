@@ -13,8 +13,8 @@
 
 pub const VISION_BRIDGE_SCRIPT: &str = r#"'use strict';
 /*
- * Agent2API 视觉 MCP 本地桥接（stdio，Node >= 18）。
- * 环境变量：AGENT2API_VISION_ENDPOINT / AGENT2API_VISION_KEY（由 Agent2API 面板写入）。
+ * NaT反代 视觉 MCP 本地桥接（stdio，Node >= 18）。
+ * 环境变量：AGENT2API_VISION_ENDPOINT / AGENT2API_VISION_KEY（由 NaT反代 面板写入）。
  */
 
 var fs = require('node:fs');
@@ -42,7 +42,7 @@ var TOOLS = [
     name: 'image_analyze',
     title: 'Image analysis',
     description:
-      'Analyze 1-10 images with the vision model configured by the Agent2API administrator. ' +
+      'Analyze 1-10 images with the vision model configured by the NaT反代 administrator. ' +
       'Each image may be a LOCAL FILE PATH on this machine, an http(s) URL, or a data URI; ' +
       'local files are read and converted automatically. The prompt describes what to look for.',
     inputSchema: {
@@ -118,7 +118,7 @@ async function callTool(name, args, requestId) {
   }
   if (!prompt) return rpcError(requestId, -32602, 'prompt must be a non-empty string');
   if (!ENDPOINT || !API_KEY) {
-    return rpcResult(requestId, toolError('Bridge is not configured (missing AGENT2API_VISION_ENDPOINT / AGENT2API_VISION_KEY); reinstall from the Agent2API panel.'));
+    return rpcResult(requestId, toolError('Bridge is not configured (missing AGENT2API_VISION_ENDPOINT / AGENT2API_VISION_KEY); reinstall from the NaT反代 panel.'));
   }
 
   var converted;
@@ -148,7 +148,7 @@ async function callTool(name, args, requestId) {
       signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
     });
   } catch (error) {
-    return rpcResult(requestId, toolError('Cannot reach the Agent2API vision endpoint: ' + ((error && error.message) || String(error))));
+    return rpcResult(requestId, toolError('Cannot reach the NaT反代 vision endpoint: ' + ((error && error.message) || String(error))));
   }
 
   var payload = null;

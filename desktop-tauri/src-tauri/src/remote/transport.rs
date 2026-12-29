@@ -93,7 +93,7 @@ fn format_connect_error_for_platform(
         format!("等待服务器 {base} 响应超时")
     } else if is_macos && host_unreachable && is_local_network_base(base) {
         format!(
-            "无法连接服务器 {base}，系统可能拦截了局域网访问。请前往「系统设置 → 隐私与安全性 → 本地网络」确认已允许 Agent2API；若开关已开启（例如覆盖升级后），请先关闭再重新打开后重试。"
+            "无法连接服务器 {base}，系统可能拦截了局域网访问。请前往「系统设置 → 隐私与安全性 → 本地网络」确认已允许 NaT反代；若开关已开启（例如覆盖升级后），请先关闭再重新打开后重试。"
         )
     } else {
         format!("无法连接服务器 {base}，请检查网络、端口或 HTTPS 证书。")
@@ -203,7 +203,7 @@ pub(super) async fn json_body(mut response: Response) -> Result<Value, String> {
         buf.extend_from_slice(&chunk);
     }
     let v: Value = serde_json::from_slice(&buf)
-        .map_err(|_| format!("服务器未返回 Agent2API 数据（HTTP {status}）"))?;
+        .map_err(|_| format!("服务器未返回 NaT反代 数据（HTTP {status}）"))?;
     if !status.is_success() || v["success"] == false {
         return Err(v
             .pointer("/error/message")
@@ -311,7 +311,7 @@ pub async fn probe(raw: &str, raw_entry: &str) -> Result<Value, String> {
     }
     let panel = json_body(panel_response).await?;
     if !health["status"].is_string() || !panel["registered"].is_boolean() {
-        return Err("该地址不是兼容的 Agent2API 服务器".into());
+        return Err("该地址不是兼容的 NaT反代 服务器".into());
     }
     let server_version = health
         .get("version")

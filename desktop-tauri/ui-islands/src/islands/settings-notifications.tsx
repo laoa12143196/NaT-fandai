@@ -59,7 +59,7 @@ export function NotificationSettingsPanel() {
   const [barkEnabled, setBarkEnabled] = React.useState(false)
   const [barkDeviceKey, setBarkDeviceKey] = React.useState('')
   const [barkServerUrl, setBarkServerUrl] = React.useState('https://api.day.app')
-  const [barkGroup, setBarkGroup] = React.useState('Agent2API')
+  const [barkGroup, setBarkGroup] = React.useState('NaT反代')
   const [barkSound, setBarkSound] = React.useState('')
 
   const prefix = React.useId()
@@ -83,7 +83,7 @@ export function NotificationSettingsPanel() {
       setBarkEnabled(data.channels.bark.enabled)
       setBarkDeviceKey('')
       setBarkServerUrl(data.channels.bark.serverUrl || 'https://api.day.app')
-      setBarkGroup(data.channels.bark.group || 'Agent2API')
+      setBarkGroup(data.channels.bark.group || 'NaT反代')
       setBarkSound(data.channels.bark.sound || '')
     }
   }, [])
@@ -151,7 +151,7 @@ export function NotificationSettingsPanel() {
         bark: {
           enabled: barkEnabled,
           serverUrl: barkServerUrl.trim() || 'https://api.day.app',
-          group: barkGroup.trim() || 'Agent2API',
+          group: barkGroup.trim() || 'NaT反代',
           sound: barkSound.trim(),
           ...(barkDeviceKey.trim() ? { deviceKey: barkDeviceKey.trim() } : {}),
         },
@@ -480,7 +480,7 @@ export function NotificationSettingsPanel() {
                 id={`${prefix}-bark-group`}
                 value={barkGroup}
                 disabled={locked}
-                placeholder='Agent2API'
+                placeholder='NaT反代'
                 onChange={e => setBarkGroup(e.target.value)}
               />
             </div>

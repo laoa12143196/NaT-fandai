@@ -220,7 +220,7 @@ pub fn assert_downloadable(value: &str) -> Result<url::Url, UpdateError> {
     let parsed = url::Url::parse(value)
         .map_err(|_| UpdateError::with_status(400, "下载地址不是合法 URL"))?;
     if !super::website::download_url(value) {
-        return Err(UpdateError::with_status(400, "更新包只能从 Agent2API 官网下载"));
+        return Err(UpdateError::with_status(400, "更新包只能从已配置的更新源（默认 NaT反代 官网）下载"));
     }
     Ok(parsed)
 }
@@ -600,7 +600,7 @@ pub fn pick_asset_by_name(assets: Option<&Value>, wanted: &str) -> Option<Value>
     }))
 }
 
-/// Android APK 的资产名约定：`Agent2API-<版本>.apk`（CI 的 android job 按这个
+/// Android APK 的资产名约定：`NaT反代-<版本>.apk`（CI 的 android job 按这个
 /// 形状重命名，安装文档里写的也是它）。
 ///
 /// 与 [`pick_installer`] 分开的原因：那条按**本机平台**挑安装包，而手机端要的

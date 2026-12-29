@@ -720,7 +720,7 @@ async fn exchange_github(
         .get("https://api.github.com/user")
         .timeout(HTTP_TIMEOUT)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", "Agent2API")
+        .header("User-Agent", "NaT反代")
         .bearer_auth(access_token)
         .send()
         .await

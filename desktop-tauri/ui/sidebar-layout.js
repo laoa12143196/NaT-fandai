@@ -1,4 +1,4 @@
-/* Agent2API · 侧边栏布局（分组 / 顺序 / 显隐）—— 库为权威，localStorage 作首帧缓存 */
+/* NaT反代 · 侧边栏布局（分组 / 顺序 / 显隐）—— 库为权威，localStorage 作首帧缓存 */
 /* global wbI18n */
 
 /**

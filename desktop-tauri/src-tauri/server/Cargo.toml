@@ -1,8 +1,8 @@
 [package]
 name = "agent2api-server"
 version = "3.7.8"
-description = "Agent2API 网关本体 — AI 路由网关与 Agent 客户端接管（桌面端与 headless 服务器共用）"
-authors = ["Agent2API"]
+description = "NaT反代 网关本体 — AI 路由网关与 Agent 客户端接管（桌面端与 headless 服务器共用）"
+authors = ["NaT反代"]
 edition = "2021"
 # MSRV 与桌面 crate 保持一致（rusqlite 0.40 → libsqlite3-sys 0.38 声明 1.88）
 rust-version = "1.88"

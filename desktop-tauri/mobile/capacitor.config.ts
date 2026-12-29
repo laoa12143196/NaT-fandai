@@ -39,7 +39,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
  */
 const config: CapacitorConfig = {
   appId: 'com.agent2api.mobile',
-  appName: 'Agent2API',
+  appName: 'NaT反代',
   // 构建产物目录（npm run build:native 的输出，Android / iOS 共用）
   webDir: 'android-www',
   android: {

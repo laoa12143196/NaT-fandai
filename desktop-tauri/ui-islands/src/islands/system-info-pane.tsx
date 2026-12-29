@@ -611,7 +611,7 @@ function SystemInfoPanel() {
           </div>
 
           <div className='mt-3 flex flex-wrap items-center gap-2 text-[12px] text-subtle'>
-            <span>{app.copyright || 'Copyright (c) 2026 Agent2API'}</span>
+            <span>{app.copyright || 'Copyright (c) 2026 NaT反代'}</span>
             <Button variant='outline' size='xs' onClick={() => void openExternal(
               app.licenseUrl || 'https://github.com/aimod-cc/Agent2API/blob/main/LICENSE',
             )}>AGPL-3.0</Button>

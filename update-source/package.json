@@ -1,0 +1,14 @@
+{
+  "name": "agent2api-update-source",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NaT反代 自建更新源（上传发布包、生成更新清单、提供下载）",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

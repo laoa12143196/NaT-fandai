@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Agent2API** 完全免费、开源：没有会员，也没有付费功能。如果它帮你省下了时间，欢迎扫码请作者喝杯咖啡。
+**NaT反代** 完全免费、开源：没有会员，也没有付费功能。如果它帮你省下了时间，欢迎扫码请作者喝杯咖啡。
 
 赞赏完全自愿，不解锁任何功能，也不影响项目的任何使用。
 
@@ -12,7 +12,7 @@
 
 **同样有用的支持**：给仓库点一个 Star · 在 Issues 里反馈问题与建议 · 提交 Pull Request · 把它分享给需要的朋友。
 
-**QQ 群**：Agent2API 交流群，在 QQ 里搜索群号即可加入。
+**QQ 群**：NaT反代 交流群，在 QQ 里搜索群号即可加入。
 
 - 群 1：`1127656296`
 - 群 2：`1130894674`
@@ -24,13 +24,13 @@
 
 ---
 
-**Agent2API** is completely free and open source — no memberships, no paid features. If it saves you time, you are welcome to buy the author a coffee with the WeChat reward code above.
+**NaT反代** is completely free and open source — no memberships, no paid features. If it saves you time, you are welcome to buy the author a coffee with the WeChat reward code above.
 
 Donations are entirely voluntary: they unlock nothing and do not change how the project works in any way.
 
 Other ways to help just as much: ⭐ star the repository · 🐛 file issues or suggestions · 🔧 send pull requests · 📣 share it with friends.
 
-**QQ groups**: Agent2API chat groups; search the group number in QQ to join.
+**QQ groups**: NaT反代 chat groups; search the group number in QQ to join.
 
 - Group 1: `1127656296`
 - Group 2: `1130894674`

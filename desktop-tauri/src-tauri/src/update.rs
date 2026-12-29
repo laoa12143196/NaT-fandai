@@ -447,7 +447,7 @@ mod tests {
     #[test]
     fn windows_installer_args_non_silent_is_empty() {
         assert_eq!(
-            format_windows_installer_args(false, Some(r"D:\Apps\Agent2API")),
+            format_windows_installer_args(false, Some(r"D:\Apps\NaT反代")),
             ""
         );
     }
@@ -455,20 +455,20 @@ mod tests {
     #[test]
     fn windows_installer_args_appends_unquoted_install_dir_last() {
         assert_eq!(
-            format_windows_installer_args(true, Some(r"D:\My Apps\Agent2API")),
-            r"/S /R /UPDATE /D=D:\My Apps\Agent2API"
+            format_windows_installer_args(true, Some(r"D:\My Apps\NaT反代")),
+            r"/S /R /UPDATE /D=D:\My Apps\NaT反代"
         );
     }
 
     #[test]
     fn windows_installer_args_strips_verbatim_prefix_and_trailing_slash() {
         assert_eq!(
-            format_windows_installer_args(true, Some(r"\\?\D:\Apps\Agent2API\")),
-            r"/S /R /UPDATE /D=D:\Apps\Agent2API"
+            format_windows_installer_args(true, Some(r"\\?\D:\Apps\NaT反代\")),
+            r"/S /R /UPDATE /D=D:\Apps\NaT反代"
         );
         assert_eq!(
-            format_windows_installer_args(true, Some(r"\\?\UNC\server\share\Agent2API\")),
-            r"/S /R /UPDATE /D=\\server\share\Agent2API"
+            format_windows_installer_args(true, Some(r"\\?\UNC\server\share\NaT反代\")),
+            r"/S /R /UPDATE /D=\\server\share\NaT反代"
         );
     }
 
@@ -481,11 +481,11 @@ mod tests {
             "/S /R /UPDATE"
         );
         assert_eq!(
-            format_windows_installer_args(true, Some(r#"D:\Apps\"Agent2API""#)),
+            format_windows_installer_args(true, Some(r#"D:\Apps\"NaT反代""#)),
             "/S /R /UPDATE"
         );
         assert_eq!(
-            format_windows_installer_args(true, Some("D:\\Apps\nAgent2API")),
+            format_windows_installer_args(true, Some("D:\\Apps\nNaT反代")),
             "/S /R /UPDATE"
         );
     }

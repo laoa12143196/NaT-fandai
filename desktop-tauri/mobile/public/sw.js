@@ -1,5 +1,5 @@
 /*
- * Agent2API 手机端 Service Worker。
+ * NaT反代 手机端 Service Worker。
  *
  * ── 为什么放在 `ui/` 根、而不是 `ui/m/` ──────────────────────
  * SW 的默认 scope 上限是它自己所在的目录：`ui/m/sw.js` 最多只能控制

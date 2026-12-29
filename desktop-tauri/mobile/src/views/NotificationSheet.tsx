@@ -34,7 +34,7 @@ export function NotificationSheet({ onClose }: { onClose: () => void }) {
   const [barkEnabled, setBarkEnabled] = useState(false)
   const [barkKey, setBarkKey] = useState('')
   const [barkServer, setBarkServer] = useState('https://api.day.app')
-  const [barkGroup, setBarkGroup] = useState('Agent2API')
+  const [barkGroup, setBarkGroup] = useState('NaT反代')
   const [barkSound, setBarkSound] = useState('')
 
   const applyData = (data: NotificationSettings, resetDraft = true) => {
@@ -53,7 +53,7 @@ export function NotificationSheet({ onClose }: { onClose: () => void }) {
       setBarkEnabled(data.channels.bark.enabled)
       setBarkKey('')
       setBarkServer(data.channels.bark.serverUrl || 'https://api.day.app')
-      setBarkGroup(data.channels.bark.group || 'Agent2API')
+      setBarkGroup(data.channels.bark.group || 'NaT反代')
       setBarkSound(data.channels.bark.sound || '')
     }
   }
@@ -119,7 +119,7 @@ export function NotificationSheet({ onClose }: { onClose: () => void }) {
         bark: {
           enabled: barkEnabled,
           serverUrl: barkServer.trim() || 'https://api.day.app',
-          group: barkGroup.trim() || 'Agent2API',
+          group: barkGroup.trim() || 'NaT反代',
           sound: barkSound.trim(),
           ...(barkKey.trim() ? { deviceKey: barkKey.trim() } : {}),
         },
@@ -348,7 +348,7 @@ export function NotificationSheet({ onClose }: { onClose: () => void }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <input
             className='fc-input'
-            placeholder='通知分组（默认 Agent2API）'
+            placeholder='通知分组（默认 NaT反代）'
             value={barkGroup}
             disabled={locked}
             onChange={e => setBarkGroup(e.target.value)}

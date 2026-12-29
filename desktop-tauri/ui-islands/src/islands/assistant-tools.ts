@@ -102,7 +102,7 @@ type Bridge = {
 
 function bridge(): Bridge {
   const api = (window as unknown as { workbuddyDesktop?: Bridge }).workbuddyDesktop
-  if (!api) throw new Error(t('桌面桥不可用（本页需要在 Agent2API 客户端里打开）'))
+  if (!api) throw new Error(t('桌面桥不可用（本页需要在 NaT反代 客户端里打开）'))
   return api
 }
 

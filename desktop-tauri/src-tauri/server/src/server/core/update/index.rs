@@ -43,7 +43,7 @@ impl AppIndex {
         if compare_versions(target, minimum).is_none_or(|order| order < 0) { return None; }
         Some(json!({ "required": true, "minimumVersion": minimum, "targetVersion": target,
             "message": if rule.message.trim().is_empty() { "当前版本已停止提供模型服务，请先完成更新。" } else { rule.message.trim() },
-            "source": super::website::CDN_APP_INDEX_URL,
+            "source": super::website::app_index_url(),
         }))
     }
 }
@@ -54,6 +54,23 @@ pub fn cached() -> AppIndex {
 }
 
 pub async fn resolve() -> AppIndex {
+    // 自建更新源：策略与仓库都只从自建源的 app.json 读取，取不到时保留自建仓库标识，
+    // 不能回落到官方缓存（否则会拿官方仓库去匹配自建源清单，永远查不到更新）。
+    if super::website::custom_source_configured() {
+        let fallback = AppIndex {
+            repo: super::website::custom_source_repository(),
+            force_update: ForceUpdate::default(),
+        };
+        let Some(url) = super::website::custom_source_url("app.json") else { return fallback; };
+        let response = match super::website::fetch_json(&url, 15_000).await {
+            Ok(response) if response.status.is_success() => response,
+            _ => return fallback,
+        };
+        let Some(index) = parse(&response.value) else { return fallback; };
+        if index.repo != fallback.repo { return fallback; }
+        let _ = task_state::store_value(TRUSTED_KEY, json!(index));
+        return index;
+    }
     let previous = cached();
     let fallback = format!("{}/app.json", super::website::API_BASE);
     let response = match super::website::fetch_json_with_fallback(super::website::CDN_APP_INDEX_URL, &fallback, 15_000).await {

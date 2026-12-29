@@ -1,9 +1,9 @@
 ---
 name: release-flow
-description: Agent2API（workbuddy）仓库的协作与发版规范 —— 分支落脚点、合并 PR 与回复 Issue 的署名、版本号递增、主程序正式版与 beta 预发布流程、独立 WASM 插件发版流程、源码 / 构建 / 官网与 CDN 分发体系分工、构建仓库迁移、发版验收与排错。凡是涉及切分支、给 PR 选 base、合并 PR、回 Issue/PR、改版本号、写更新日志、打 tag、挂 GitHub Release、发 beta 版、发布 WASM 插件、改 CI 工作流、配签名 secret、换构建仓库、排查发版失败时，都先按本 Skill 执行 —— 即使对方没提「发版」「分支」这类字眼。
+description: NaT反代（workbuddy）仓库的协作与发版规范 —— 分支落脚点、合并 PR 与回复 Issue 的署名、版本号递增、主程序正式版与 beta 预发布流程、独立 WASM 插件发版流程、源码 / 构建 / 官网与 CDN 分发体系分工、构建仓库迁移、发版验收与排错。凡是涉及切分支、给 PR 选 base、合并 PR、回 Issue/PR、改版本号、写更新日志、打 tag、挂 GitHub Release、发 beta 版、发布 WASM 插件、改 CI 工作流、配签名 secret、换构建仓库、排查发版失败时，都先按本 Skill 执行 —— 即使对方没提「发版」「分支」这类字眼。
 ---
 
-# Agent2API 协作与发版规范
+# NaT反代 协作与发版规范
 
 覆盖两类工作：**日常协作**（分支落脚点、PR 署名、Issue 落款，第 1–3 节）与**发版**（版本号、更新日志、主程序与 WASM 插件发版、官网 CDN 分发、验收，第 4–7 节），排错见第 8 节。
 
@@ -123,7 +123,7 @@ GitHub 的归属规则只有一条：**提交头里的 author 邮箱出现在某
   3. `desktop-tauri/src-tauri/Cargo.toml`
   4. `desktop-tauri/src-tauri/tauri.conf.json`
   5. `desktop-tauri/src-tauri/server/Cargo.toml`
-  6. `desktop-tauri/mobile/package.json` —— 手机端安装包与手机网页端 `APP_VERSION` 都从这里读：Android 的 `versionName` / `versionCode` 由 `android/variables.gradle` 读它（`versionCode` 由 semver 折算，只增不减，见该文件注释）；iOS 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 由 `build.yml` 的 ios job 读它并传给 xcodebuild；构建手机前端时 `desktop-tauri/mobile/vite.config.ts` 还会把 `__APP_VERSION__` 编进 `desktop-tauri/ui/m/mobile.js` 并更新 `desktop-tauri/ui/sw.js` 的缓存哈希。不改它两端的包与手机网页都还是旧版本号，产物名 `Agent2API-<版本>.apk` / `.ipa` 也取自这里
+  6. `desktop-tauri/mobile/package.json` —— 手机端安装包与手机网页端 `APP_VERSION` 都从这里读：Android 的 `versionName` / `versionCode` 由 `android/variables.gradle` 读它（`versionCode` 由 semver 折算，只增不减，见该文件注释）；iOS 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` 由 `build.yml` 的 ios job 读它并传给 xcodebuild；构建手机前端时 `desktop-tauri/mobile/vite.config.ts` 还会把 `__APP_VERSION__` 编进 `desktop-tauri/ui/m/mobile.js` 并更新 `desktop-tauri/ui/sw.js` 的缓存哈希。不改它两端的包与手机网页都还是旧版本号，产物名 `NaT反代-<版本>.apk` / `.ipa` 也取自这里
 - **改完第 6 处，必须同时做两件事**：
   1. **同步更新 `desktop-tauri/mobile/package-lock.json` 两处 `version`**（文件顶层的 `"version"` 与 `packages[""].version`）。`npm ci` 对这两处不一致是**静默容忍**的（实测不会报错，也不会自动改），漏改 CI 照绿，但仓库里会留下版本号不一致的 lock 文件，下次谁跑 `npm install` 又会把它改回来，平白多出一个无关 diff（桌面端 `desktop-tauri/package-lock.json` 本来落后，不随发版改）。
   2. **重跑一次 `npm run mobile:build`**，让 `desktop-tauri/ui/m/` 与 `desktop-tauri/ui/sw.js` 跟着重编；CI 的 `.github/workflows/frontend-artifacts.yml` 会逐字节核对构建产物，漏编这一步会导致该检查直接失败。
@@ -208,7 +208,7 @@ gh run watch <run-id> --repo Agent2Builder/agent2api-releases --exit-status
 
 **自动收尾**由构建仓库的 `publish-installers.yml` 完成，它监听 `release.yml` 的完成事件（`workflow_run`），只有一个 job、顺序做两步：
 
-- **发布到构建仓库并同步官网 / CDN**：按那次构建 run 取产物，用 `.github/scripts/collect-assets.sh` 清点（自 `3.5.0-beta.8` 起支持 **14 份**〔含 `_universal.dmg`〕或 **15 份**〔macOS 拆为 `_aarch64.dmg` 与 `_x64.dmg`〕：桌面端 4/5 份 + 服务端 `agent2api-server-*` 6 份〔包 + `.sha256`〕+ 手机端 `Agent2API-<版本>.apk` / `Agent2API-<版本>.ipa` 及各自 `.sha256` 共 4 份；`3.5.0-beta.8` 之前旧版继续兼容 10 / 11 份），先建草稿 Release、**逐个**上传、全齐才公开；beta 自动标预发布。随后使用 `RELEASE_PUBLISH_SECRET` 向官网后台（`oyl.agent2api.dev/api/ci/releases`）签名上报，生成 R2 与 CDN 的 `updates/app.json`、`updates/releases.json`。**客户端优先读 CDN feed，兜底读官网 API 与构建仓库 Release。**
+- **发布到构建仓库并同步官网 / CDN**：按那次构建 run 取产物，用 `.github/scripts/collect-assets.sh` 清点（自 `3.5.0-beta.8` 起支持 **14 份**〔含 `_universal.dmg`〕或 **15 份**〔macOS 拆为 `_aarch64.dmg` 与 `_x64.dmg`〕：桌面端 4/5 份 + 服务端 `agent2api-server-*` 6 份〔包 + `.sha256`〕+ 手机端 `NaT反代-<版本>.apk` / `NaT反代-<版本>.ipa` 及各自 `.sha256` 共 4 份；`3.5.0-beta.8` 之前旧版继续兼容 10 / 11 份），先建草稿 Release、**逐个**上传、全齐才公开；beta 自动标预发布。随后使用 `RELEASE_PUBLISH_SECRET` 向官网后台（`oyl.agent2api.dev/api/ci/releases`）签名上报，生成 R2 与 CDN 的 `updates/app.json`、`updates/releases.json`。**客户端优先读 CDN feed，兜底读官网 API 与构建仓库 Release。**
 - **镜像到源码仓库**：同一份附件与逐字相同的正文，用 `SOURCE_RELEASE_TOKEN` 建 / 改 `aimod-cc/Agent2API` 的 Release。缺这个 token 或网络失败时这一步明确失败，本仓库已发布的 Release 保留、用户更新不受影响。
 - **为什么发布与构建分成两个工作流**：发布出错只需要重跑 `publish-installers.yml`（几十秒、不重新编译），不会被迫把七个平台再建一遍 —— tag 是发版动作、频率不可控，重跑构建最坏会被判成 Actions 滥用。重跑用 `only` 挑步骤，按 run 号补发就传 `run_id`；**若 7 个平台中只有个别平台失败（如 macOS 签名脚本或单个 Linux 服务端包报错）**，也无需全量重跑 7 个平台，可按需只补跑失败平台，再用 `overlay_run_ids` 将补跑结果拼入原始构建一起发布（`collect-assets.sh` 会统一校验全部 14 份附件版本一致与 sha256 完整）：
 
@@ -350,13 +350,13 @@ gh run list --repo Agent2Builder/agent2api-releases --limit 4
 以下 `gh` 命令都带 `--repo Agent2Builder/agent2api-releases` —— Release 与构建 run 都在构建仓库，不带这个参数会去查源码仓库然后什么都找不到（手动跑 gh 前先设代理，见第 8 节）。
 
 - [ ] **构建仓库的 run 全绿**：`gh run list --repo Agent2Builder/agent2api-releases --limit 4` —— 应看到 `Release` 与 `docker` 两个 run，前者七个 job 全绿（含 `publish`）；
-- [ ] GitHub Release（在构建仓库）：`gh release view vX.Y.Z --repo Agent2Builder/agent2api-releases` —— 正文日志齐全，全部附件都在：Windows `Agent2API_<版本>_x64-setup.exe`、macOS（`Agent2API_<版本>_universal.dmg` 或按芯片拆分的 `Agent2API_<版本>_aarch64.dmg` + `_x64.dmg`）、Linux `Agent2API_<版本>_amd64.deb` 与 `Agent2API_<版本>_amd64.AppImage`、三端服务端更新包及 `.sha256` 共 6 份，以及手机端 `Agent2API-<版本>.apk`、`Agent2API-<版本>.ipa` 与各自 `.sha256` 共 4 份（总计 14 或 15 份；`3.5.0-beta.8` 之前旧版为 10 或 11 份，见第 5 节）；
+- [ ] GitHub Release（在构建仓库）：`gh release view vX.Y.Z --repo Agent2Builder/agent2api-releases` —— 正文日志齐全，全部附件都在：Windows `NaT反代_<版本>_x64-setup.exe`、macOS（`NaT反代_<版本>_universal.dmg` 或按芯片拆分的 `NaT反代_<版本>_aarch64.dmg` + `_x64.dmg`）、Linux `NaT反代_<版本>_amd64.deb` 与 `NaT反代_<版本>_amd64.AppImage`、三端服务端更新包及 `.sha256` 共 6 份，以及手机端 `NaT反代-<版本>.apk`、`NaT反代-<版本>.ipa` 与各自 `.sha256` 共 4 份（总计 14 或 15 份；`3.5.0-beta.8` 之前旧版为 10 或 11 份，见第 5 节）；
 - [ ] **镜像到源码仓库**：`gh release view vX.Y.Z --repo aimod-cc/Agent2API` —— 附件数与构建仓库一致（14 或 15 份：桌面端 + 3 个服务端包×2 + APK/IPA×2）；正文与构建仓库那份逐字相同，**不带**指向构建仓库的附加说明；
-- [ ] **手机端包同步分发到官网与 R2**：`Agent2API-<版本>.apk(.sha256)` 与 `Agent2API-<版本>.ipa(.sha256)` 与桌面 / 服务端同轮上传 R2 并出现在官网 `agent2api.dev/downloads` 及 `cdn.agent2api.dev/agent2api/feeds/updates/releases.json`；
+- [ ] **手机端包同步分发到官网与 R2**：`NaT反代-<版本>.apk(.sha256)` 与 `NaT反代-<版本>.ipa(.sha256)` 与桌面 / 服务端同轮上传 R2 并出现在官网 `agent2api.dev/downloads` 及 `cdn.agent2api.dev/agent2api/feeds/updates/releases.json`；
 - [ ] **WASM 插件包**：可运行 `node scripts/release-plugins.mjs verify` 核对 `Agent2Builder/agent2api-providers-releases` 构建 run 与对应 Release（`wasm-<provider>-v<版本>` 或批量 `v<版本>` / `web-v<版本>`），并在官网 `cdn.agent2api.dev/agent2api/feeds/plugins/catalog.json` 中核对单提供商跨平台 WASM 包 `agent2api-wasm-<id>-<版本>-wasm32-unknown-unknown.zip`、`.sha256` 及 `ed25519` 官方签名（`keyId: official-2026`），不计入主程序附件。刚发布完 1~2 分钟内 CDN 边缘缓存可能仍返回旧版本，可带时间戳查询参数核对最新 `revision` 或稍等一两分钟复查直连链接与包体下载返回 200。
 - [ ] Linux 桌面端：装 deb（或 `chmod +x` 后跑 AppImage）能启动，且面板「设置 → 软件更新」能检查到版本、给出对应包型的安装入口（deb → 系统安装器，AppImage → 换文件）；
-- [ ] 手机端 Android：从 Release / 官网可下载 `Agent2API-<版本>.apk`（含 `.sha256`），装上后能连接网关，且设置页「检查更新」支持从官网 R2 下载校验并安装；
-- [ ] 手机端 iOS：从 Release / 官网可下载 `Agent2API-<版本>.ipa`（含 `.sha256`；未签名包需自行重签），设置页「检查更新」支持直接下载 `.ipa` 或跳转官网下载页；
+- [ ] 手机端 Android：从 Release / 官网可下载 `NaT反代-<版本>.apk`（含 `.sha256`），装上后能连接网关，且设置页「检查更新」支持从官网 R2 下载校验并安装；
+- [ ] 手机端 iOS：从 Release / 官网可下载 `NaT反代-<版本>.ipa`（含 `.sha256`；未签名包需自行重签），设置页「检查更新」支持直接下载 `.ipa` 或跳转官网下载页；
 - [ ] Docker Hub：`aimodcc/agent2api` 的 Tags 页出现 `<版本>` 与 `latest`，Pushed 时间一致；GHCR：`ghcr.io/aimod-cc/agent2api:<版本>` 可拉（**新包默认私有**，首次要去包设置改 Public）；
 - [ ] **更新检查与官网分发真的能查到**（这条最容易漏）：`gh release view vX.Y.Z --repo Agent2Builder/agent2api-releases` 有内容，且 `cdn.agent2api.dev/agent2api/feeds/updates/app.json`（及 `releases.json`）已刷出对应版本、下载链接落在 `agent2api.dev` 或 `cdn.agent2api.dev` 下。官网未同步时，面板会出现「Release 已建好但客户端显示已是最新」；
 - [ ] 安装包「关于」页版本号与 tag 一致；
@@ -391,7 +391,7 @@ gh run list --repo Agent2Builder/agent2api-releases --limit 4
 | `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` | 主程序构建仓库 | 推 Docker Hub | 镜像工作流明确失败 |
 | `GHCR_TOKEN` | 主程序构建仓库 | 推 GHCR。**必须是 aimod-cc 账号**、仅 `write:packages` 的 classic PAT（内置 `GITHUB_TOKEN` 只认构建账号自己的命名空间，跨账号会被拒） | 镜像工作流明确失败 |
 | `SOURCE_RELEASE_TOKEN` | **主程序构建仓库** | 同步主仓库 Release，限定源码仓库 Contents: write | `mirror` 明确失败，可单独重跑 |
-| `BUILDER_DISPATCH_TOKEN` | **各源码仓库** | `Agent2API`、`Agent2Providers`、`Agent2WebProviders` 向对应构建仓库派发构建事件 | tag 推上去后什么都不会发生 |
+| `BUILDER_DISPATCH_TOKEN` | **各源码仓库** | `NaT反代`、`Agent2Providers`、`Agent2WebProviders` 向对应构建仓库派发构建事件 | tag 推上去后什么都不会发生 |
 
 **GitHub 的 secret 值读不回来**（设计如此），所以「把 secret 从 A 仓库搬到 B 仓库」只能由人重新填一遍，不能脚本复制。迁移构建仓库时按上表逐项重配。
 
@@ -436,7 +436,7 @@ gh run list --repo Agent2Builder/agent2api-releases --limit 4
 ### 8.5 其它
 
 - **APK 构建的两处环境差异**（构建仓库的 `release.yml` 已处理，改这块时别删）：`android/gradle.properties` 里的 `org.gradle.java.home` 是本机 Windows 绝对路径，runner 上要删掉回落 `JAVA_HOME`；`gradle-wrapper.properties` 的 `distributionUrl` 指向腾讯云镜像，runner 在海外要换回官方源。
-- **APK 的产物名由 `mobile/package.json` 的 version 决定**：`Agent2API-<版本>.apk`，`release.sh` 原样挂上 Release。安装文档六份里写的也是这个名字，改命名规则要连文档一起改。
+- **APK 的产物名由 `mobile/package.json` 的 version 决定**：`NaT反代-<版本>.apk`，`release.sh` 原样挂上 Release。安装文档六份里写的也是这个名字，改命名规则要连文档一起改。
 - **推含工作流改动的提交会被拒**：报错 `refusing to allow an OAuth App to create or update workflow ... without workflow scope`。解决：`gh auth switch --user <账号>` 切到目标账号，再 `gh auth refresh --scopes workflow` 授权一次。注意 `gh auth refresh` **没有 `--user` 参数**，它只作用于当前活动账号；不先 switch 就会出现「浏览器里授权的是 A，refresh 的是 B」的报错。
 - **一次推超过 3 个 tag 不会全部触发构建**：GitHub 规定单次 `git push` 携带超过 3 个标签时会跳过 `on: push: tags:` 自动工作流。批量发多个单包插件时按 ≤ 3 个分批推（或使用 `scripts/release-plugins.mjs push-tags --yes`）。
 - **切勿用 `git add .` 把本机工具目录带入提交**：若根目录存在 `.antigravitycli/` 等工具/IDE 运行目录或本地链接，提交前用 `git status --short` 核对并显式 `git add` 源码目录，或使用 `scripts/prepare-release.mjs` 先做干净检查。

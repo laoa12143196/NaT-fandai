@@ -6,7 +6,7 @@
 //!      否则客户端会 fail-all 拒收整组模型列表；
 //!   2. 含 `supports1m: true` + `prefer1m: true` 时，内嵌 CLI 发起请求会在模型名末尾附带 `[1m]`。
 //!
-//! 接入 Agent2API 网关时：
+//! 接入 NaT反代 网关时：
 //!   - 本身已合法的新式 Claude 模型原样透传；
 //!   - 其余模型与路由组（GPT / DeepSeek / Gemini / Kimi / 旧式 Claude / 中文路由组等）
 //!     无状态编码为 `claude-fable-a2a-<hex>x`：`fable` 前缀使桌面端保留 effort 选择器，
@@ -197,7 +197,7 @@ pub fn desktop_models_view(body: &Value) -> Value {
             .or_else(|| item.get("maxInputTokens"))
             .and_then(Value::as_u64)
             .unwrap_or(0);
-        let description: String = format!("Agent2API · {raw_id}")
+        let description: String = format!("NaT反代 · {raw_id}")
             .chars()
             .take(MAX_DESCRIPTION_CHARS)
             .collect();

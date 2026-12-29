@@ -22,9 +22,9 @@ Releases ship the artifacts below; pick the row that matches your machine:
 
 | Form | Artifact | Interface | Notes |
 | --- | --- | --- | --- |
-| **Windows desktop** | `Agent2API_<version>_x64-setup.exe` | App window | NSIS installer, installs to `C:\\Program Files\Agent2API` by default, needs administrator approval |
-| **macOS desktop** | `Agent2API_<version>_universal.dmg` | App window | Universal binary (Apple Silicon and Intel each built, then merged); macOS 10.15+ |
-| **Linux desktop** | `Agent2API_<version>_amd64.deb` or `Agent2API_<version>_amd64.AppImage` | App window | deb installs system-wide (needs webkit2gtk-4.1 / gtk3); the AppImage is a single self-contained file that runs on any distro |
+| **Windows desktop** | `NaT反代_<version>_x64-setup.exe` | App window | NSIS installer, installs to `C:\\Program Files\NaT反代` by default, needs administrator approval |
+| **macOS desktop** | `NaT反代_<version>_universal.dmg` | App window | Universal binary (Apple Silicon and Intel each built, then merged); macOS 10.15+ |
+| **Linux desktop** | `NaT反代_<version>_amd64.deb` or `NaT反代_<version>_amd64.AppImage` | App window | deb installs system-wide (needs webkit2gtk-4.1 / gtk3); the AppImage is a single self-contained file that runs on any distro |
 | **Windows server** (no GUI) | `agent2api-server-windows-amd64.zip` | **Browser panel** | Command-line install, registered as a Windows service — see [Server](#server-windows--linux-headless) |
 | **Linux server** (no GUI) | `agent2api-server-linux-<arch>.tar.gz` | **Browser panel** | Command-line install, run under systemd; the same package is also the in-container update payload |
 | **Docker** | `aimodcc/agent2api:latest` | **Browser panel** | amd64 / arm64 images — see [Docker](#docker) |
@@ -46,7 +46,7 @@ Releases ship the artifacts below; pick the row that matches your machine:
 
 Closing the window minimizes to the tray by default and the gateway keeps forwarding in the background; to quit for real, right-click the tray icon and choose "Exit".
 
-> **First launch & local network permission on macOS**: the app inside the dmg uses ad-hoc signing without a paid Apple Developer ID certificate or notarization, so Gatekeeper still blocks the first launch — allow it once under "System Settings → Privacy & Security". On macOS 15+, allow the Local Network prompt when connecting to LAN services; because an ad-hoc signature changes on each release, if LAN connections are blocked after upgrading, toggle Agent2API off and back on under "System Settings → Privacy & Security → Local Network".
+> **First launch & local network permission on macOS**: the app inside the dmg uses ad-hoc signing without a paid Apple Developer ID certificate or notarization, so Gatekeeper still blocks the first launch — allow it once under "System Settings → Privacy & Security". On macOS 15+, allow the Local Network prompt when connecting to LAN services; because an ad-hoc signature changes on each release, if LAN connections are blocked after upgrading, toggle NaT反代 off and back on under "System Settings → Privacy & Security → Local Network".
 >
 > **Linux desktop notes**: the tray needs `libayatana-appindicator3` (most desktops ship it; install `libayatana-appindicator3-1` if the tray icon does not appear, then restart). An AppImage needs the executable bit before its first run (`chmod +x`; the app sets it automatically when you pick "Open installer"). Updates: deb goes through the system installer (it asks for your password once), while an AppImage is upgraded by replacing the file.
 >
@@ -68,16 +68,16 @@ cd C:\agent2api-pkg
 .\install-service.ps1
 ```
 
-The script installs the program to `C:\Agent2API`, puts data in `C:\ProgramData\Agent2API`, registers a Windows service named `Agent2API` (`LocalSystem`, starts at boot), adds a firewall inbound rule, then starts it.
+The script installs the program to `C:\NaT反代`, puts data in `C:\ProgramData\NaT反代`, registers a Windows service named `NaT反代` (`LocalSystem`, starts at boot), adds a firewall inbound rule, then starts it.
 
 ```powershell
 # Custom location and port
 .\install-service.ps1 -InstallDir D:\apps\agent2api -DataDir D:\data\agent2api -Port 8080
 
 # Day-to-day management
-Get-Service Agent2API
-Restart-Service Agent2API
-Stop-Service Agent2API
+Get-Service NaT反代
+Restart-Service NaT反代
+Stop-Service NaT反代
 
 # Uninstall (keeps data); add -Purge to delete program and data together
 .\install-service.ps1 -Uninstall
@@ -91,7 +91,7 @@ Only SYSTEM and administrators can write program files. Update work files are un
 
 > **Two Windows-specific traps that the script already handles**:
 > a service process's working directory is `C:\Windows\system32`, not the folder the exe lives in — the UI directory is located from the exe path, so it is unaffected; the data directory is written explicitly into the service's registry entry as `AGENT2API_PROXY_HOME` (without it, data would land under LocalSystem's `C:\Windows\system32\config\systemprofile`, where nobody would ever find it).
-> A service has no console, so logs also go to the file `C:\ProgramData\Agent2API\logs\server.log`.
+> A service has no console, so logs also go to the file `C:\ProgramData\NaT反代\logs\server.log`.
 
 ### Linux (systemd)
 
@@ -124,7 +124,7 @@ Launch at boot, automatic restart after a crash (`Restart=always`) and graceful 
 >
 > Legacy installations using the isolated `agent2api` account can still use one-click updates; to migrate automatically to your current login account and unlock remote client features, download a new server package and run `sudo bash install.sh --upgrade` once from the extracted directory (all accounts and settings are preserved). Unmanaged custom service accounts or paths are not overwritten; keep using your existing deployment procedure. Set `AGENT2API_SYSTEMD_UPDATE=0` to hide the panel entry, or disable `agent2api-updater.socket` to disable the helper. `AGENT2API_SELF_UPDATE` remains Docker-only; do not enable it on bare metal.
 >
-> The helper uses a local socket, not a network port. Release policies and checksums come only from the official website. Set `HTTPS_PROXY` in `/etc/agent2api/updater.env` if independent verification needs a proxy. Replacement failures restore the old files. If the new service cannot be confirmed ready, recovery files remain in `/opt/agent2api/.before-update-*` and failure is reported; the database is never rolled back automatically.
+> The helper uses a local socket, not a network port. Release policies and checksums come from the official website by default; when `AGENT2API_UPDATE_SOURCE_URL` is set they come only from the self-hosted source (add the same variable to `/etc/agent2api/updater.env`, otherwise one-click updates still verify against the official website and fail). Set `HTTPS_PROXY` in `/etc/agent2api/updater.env` if independent verification needs a proxy. Replacement failures restore the old files. If the new service cannot be confirmed ready, recovery files remain in `/opt/agent2api/.before-update-*` and failure is reported; the database is never rolled back automatically.
 
 ### After installing
 
@@ -233,8 +233,10 @@ Environment variables (all optional):
 | `AGENT2API_SAFEGUARDS_ENABLED` | Enable server-side safeguards for Claude Code Auto mode: default `0` (off), set `1` to enable (settings saved in Settings → Gateway → Claude Code Auto Mode Safeguards take precedence over env vars) |
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Classifier model for Claude Code Auto mode safeguards (any enabled model, alias, or route group in the gateway; a lightweight model is recommended; panel settings take precedence) |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Per-review timeout for Claude Code Auto mode safeguards (seconds, default `20`, range 5–120; panel settings take precedence) |
+| `AGENT2API_UPDATE_SOURCE_URL` | Base URL of a self-hosted update source (optional; empty uses the official website; public hosts require HTTPS, loopback may use HTTP). When set, software update checks and package downloads use only this source; see [Self-hosted update source](../update-source/README.md) |
+| `AGENT2API_UPDATE_SOURCE_REPOSITORY` | Repository slug advertised by the self-hosted source (default `self-hosted/agent2api`; must match `UPDATE_SOURCE_REPOSITORY` on the update-source backend) |
 
-Software and plugin updates check versions and download packages only through the [Agent2API website](https://agent2api.dev/downloads). Custom update sources and GitHub accelerators are no longer supported, and no GitHub token is required. Select an outbound proxy for website access in Update settings.
+Software updates check versions and download packages through the [NaT反代 website](https://agent2api.dev/downloads) by default; no GitHub token is required and GitHub accelerators are not supported. Plugin updates still use the official catalog. To distribute software updates privately, deploy a [self-hosted update source](../update-source/README.md) on Linux and set `AGENT2API_UPDATE_SOURCE_URL` in the gateway environment (for systemd, also add it to `/etc/agent2api/updater.env`). Once set, software version checks and package downloads use only that source. The outbound proxy for update access remains configurable in Update settings.
 
 Build from source: clone the repo and run `docker compose up -d --build` (the image contains only the gateway and the panel, no Rust toolchain).
 
@@ -261,7 +263,7 @@ glibc allocator tuning such as `MALLOC_ARENA_MAX=2` only matters for builds **wi
 
 ### In-container updates (optional)
 
-The panel's Software update page can download and apply updates inside the container. It obtains `agent2api-server-linux-<arch>.tar.gz` from the official website, verifies the SHA-256 published there, replaces the executable and `ui/`, then exits gracefully so the restart policy brings the same container back up. This is controlled by `AGENT2API_SELF_UPDATE` (`1` in the Dockerfile); set it to `0` for manual upgrades only.
+The panel's Software update page can download and apply updates inside the container. It obtains `agent2api-server-linux-<arch>.tar.gz` from the official website (or the configured self-hosted update source), verifies the SHA-256 published in that source's manifest, replaces the executable and `ui/`, then exits gracefully so the restart policy brings the same container back up. This is controlled by `AGENT2API_SELF_UPDATE` (`1` in the Dockerfile); set it to `0` for manual upgrades only.
 
 The same `agent2api-server-linux-<arch>.tar.gz` is also the installer package for the [Linux server](#linux-systemd): its `agent2api-server` and `ui/` entries are exactly what the update chain reads by name, and it additionally ships `install.sh` / `agent2api.service` / `agent2api.env.example`. The update chain only reads the first two (the rest are discarded — see `selfupdate::extract_bundle`), so one artifact serves both purposes: unpack and replace inside a container, unpack and run `install.sh` on a bare-metal host.
 
@@ -376,8 +378,8 @@ There are three forms — pick what you need:
 | Form | How to install | Good for |
 | --- | --- | --- |
 | **Browser / PWA** | Open `/m` in a phone browser; optionally "Add to Home Screen" | Quick look, nothing to install, the easiest option on iPhone |
-| **Android APK** | Install `Agent2API-<version>.apk` from [Downloads](https://agent2api.dev/downloads) or Release | Home-screen icon, full screen, multiple servers |
-| **iOS IPA** | Install `Agent2API-<version>.ipa` from [Downloads](https://agent2api.dev/downloads) or Release (unsigned — you re-sign it) | Home-screen icon, full screen |
+| **Android APK** | Install `NaT反代-<version>.apk` from [Downloads](https://agent2api.dev/downloads) or Release | Home-screen icon, full screen, multiple servers |
+| **iOS IPA** | Install `NaT反代-<version>.ipa` from [Downloads](https://agent2api.dev/downloads) or Release (unsigned — you re-sign it) | Home-screen icon, full screen |
 
 All three run the same UI code. The difference is who serves the page: the PWA is served by the gateway (so "also expose the web management panel" must be on), while the APK / IPA ship the UI inside the package (so they can start the UI offline and do not need that switch).
 
@@ -417,7 +419,7 @@ On first launch you get a "Servers" screen. Three steps:
 
 ### Install the IPA (iOS)
 
-`Agent2API-<version>.ipa` in the Release is **unsigned by default** — Apple does not let developers hand out installable apps freely, so an unsigned package has to be re-signed once with your own Apple ID. Three routes:
+`NaT反代-<version>.ipa` in the Release is **unsigned by default** — Apple does not let developers hand out installable apps freely, so an unsigned package has to be re-signed once with your own Apple ID. Three routes:
 
 | Route | Requires | Validity |
 | --- | --- | --- |

@@ -1,9 +1,9 @@
 ---
 name: pr-guide
-description: Agent2API 主程序仓库（aimod-cc/Agent2API）提交 PR 的强制规范与自检流程。凡是准备向本仓库修改代码、编写测试、创建或更新 Pull Request（包括人类贡献者与 AI 编程代理），动手前都必须先读本 Skill 并逐项执行。
+description: NaT反代 主程序仓库（aimod-cc/Agent2API）提交 PR 的强制规范与自检流程。凡是准备向本仓库修改代码、编写测试、创建或更新 Pull Request（包括人类贡献者与 AI 编程代理），动手前都必须先读本 Skill 并逐项执行。
 ---
 
-# Agent2API 主程序提 PR 指南（PR Guide）
+# NaT反代 主程序提 PR 指南（PR Guide）
 
 本仓库欢迎高质量的 Bug 修复与经过充分讨论的功能贡献，但**不接受未经验证、缺少闭环或违背仓库架构边界的半成品 PR**。明显违反下列红线的 PR 会直接关闭，不再逐行代为排错或补齐。
 

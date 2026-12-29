@@ -587,7 +587,7 @@ mod tests {
 
         let mut profile = Profile::new(
             "p-cd-1",
-            "Agent2API",
+            "NaT反代",
             "anthropic",
             "http://127.0.0.1:3065/claude-desktop",
         );
@@ -625,7 +625,7 @@ mod tests {
         assert_eq!(normal_val["mcpServers"]["fs"]["command"], json!("npx"));
         assert_eq!(normal_val["preferences"]["sidebarMode"], json!("chat"));
 
-        // 2. _meta.json 保留 CC Switch 条目，并新增且激活 Agent2API
+        // 2. _meta.json 保留 CC Switch 条目，并新增且激活 NaT反代
         let meta_val: Value = serde_json::from_slice(&std::fs::read(&paths.meta_path).unwrap()).unwrap();
         assert_eq!(meta_val["appliedId"], json!(AGENT2API_PROFILE_ID));
         assert_eq!(meta_val["entries"].as_array().unwrap().len(), 2);

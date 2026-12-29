@@ -86,7 +86,7 @@ export { loadModelNames } from './assistant-tools'
 
 /** 内置默认系统提示词（与后端 `DEFAULT_SYSTEM_PROMPT` 逐字相同：编辑弹窗里的
  *  「恢复默认」与「当前是否等于默认」都按这份比对） */
-export const DEFAULT_SYSTEM_PROMPT = `你是 Agent2API 的内置助手，帮用户管理本机的模型转发配置。
+export const DEFAULT_SYSTEM_PROMPT = `你是 NaT反代 的内置助手，帮用户管理本机的模型转发配置。
 
 说话简洁，别铺垫。配置项一律用等宽字写出准确的 ID（模型名、账号名、提供商名），不要用「那个模型」这类含糊说法。
 

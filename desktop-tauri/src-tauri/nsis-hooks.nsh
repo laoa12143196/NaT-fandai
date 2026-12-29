@@ -1,4 +1,4 @@
-﻿; Agent2API 的 NSIS 安装器钩子（由 tauri.conf.json 的
+﻿; NaT反代 的 NSIS 安装器钩子（由 tauri.conf.json 的
 ; bundle.windows.nsis.installerHooks 引入）。
 ;
 ; ── 这个钩子补的是什么 ──────────────────────────────────────────

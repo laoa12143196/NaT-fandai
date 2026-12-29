@@ -79,7 +79,7 @@ impl AccountStore {
         let fields = record.fields();
         let mut public = Map::new();
         public.insert("id".to_string(), Value::String(record.id().to_string()));
-        // 所属提供商（Agent2API 改造新增字段）：缺失时按 workbuddy 兜底，
+        // 所属提供商（NaT反代 改造新增字段）：缺失时按 workbuddy 兜底，
         // 保证界面拿到的每条账号都能直接分组，不必自己判断「没有 provider = 老数据」
         public.insert(
             "provider".to_string(),

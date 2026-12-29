@@ -1,4 +1,4 @@
-/* Agent2API · 报表数据契约、读数口径与热力图布局 */
+/* NaT反代 · 报表数据契约、读数口径与热力图布局 */
 
 import { t } from '../i18n'
 import { DATE_RANGES, readCustomRange as readDates, saveCustomRange as saveDates, type CustomDates } from '../../../ui-shared/date-range'

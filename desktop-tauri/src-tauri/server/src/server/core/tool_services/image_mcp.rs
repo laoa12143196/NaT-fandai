@@ -19,7 +19,7 @@ pub fn spec(editing: bool) -> McpSpec {
     }));
     McpSpec {
         server_info: json!({ "name": super::package_name(super::IMAGE_GENERATION_SERVICE_ID), "title": "Image Generation", "version": super::IMAGE_GENERATION_VERSION }),
-        instructions: "Generate images using accounts configured in Agent2API. Generation consumes upstream credits. Use a unique request_id for each user-approved generation and reuse it for transport retries; poll get_image_result for running jobs. Never invent local file paths: HTTP results are authenticated download URLs, not files on the client machine. Model and account selection are controlled by the administrator.",
+        instructions: "Generate images using accounts configured in NaT反代. Generation consumes upstream credits. Use a unique request_id for each user-approved generation and reuse it for transport retries; poll get_image_result for running jobs. Never invent local file paths: HTTP results are authenticated download URLs, not files on the client machine. Model and account selection are controlled by the administrator.",
         tools,
     }
 }

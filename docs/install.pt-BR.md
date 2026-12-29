@@ -22,9 +22,9 @@ Escolha a linha que corresponde à sua máquina:
 
 | Forma | Artefato | Interface | Observações |
 | --- | --- | --- | --- |
-| **Desktop Windows** (recomendado) | `Agent2API_<versão>_x64-setup.exe` | Janela do app | Instalador NSIS, instala em `C:\Program Files\Agent2API` por padrão e exige aprovação de administrador |
-| **Desktop macOS** | `Agent2API_<versão>_universal.dmg` | Janela do app | Binário universal (Apple Silicon e Intel compilados separadamente e mesclados); macOS 10.15+ |
-| **Desktop Linux** | `Agent2API_<versão>_amd64.deb` ou `Agent2API_<versão>_amd64.AppImage` | Janela do app | O deb instala no sistema (requer webkit2gtk-4.1 / gtk3); o AppImage é um único arquivo autossuficiente que roda em qualquer distribuição |
+| **Desktop Windows** (recomendado) | `NaT反代_<versão>_x64-setup.exe` | Janela do app | Instalador NSIS, instala em `C:\Program Files\NaT反代` por padrão e exige aprovação de administrador |
+| **Desktop macOS** | `NaT反代_<versão>_universal.dmg` | Janela do app | Binário universal (Apple Silicon e Intel compilados separadamente e mesclados); macOS 10.15+ |
+| **Desktop Linux** | `NaT反代_<versão>_amd64.deb` ou `NaT反代_<versão>_amd64.AppImage` | Janela do app | O deb instala no sistema (requer webkit2gtk-4.1 / gtk3); o AppImage é um único arquivo autossuficiente que roda em qualquer distribuição |
 | **Servidor Windows** (sem GUI) | `agent2api-server-windows-amd64.zip` | **Painel no navegador** | Instalação por linha de comando, registrado como serviço do Windows — veja [Servidor](#servidor-windows--linux-sem-interface) |
 | **Servidor Linux** (sem GUI) | `agent2api-server-linux-<arch>.tar.gz` | **Painel no navegador** | Instalação por linha de comando, sob systemd; o mesmo pacote também é o payload da atualização dentro do contêiner |
 | **Docker** | `aimodcc/agent2api:latest` | **Painel no navegador** | Imagens amd64 / arm64, veja [Implantação com Docker](#docker) |
@@ -46,7 +46,7 @@ Os **apps de desktop** (Windows / macOS / Linux) bastam ser iniciados após a in
 
 Fechar a janela apenas minimiza para a bandeja, e o gateway continua encaminhando em segundo plano; para sair de verdade, clique com o botão direito no ícone da bandeja e escolha "Sair".
 
-> **Primeira abertura e permissão de rede local no macOS**: o app dentro do dmg usa assinatura ad-hoc sem certificado pago de Apple Developer ID nem notarização, então o Gatekeeper continua bloqueando a primeira execução — libere uma vez em "Ajustes do Sistema → Privacidade e Segurança". No macOS 15+, permita o aviso de Rede Local ao conectar a serviços na LAN; como a assinatura ad-hoc muda a cada versão, se a conexão LAN for bloqueada após atualizar, desative e ative novamente o Agent2API em "Ajustes do Sistema → Privacidade e Segurança → Rede Local".
+> **Primeira abertura e permissão de rede local no macOS**: o app dentro do dmg usa assinatura ad-hoc sem certificado pago de Apple Developer ID nem notarização, então o Gatekeeper continua bloqueando a primeira execução — libere uma vez em "Ajustes do Sistema → Privacidade e Segurança". No macOS 15+, permita o aviso de Rede Local ao conectar a serviços na LAN; como a assinatura ad-hoc muda a cada versão, se a conexão LAN for bloqueada após atualizar, desative e ative novamente o NaT反代 em "Ajustes do Sistema → Privacidade e Segurança → Rede Local".
 >
 > **Notas do desktop Linux**: a bandeja depende de `libayatana-appindicator3` (a maioria dos ambientes traz; instale `libayatana-appindicator3-1` e reabra se o ícone não aparecer). Um AppImage precisa do bit de execução antes da primeira execução (`chmod +x`; o app o define automaticamente ao escolher "Abrir instalador"). Atualizações: o deb passa pelo instalador do sistema (ele pede sua senha uma vez), enquanto o AppImage é atualizado substituindo o arquivo.
 >
@@ -68,16 +68,16 @@ cd C:\agent2api-pkg
 .\install-service.ps1
 ```
 
-O script instala o programa em `C:\Agent2API`, coloca os dados em `C:\ProgramData\Agent2API`, registra o serviço do Windows chamado `Agent2API` (`LocalSystem`, inicia no boot), adiciona uma regra de entrada no firewall e o inicia.
+O script instala o programa em `C:\NaT反代`, coloca os dados em `C:\ProgramData\NaT反代`, registra o serviço do Windows chamado `NaT反代` (`LocalSystem`, inicia no boot), adiciona uma regra de entrada no firewall e o inicia.
 
 ```powershell
 # Local e porta personalizados
 .\install-service.ps1 -InstallDir D:\apps\agent2api -DataDir D:\data\agent2api -Port 8080
 
 # Administração do dia a dia
-Get-Service Agent2API
-Restart-Service Agent2API
-Stop-Service Agent2API
+Get-Service NaT反代
+Restart-Service NaT反代
+Stop-Service NaT反代
 
 # Desinstalar (mantém os dados); com -Purge apaga programa e dados juntos
 .\install-service.ps1 -Uninstall
@@ -91,7 +91,7 @@ Somente SYSTEM e administradores podem gravar os arquivos do programa. A pasta d
 
 > **Duas armadilhas específicas do Windows que o script já resolve**:
 > o diretório de trabalho de um processo de serviço é `C:\Windows\system32`, não a pasta do exe — o diretório da UI é localizado a partir do caminho do exe, então nada muda; o diretório de dados é gravado explicitamente na entrada de registro do serviço como `AGENT2API_PROXY_HOME` (sem isso os dados cairiam em `C:\Windows\system32\config\systemprofile` do LocalSystem, onde ninguém acharia).
-> Um serviço não tem console, então os logs também vão para o arquivo `C:\ProgramData\Agent2API\logs\server.log`.
+> Um serviço não tem console, então os logs também vão para o arquivo `C:\ProgramData\NaT反代\logs\server.log`.
 
 ### Linux (systemd)
 
@@ -124,7 +124,7 @@ Início no boot, reinício automático após travamento (`Restart=always`) e des
 >
 > Instalações antigas com a conta isolada `agent2api` continuam podendo usar a atualização com um clique; para migrar automaticamente para sua conta de login atual e liberar os recursos remotos de cliente, baixe o novo pacote do servidor e execute `sudo bash install.sh --upgrade` uma vez na pasta extraída (todas as contas e configurações são preservadas). Contas de serviço ou caminhos personalizados fora dos modos gerenciados não são sobrescritos; mantenha seu procedimento de implantação. Use `AGENT2API_SYSTEMD_UPDATE=0` para desativar a opção no painel, ou desative `agent2api-updater.socket` para desativar o componente. `AGENT2API_SELF_UPDATE` continua exclusivo do Docker.
 >
-> O componente usa um socket local, sem abrir portas de rede. As políticas de publicação e os dados de verificação vêm somente do site oficial. Se a validação independente precisar de um proxy, configure `HTTPS_PROXY` em `/etc/agent2api/updater.env`. Falhas na substituição restauram os arquivos antigos. Se a nova inicialização não for confirmada, os arquivos de recuperação ficam em `/opt/agent2api/.before-update-*` e a falha é informada; o banco de dados nunca é revertido automaticamente.
+> O componente usa um socket local, sem abrir portas de rede. As políticas de publicação e os dados de verificação vêm do site oficial por padrão; quando `AGENT2API_UPDATE_SOURCE_URL` está definida, vêm somente da fonte auto-hospedada (adicione a mesma variável a `/etc/agent2api/updater.env`, caso contrário a atualização com um clique ainda valida pelo site oficial e falha). Se a validação independente precisar de um proxy, configure `HTTPS_PROXY` em `/etc/agent2api/updater.env`. Falhas na substituição restauram os arquivos antigos. Se a nova inicialização não for confirmada, os arquivos de recuperação ficam em `/opt/agent2api/.before-update-*` e a falha é informada; o banco de dados nunca é revertido automaticamente.
 
 ### Depois de instalar
 
@@ -168,6 +168,8 @@ Tanto o administrador quanto a chave de gateway podem ser predefinidos por vari�
 | `AGENT2API_SAFEGUARDS_ENABLED` | Ativa a verificação de segurança no servidor para o Auto mode do Claude Code: padrão `0` (desativado), defina `1` para ativar (as configurações salvas no painel têm prioridade sobre variáveis de ambiente) |
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Modelo classificador para a verificação de segurança do Auto mode do Claude Code (qualquer modelo, alias ou grupo de rota ativo no gateway; recomenda-se modelo leve; configurações do painel têm prioridade) |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Tempo limite por revisão de segurança do Auto mode do Claude Code (segundos, padrão `20`, faixa 5–120; configurações do painel têm prioridade) |
+| `AGENT2API_UPDATE_SOURCE_URL` | URL base de uma fonte de atualização auto-hospedada (opcional; vazio usa o site oficial; hosts públicos exigem HTTPS, loopback pode usar HTTP). Quando definida, a verificação de versão e o download de pacotes de software usam apenas essa fonte; veja [Fonte de atualização auto-hospedada](../update-source/README.md) |
+| `AGENT2API_UPDATE_SOURCE_REPOSITORY` | Identificador do repositório da fonte auto-hospedada (padrão `self-hosted/agent2api`; deve coincidir com `UPDATE_SOURCE_REPOSITORY` no backend da fonte) |
 
 **HTTPS**
 
@@ -234,7 +236,7 @@ Variáveis de ambiente (todas opcionais):
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Modelo classificador para a verificação de segurança do Auto mode do Claude Code (qualquer modelo, alias ou grupo de rota ativo no gateway; recomenda-se modelo leve; configurações do painel têm prioridade) |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Tempo limite por revisão de segurança do Auto mode do Claude Code (segundos, padrão `20`, faixa 5–120; configurações do painel têm prioridade) |
 
-As atualizações de software e plugins consultam versões e baixam pacotes somente pelo [site oficial do Agent2API](https://agent2api.dev/downloads). Fontes personalizadas e aceleradores do GitHub não são mais aceitos, e nenhum token do GitHub é necessário. O proxy de saída para acessar o site pode ser escolhido nas configurações de atualização.
+As atualizações de software verificam versões e baixam pacotes pelo [site oficial do NaT反代](https://agent2api.dev/downloads) por padrão; nenhum token do GitHub é necessário e aceleradores do GitHub não são suportados. Atualizações de plugins continuam usando o catálogo oficial. Para distribuir atualizações de software de forma privada, implante uma [fonte de atualização auto-hospedada](../update-source/README.md) no Linux e defina `AGENT2API_UPDATE_SOURCE_URL` no ambiente do gateway (no systemd, adicione também a `/etc/agent2api/updater.env`). Depois de definida, a verificação de versão e o download de pacotes usam apenas essa fonte. O proxy de saída para a fonte de atualização continua configurável nas configurações de atualização.
 
 Compilar a partir do código: clone o repositório e rode `docker compose up -d --build` (a imagem contém apenas o gateway e o painel, sem toolchain Rust).
 
@@ -261,7 +263,7 @@ Ajustes de alocador glibc como `MALLOC_ARENA_MAX=2` só fazem sentido em builds 
 
 ### Atualização dentro do contêiner (opcional)
 
-A página Atualização de software pode aplicar atualizações dentro do contêiner. Ela baixa `agent2api-server-linux-<arch>.tar.gz` do site oficial, verifica o SHA-256 publicado no site, substitui o executável e `ui/` e encerra o processo de forma segura. A política de restart inicia novamente o mesmo contêiner. O recurso é controlado por `AGENT2API_SELF_UPDATE` (`1` no Dockerfile); use `0` para atualizar apenas manualmente.
+A página Atualização de software pode aplicar atualizações dentro do contêiner. Ela baixa `agent2api-server-linux-<arch>.tar.gz` do site oficial (ou da fonte de atualização auto-hospedada configurada), verifica o SHA-256 publicado no manifesto dessa fonte, substitui o executável e `ui/` e encerra o processo de forma segura. A política de restart inicia novamente o mesmo contêiner. O recurso é controlado por `AGENT2API_SELF_UPDATE` (`1` no Dockerfile); use `0` para atualizar apenas manualmente.
 
 O mesmo `agent2api-server-linux-<arch>.tar.gz` também é o pacote de instalação do [servidor Linux](#linux-systemd): os itens `agent2api-server` e `ui/` são exatamente o que a cadeia de atualização lê pelo nome, e ele ainda traz `install.sh` / `agent2api.service` / `agent2api.env.example`. A cadeia de atualização lê apenas os dois primeiros (o resto é descartado — veja `selfupdate::extract_bundle`), então um artefato serve aos dois propósitos: extrair e substituir dentro do contêiner, extrair e rodar `install.sh` em máquina física.
 
@@ -376,8 +378,8 @@ Há três formas — escolha a que precisar:
 | Forma | Como instalar | Indicada para |
 | --- | --- | --- |
 | **Navegador / PWA** | Abra `/m` no navegador do celular; opcionalmente "Adicionar à tela inicial" | Consulta rápida, sem instalar nada, opção mais simples no iPhone |
-| **APK Android** | Instale `Agent2API-<versão>.apk` pela [página de downloads](https://agent2api.dev/downloads) ou pelo Release | Ícone na tela inicial, tela cheia, vários servidores |
-| **IPA iOS** | Instale `Agent2API-<versão>.ipa` pela [página de downloads](https://agent2api.dev/downloads) ou pelo Release (não assinado — você reassina) | Ícone na tela inicial, tela cheia |
+| **APK Android** | Instale `NaT反代-<versão>.apk` pela [página de downloads](https://agent2api.dev/downloads) ou pelo Release | Ícone na tela inicial, tela cheia, vários servidores |
+| **IPA iOS** | Instale `NaT反代-<versão>.ipa` pela [página de downloads](https://agent2api.dev/downloads) ou pelo Release (não assinado — você reassina) | Ícone na tela inicial, tela cheia |
 
 As três rodam o mesmo código de interface. A diferença é quem serve a página: o PWA é servido pelo gateway (então "também expor o painel de gerenciamento web" precisa estar ligado), enquanto o APK / IPA levam a interface dentro do pacote (então conseguem abrir a interface offline e não precisam dessa opção).
 
@@ -417,7 +419,7 @@ Na primeira execução aparece uma tela "Servidores". São três passos:
 
 ### Instalar o IPA (iOS)
 
-O `Agent2API-<versão>.ipa` do Release é **não assinado por padrão** — a Apple não permite que desenvolvedores distribuam apps instaláveis livremente, então um pacote não assinado precisa ser reassinado uma vez com o seu Apple ID. Três caminhos:
+O `NaT反代-<versão>.ipa` do Release é **não assinado por padrão** — a Apple não permite que desenvolvedores distribuam apps instaláveis livremente, então um pacote não assinado precisa ser reassinado uma vez com o seu Apple ID. Três caminhos:
 
 | Caminho | Requer | Validade |
 | --- | --- | --- |

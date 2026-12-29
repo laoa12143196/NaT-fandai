@@ -541,7 +541,7 @@ function bindExtensionRunner(pi, loadedExt, mr, cwd, spec, registeredIds) {
         isProjectTrusted: () => false, getSignal: () => undefined, abort: nothing,
         hasPendingMessages: () => false, shutdown: nothing, getContextUsage: () => undefined,
         compact: nothing, getSystemPrompt: () => "",
-        executeTool: async () => { throw new Error("Agent2API does not execute Pi session tools") },
+        executeTool: async () => { throw new Error("NaT反代 does not execute Pi session tools") },
         getCallableTools: () => [],
       },
       {

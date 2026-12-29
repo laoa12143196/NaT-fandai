@@ -14,8 +14,8 @@ use windows_service::service_manager::{ServiceManager, ServiceManagerAccess};
 use super::security::{self, error, Handle};
 use crate::server::core::update::UpdateError;
 
-pub(super) const NAME: &str = "Agent2API";
-const KEY: &str = "SYSTEM\\CurrentControlSet\\Services\\Agent2API\\Parameters";
+pub(super) const NAME: &str = "NaT反代";
+const KEY: &str = "SYSTEM\\CurrentControlSet\\Services\\NaT反代\\Parameters";
 /// 等待新服务进入运行状态的上限（大于服务端 180 秒启动宽限，大库迁移期间不误报超时）。
 const START_WAIT_TIMEOUT: Duration = Duration::from_secs(210);
 /// 检测到服务退回已停止状态后的确认窗口：既允许 SCM 5 秒自动重启生效，又避免空等数分钟。

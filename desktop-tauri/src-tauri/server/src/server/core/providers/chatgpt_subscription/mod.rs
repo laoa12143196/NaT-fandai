@@ -50,7 +50,7 @@ const DYNAMIC_CLIENT: &str = "dynamic_agent_client";
 const DIRECT_SCOPE: &str = "chatgpt.tokens.use.direct";
 const SCOPES: &str =
     "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct";
-const USER_AGENT: &str = concat!("Agent2API/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("NaT反代/", env!("CARGO_PKG_VERSION"));
 const USAGE_URL: &str = "https://chatgpt.com/settings/usage";
 
 type Task<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;

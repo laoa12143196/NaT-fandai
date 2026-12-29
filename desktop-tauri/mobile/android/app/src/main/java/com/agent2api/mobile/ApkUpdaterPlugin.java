@@ -93,7 +93,7 @@ public class ApkUpdaterPlugin extends Plugin {
         }
         try {
             if (!ApkUpdateConnection.isWebsiteAsset(new URL(url))) {
-                call.reject("更新包只能从 Agent2API 官网下载");
+                call.reject("更新包只能从 NaT反代 官网下载");
                 return;
             }
         } catch (Exception error) {

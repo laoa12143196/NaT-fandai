@@ -98,7 +98,7 @@ pub fn write(value: &mut Value, profile: &Profile, warnings: &mut Vec<String>) -
             .find(|v| v.get("id").and_then(Value::as_str) == Some(&model.id));
         if old.is_some()
             && known.is_none()
-            && old.and_then(|v| v.get("vendor")).and_then(Value::as_str) != Some("Agent2API")
+            && old.and_then(|v| v.get("vendor")).and_then(Value::as_str) != Some("NaT反代")
         {
             warnings.push(format!(
                 "模型 ID {} 已存在，确认后将用当前配置覆盖该条目；如需保留，请返回编辑并改用其他模型 ID。",
@@ -117,7 +117,7 @@ pub fn write(value: &mut Value, profile: &Profile, warnings: &mut Vec<String>) -
             }),
         )?;
         if known.is_none() {
-            set(&mut item, &["vendor"], json!("Agent2API"))?;
+            set(&mut item, &["vendor"], json!("NaT反代"))?;
         }
         set(
             &mut item,

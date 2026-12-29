@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Agent2API headless 网关镜像（多阶段构建，amd64 + arm64）
+# NaT反代 headless 网关镜像（多阶段构建，amd64 + arm64）
 #
 # ── 为什么只构建 server crate ────────────────────────────────
 # 仓库里有两个 crate：桌面端（tauri，Linux 下要 webkit2gtk 一整套系统库）

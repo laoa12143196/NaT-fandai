@@ -313,7 +313,7 @@ pub fn parse_deep_link(raw_url: &str, id: u64, received_at: i64) -> DeepLinkImpo
             received_at,
             &version,
             "unknown",
-            format!("当前版本暂不支持 {version} 导入协议，请先升级 Agent2API"),
+            format!("当前版本暂不支持 {version} 导入协议，请先升级 NaT反代"),
         );
     }
     if !action.eq_ignore_ascii_case("import") {
@@ -737,7 +737,7 @@ fn validate_http_url(raw: &str, max_chars: usize) -> Result<String, String> {
 }
 
 /// 校验并清理常见的尾路径误拼（如 `/chat/completions`、`/v1/messages`），
-/// 保持与 Agent2API 自定义提供商 Base URL 约定一致。
+/// 保持与 NaT反代 自定义提供商 Base URL 约定一致。
 fn normalize_endpoint_url(raw: &str, protocol: &str) -> Result<String, String> {
     let validated = validate_http_url(raw, MAX_BASE_URL_CHARS)?;
     let stripped = strip_known_trailing_endpoint(&validated, protocol);

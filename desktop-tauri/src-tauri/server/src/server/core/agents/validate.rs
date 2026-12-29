@@ -381,7 +381,7 @@ mod tests {
     fn sample_profile(protocol: &str, context_window: Option<u64>, max_output_tokens: Option<u64>) -> Profile {
         Profile {
             id: "test-profile".into(),
-            name: "Agent2API".into(),
+            name: "NaT反代".into(),
             kind: "gateway".into(),
             protocol: protocol.into(),
             base_url: "http://127.0.0.1:3065/v1".into(),
@@ -493,7 +493,7 @@ mod tests {
 
         // Gemini CLI 保持原规则：拒绝 /v1beta，接受根地址
         let gemini_cli = registry::find("gemini-cli").unwrap();
-        let mut g = Profile::new("g-1", "Agent2API", "gemini", "http://127.0.0.1:3065");
+        let mut g = Profile::new("g-1", "NaT反代", "gemini", "http://127.0.0.1:3065");
         g.kind = "gateway".into();
         g.auth_mode = "key".into();
         g.api_key = "sk-test".into();
@@ -508,7 +508,7 @@ mod tests {
         let desktop = registry::find("claude-desktop").unwrap();
         let mut gw = Profile::new(
             "cd-gw",
-            "Agent2API",
+            "NaT反代",
             "anthropic",
             "http://127.0.0.1:3065/claude-desktop",
         );

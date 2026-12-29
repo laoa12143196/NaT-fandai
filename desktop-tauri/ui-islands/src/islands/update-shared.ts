@@ -34,7 +34,7 @@ import { t } from '../i18n'
  *  后端在「仓库暂无发布版本」「版本号无法解析」等情形下会给 null */
 export type UpdateInfo = {
   updateCapability?: UpdateCapability
-  updateSource?: 'website'
+  updateSource?: 'website' | 'self-hosted'
   systemdTask?: ServiceUpdateTask | null
   serviceTask?: ServiceUpdateTask | null
   forceUpdate?: ForceUpdatePolicy | null
@@ -372,7 +372,7 @@ export const COMMUNITY_LINKS = [
   { id: 'telegram', url: 'https://t.me/+9gM8YPvgRL02NGRl' },
 ] as const
 
-/** Agent2API 官方网站与手机端各平台下载页（与官网 /downloads 路由参数一致） */
+/** NaT反代 官方网站与手机端各平台下载页（与官网 /downloads 路由参数一致） */
 export const OFFICIAL_WEBSITE_URL = 'https://agent2api.dev'
 
 export const MOBILE_DOWNLOAD_URLS = {

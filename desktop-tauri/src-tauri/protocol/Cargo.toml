@@ -1,8 +1,8 @@
 [package]
 name = "agent2api-provider-protocol"
 version = "0.2.1"
-description = "Agent2API 提供商插件协议：网关与插件宿主之间的线上类型与分帧"
-authors = ["Agent2API"]
+description = "NaT反代 提供商插件协议：网关与插件宿主之间的线上类型与分帧"
+authors = ["NaT反代"]
 edition = "2021"
 rust-version = "1.88"
 license = "AGPL-3.0-only"

@@ -595,7 +595,7 @@ mod tests {
                  --{boundary}\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\nzh\r\n\
                  --{boundary}\r\nContent-Disposition: form-data; name=\"languages[]\"\r\n\r\nzh\r\n\
                  --{boundary}\r\nContent-Disposition: form-data; name=\"languages[]\"\r\n\r\nen\r\n\
-                 --{boundary}\r\nContent-Disposition: form-data; name=\"keywords[]\"\r\n\r\nAgent2API\r\n\
+                 --{boundary}\r\nContent-Disposition: form-data; name=\"keywords[]\"\r\n\r\nNaT反代\r\n\
                  --{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"录音.wav\"\r\nContent-Type: audio/wav\r\n\r\n"
             )
             .as_bytes(),
@@ -624,7 +624,7 @@ mod tests {
                 json!(["language", "zh"]),
                 json!(["languages[]", "zh"]),
                 json!(["languages[]", "en"]),
-                json!(["keywords[]", "Agent2API"]),
+                json!(["keywords[]", "NaT反代"]),
             ]
         );
     }

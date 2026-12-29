@@ -241,6 +241,26 @@ fn cached_for_target(target: &website::InstallerTarget) -> Option<(String, u64)>
 
 pub async fn trusted_digest(value: &str) -> Option<(String, u64)> {
     let target = website::parse_installer_url(value)?;
+    // 自建更新源的校验值只来自它自己的清单，绝不回落到官方 CDN / GitHub API。
+    if website::custom_source_base().is_some_and(|base| website::parse_custom_installer_url(value, &base).is_some()) {
+        if let Some(digest) = cached_for_target(&target) {
+            return Some(digest);
+        }
+        if let Some(feed_url) = website::custom_source_url("releases.json") {
+            if let Ok(feed) = website::fetch_json(&feed_url, DIGEST_FETCH_TIMEOUT_MS).await {
+                if feed.status.is_success()
+                    && feed.value.get("repository").and_then(Value::as_str) == Some(target.repository.as_str())
+                {
+                    if let Some(releases) = feed.value.get("releases").and_then(Value::as_array) {
+                        for release in releases {
+                            remember_website_release(release, &target.repository);
+                        }
+                    }
+                }
+            }
+        }
+        return cached_for_target(&target);
+    }
     if let Some(digest) = cached_for_target(&target) {
         return Some(digest);
     }

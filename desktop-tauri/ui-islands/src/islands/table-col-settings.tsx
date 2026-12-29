@@ -5,7 +5,7 @@ import { Button, Popover, PopoverContent, SegmentedControl, Switch, cn } from '@
 import { t } from '../i18n'
 
 /**
- * Agent2API · 表格列设置（列的显示 / 隐藏 · 顺序 · 对齐）—— React 岛。
+ * NaT反代 · 表格列设置（列的显示 / 隐藏 · 顺序 · 对齐）—— React 岛。
  *
  * 替换 ui/table-col-settings.js。那个模块有两层，本次只换第二层：
  *

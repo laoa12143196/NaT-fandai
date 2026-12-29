@@ -125,7 +125,7 @@ pub async fn get_system_info(
             "license": "AGPL-3.0-only",
             "sourceUrl": "https://github.com/aimod-cc/Agent2API",
             "licenseUrl": "https://github.com/aimod-cc/Agent2API/blob/main/LICENSE",
-            "copyright": "Copyright (c) 2026 Agent2API",
+            "copyright": "Copyright (c) 2026 NaT反代",
             "channel": config::update_channels().key(),
             "schemaVersion": db::schema::SCHEMA_VERSION,
             "dbSchemaVersion": db_schema,

@@ -2,7 +2,7 @@
 
 > 返回 [插件开发总览](./plugin-development.md)
 
-Agent2API 的 **定时任务类插件（Scheduled Task Plugin）** 是一种**内置安全沙箱的轻量脚本插件**。插件只需用声明式配置描述自己需要哪些表单输入项、操作按钮和状态卡片，Agent2API 就会在**桌面端、网页端和手机端**自动用原生组件库渲染出统一美观的操作界面，不再需要把账号密码写死在脚本代码里。
+NaT反代 的 **定时任务类插件（Scheduled Task Plugin）** 是一种**内置安全沙箱的轻量脚本插件**。插件只需用声明式配置描述自己需要哪些表单输入项、操作按钮和状态卡片，NaT反代 就会在**桌面端、网页端和手机端**自动用原生组件库渲染出统一美观的操作界面，不再需要把账号密码写死在脚本代码里。
 
 安装一次插件后，你可以在「定时任务」页面为同一个插件创建任意多个独立任务实例（例如「主号每日签到」「小号每日签到」），每个实例拥有独立的定时计划、网络代理、加密参数和持久化登录态。
 
@@ -10,7 +10,7 @@ Agent2API 的 **定时任务类插件（Scheduled Task Plugin）** 是一种**�
 
 ## 1. 快速上手：可视化制作（推荐）
 
-无需搭建开发环境或安装任何额外运行时，直接在 Agent2API 客户端即可制作：
+无需搭建开发环境或安装任何额外运行时，直接在 NaT反代 客户端即可制作：
 
 1. 打开侧边栏 **「定时任务」**，点击右上角 **「编写脚本任务」**（或进入 **「任务插件 → 新建定时任务插件」**）。
 2. 在弹窗左侧的 **「可视化界面」** 页签中：
@@ -210,7 +210,7 @@ export async function onSchedule(ctx) {
 ]
 ```
 
-当脚本在返回值里给出 `status: { account: "已登录 (Alice)", points: "1,280" }` 时，Agent2API 会自动把最新状态持久化并渲染在**任务列表卡片**与**任务详情顶部**。
+当脚本在返回值里给出 `status: { account: "已登录 (Alice)", points: "1,280" }` 时，NaT反代 会自动把最新状态持久化并渲染在**任务列表卡片**与**任务详情顶部**。
 
 ---
 
@@ -245,7 +245,7 @@ return {
 }
 ```
 
-如果脚本执行出错，直接 `throw new Error('失败原因')`，Agent2API 会记录失败状态与日志并在界面清晰提示。
+如果脚本执行出错，直接 `throw new Error('失败原因')`，NaT反代 会记录失败状态与日志并在界面清晰提示。
 
 ### 3.3 `ctx` 上下文对象
 
@@ -270,7 +270,7 @@ return {
 - **无文件系统、无子进程、无环境变量访问**：脚本看不到主机文件，也无法读取网关账号表、网关 Key 或其他定时任务的数据。
 - **内存与栈保护**：单次执行内存上限 **32 MB**、调用栈上限 **512 KB**。
 - **硬超时与即时停止**：超过任务配置的超时秒数（或用户点击「停止」）时，引擎会在字节码中断点与网络/等待点**立即强行中止**，即使脚本里写了 `while (true) {}` 死循环也不会卡死服务。
-- **加密隔离**：每个任务的敏感表单字段和 `ctx.storage` 登录态都使用独立密钥作用域（`task-plugins.key`）加密存储，且会随 Agent2API 整库备份/恢复流程一起安全重加密迁移。
+- **加密隔离**：每个任务的敏感表单字段和 `ctx.storage` 登录态都使用独立密钥作用域（`task-plugins.key`）加密存储，且会随 NaT反代 整库备份/恢复流程一起安全重加密迁移。
 - **脱敏导出分享**：在插件页面点击 **「导出分享」** 生成的单文件 `.js` 只包含界面声明与代码，**绝不会携带任何已填密码、表单参数或登录 Cookie**。
 
 ---
@@ -452,10 +452,10 @@ export async function onAction(action, ctx) {
 
 ## 7. 附：让 AI 帮你写定时任务插件的提示词模板
 
-你可以直接把下面这段提示词连同你的需求发给任意 AI 助手，生成的代码可直接粘贴进 Agent2API 的「导入脚本/包」：
+你可以直接把下面这段提示词连同你的需求发给任意 AI 助手，生成的代码可直接粘贴进 NaT反代 的「导入脚本/包」：
 
 ```text
-请帮我编写一个 Agent2API 定时任务类插件单文件脚本（.js）。
+请帮我编写一个 NaT反代 定时任务类插件单文件脚本（.js）。
 要求严格遵守以下格式：
 1. 文件顶部必须是 /* @agent2api-task-plugin { ...合法 JSON... } */ 声明块，包含 id、name、version、description、defaultCron、defaultTimezone、defaultTimeout、permissions（domains 白名单、notify 与可选 captcha 布尔值）、fields、actions、statusFields。
 2. fields 的 type 只能从 text / password / textarea / number / switch / select / segmented / multiselect 中选择；密码/Token 字段必须设置 "secret": true；需要联动的字段用 when: { key, equals }。
@@ -474,13 +474,13 @@ export async function onAction(action, ctx) {
 ### 2026-12（3.7.7 之后）：`ctx.captcha.solve` 扩展至 10 款高频人机验证引擎
 
 - **变更内容**：`await ctx.captcha.solve(options)` 在原有阿里云 V2/V3、极验三代与阿里号码认证基础上，新增 7 款高频人机验证引擎：`tcaptcha`（腾讯验证码国内/国际版）、`geetest4`（极验四代）、`yidun`（网易易盾）、`dingxiang`（顶象）、`turnstile`（Cloudflare Turnstile）、`recaptcha`（Google reCAPTCHA v2）与 `hcaptcha`（hCaptcha），桌面端、网页端与移动端统一支持；对校验来源域名的引擎通过主程序受控独立承载页（`/api/plugin-captcha/frame/{engine}`）隔离渲染。
-- **生效版本**：主程序 `3.7.7` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.16`）。
+- **生效版本**：主程序 `3.7.7` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.16`）。
 - **兼容性与迁移**：**100% 向后兼容既有脚本与 `.zip` 包**；调用上述 7 款新引擎的脚本需升级主程序后运行（建议在脚本头部标注对应 `minAppVersion`）。
 
 ### 2026-12（3.7.6 之后）：支持可选 `minAppVersion` / `min_app_version` 最低版本校验
 
 - **变更内容**：`@agent2api-task-plugin` 头部与 `pack.json` 均支持可选 `"minAppVersion"`（兼容 `"min_app_version"`）；低于该版本时在导入与下载前直接拦截并提示升级主程序。商店目录保留不兼容条目并透传 `hostCompatible`、`upgradeAppRequired`、`compatibilityReason`，将 `updatable` 置为 `false` 且不计入可更新数与后台自动更新。
-- **生效版本**：主程序 `3.7.6` 之后的发布版本及内置「Agent2API 插件制作」Skill（`1.0.15`）。
+- **生效版本**：主程序 `3.7.6` 之后的发布版本及内置「NaT反代 插件制作」Skill（`1.0.15`）。
 - **兼容性与迁移**：**100% 向后兼容旧插件**，现有脚本与 `.zip` 包无需强制修改。
 
 ### 2026-12（3.6.6 之后）：定时任务插件开放受控人机验证通道（`permissions.captcha` 与 `ctx.captcha.solve`）

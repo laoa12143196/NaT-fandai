@@ -38,7 +38,7 @@ import { ModelsFetchTable, type RefreshItem, type Row } from './models-fetch-tab
 import type { ManageModel } from './models-custom-source'
 
 /**
- * Agent2API · 「获取模型」弹窗（模型管理页那颗按钮的本体）。
+ * NaT反代 · 「获取模型」弹窗（模型管理页那颗按钮的本体）。
  *
  * 替换 ui/models-fetch-modal.js（innerHTML 拼 .modal-mask / .models-table 那套老类名）；
  * 对外接口与原实现**完全一致**：

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Agent2API 主程序发版检查与准备脚本（只改本地工作区与刷新构建产物，绝不自动提交/打 tag/推送）。
+ * NaT反代 主程序发版检查与准备脚本（只改本地工作区与刷新构建产物，绝不自动提交/打 tag/推送）。
  *
  * 用法：
  *   node scripts/prepare-release.mjs                        # 仅检查当前 6+2 处版本、工作区与未发布提交
@@ -113,7 +113,7 @@ function printStatusReport() {
   const lastTag = getLatestTagOnHead()
   const wiring = readBuildRepoWiring()
 
-  console.log(`=== Agent2API 主程序发版自检（当前分支：${branch}）===`)
+  console.log(`=== NaT反代 主程序发版自检（当前分支：${branch}）===`)
   for (const row of rows) {
     console.log(`  - ${row.id.padEnd(28, ' ')} ${row.current}`)
   }

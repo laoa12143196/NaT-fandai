@@ -1,5 +1,5 @@
 /**
- * Agent2API 前端多语言 —— 词典编译器。
+ * NaT反代 前端多语言 —— 词典编译器。
  *
  * ── 输入 / 输出 ──────────────────────────────────────────────
  *   输入   desktop-tauri/i18n/i18n-src/<locale>/<domain>.json （scan.mjs 扫出来的键 + 人工译文）
@@ -74,7 +74,7 @@ function readJson(file) {
 
 /** 一份词典 .js 的内容（两行式，便于 diff 与人工核对） */
 function dictFileContent(locale, domain, entries) {
-  const header = `/* Agent2API 词典构建产物：${locale}/${domain} —— 由 desktop-tauri/i18n/build.mjs 生成，请勿手改；源头是 i18n-src/*.json */`
+  const header = `/* NaT反代 词典构建产物：${locale}/${domain} —— 由 desktop-tauri/i18n/build.mjs 生成，请勿手改；源头是 i18n-src/*.json */`
   const boot = 'window.wbI18nDict = window.wbI18nDict || {};'
   if (entries.length === 0) return `${header}\n${boot}\n`
   const pairs = entries.map(([key, value]) => `${jsString(key)}: ${jsString(value)}`).join(', ')

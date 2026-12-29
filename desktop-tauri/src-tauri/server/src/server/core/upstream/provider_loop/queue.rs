@@ -404,7 +404,7 @@ pub(super) async fn attempt_queue(
             Ok(session) => session,
             Err(error) => {
                 if ctx.telemetry.replay_guard().blocked() { return Err(error); }
-                // ── 默认登录态的兜底（Agent2API W3-T4）──────────────────
+                // ── 默认登录态的兜底（NaT反代 W3-T4）──────────────────
                 // `session_for(None)` 只认「auth 层认识的默认登录态」：workbuddy 是
                 // `WORKBUDDY_TOKEN` 环境变量 + 账号文件派生的当前账号。小浣熊的
                 // 旁路凭证（`RACCOON_TOKEN`）不在那一层，而它的**账号文件里可能

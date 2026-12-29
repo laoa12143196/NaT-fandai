@@ -54,7 +54,7 @@ fn base_url(headers: &HeaderMap, extensions: &Extensions, port: u16) -> String {
 fn unauthorized() -> Response {
     json_response(
         StatusCode::UNAUTHORIZED,
-        json!({ "error": { "code": "unauthorized", "message": "Missing or invalid API key. Pass it as \"Authorization: Bearer <Agent2API API Key>\"." } }),
+        json!({ "error": { "code": "unauthorized", "message": "Missing or invalid API key. Pass it as \"Authorization: Bearer <NaT反代 API Key>\"." } }),
     )
 }
 
@@ -231,7 +231,7 @@ pub async fn api_metadata(
         json!({
             "name": tool_services::WEB_SEARCH_SKILL_NAME,
             "version": tool_services::WEB_SEARCH_SKILL_VERSION,
-            "auth": "Authorization: Bearer <Agent2API API Key>",
+            "auth": "Authorization: Bearer <NaT反代 API Key>",
             "endpoints": {
                 "search": format!("{}/api/web-search/search", base.trim_end_matches('/')),
                 "fetch": format!("{}/api/web-search/fetch", base.trim_end_matches('/')),

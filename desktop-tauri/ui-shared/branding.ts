@@ -2,7 +2,7 @@ import * as React from 'react'
 
 export type Branding = { displayName: string; logoUrl: string | null }
 export type BrandingPatch = { displayName?: string | null; logo?: string | null }
-export const DEFAULT_BRANDING: Branding = Object.freeze({ displayName: 'Agent2API', logoUrl: null })
+export const DEFAULT_BRANDING: Branding = Object.freeze({ displayName: 'NaT反代', logoUrl: null })
 export const MAX_LOGO_BYTES = 2 * 1024 * 1024
 
 export function normalizeBranding(value: unknown, base: string): Branding {

@@ -152,7 +152,7 @@ async fn fetch_from_network() -> Result<f64, String> {
     let response = client
         .get(FX_URL)
         .header("Accept", "application/json")
-        .header("User-Agent", "Agent2API")
+        .header("User-Agent", "NaT反代")
         .timeout(std::time::Duration::from_secs(12))
         .send()
         .await

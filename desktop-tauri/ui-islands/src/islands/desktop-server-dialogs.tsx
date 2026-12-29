@@ -110,7 +110,7 @@ export function ServerForm({
           <div className='min-w-0 flex-1'>
             <DialogTitle>{entry ? t('编辑服务器') : t('添加远端服务器')}</DialogTitle>
             <DialogDescription className='mt-0.5 text-[12px] leading-relaxed text-subtle'>
-              {t('填写 Docker 或其他主机上运行的 Agent2API 地址。')}
+              {t('填写 Docker 或其他主机上运行的 NaT反代 地址。')}
             </DialogDescription>
           </div>
         </DialogHeader>

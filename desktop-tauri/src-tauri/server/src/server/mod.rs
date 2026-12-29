@@ -626,7 +626,7 @@ impl ServerState {
             upgrade_pending: Arc::new(AtomicBool::new(upgrade_pending)),
             startup_maintenance: Arc::new(AtomicBool::new(false)),
         };
-        logging::log("[Server]", "Agent2API 多提供商本地网关（Rust 进程内服务）启动中…");
+        logging::log("[Server]", "NaT反代 多提供商本地网关（Rust 进程内服务）启动中…");
         logging::log("[Config]", &format!("API 端口: {}", port));
         logging::log("[Config]", &format!("API 监听地址: {}", host));
         logging::log(

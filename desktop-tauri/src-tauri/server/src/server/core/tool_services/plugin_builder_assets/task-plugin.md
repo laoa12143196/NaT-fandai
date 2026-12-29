@@ -183,7 +183,7 @@ export async function onSchedule(ctx) {
 
 ## 5. Testing, Packaging & Third-Party Distribution
 
-- Single file test: import `script.js` directly in Agent2API → **Scheduled Tasks → Task Plugins → Import script / ZIP**.
+- Single file test: import `script.js` directly in NaT反代 → **Scheduled Tasks → Task Plugins → Import script / ZIP**.
 - ZIP package layout (`{id}-{version}-task-script.zip`): `script.js` (or `plugin.js`) at ZIP root, optional `icon.svg`/`icon.png`/`icon.webp`, and `pack.json` (`"category": "scheduled_task"`, `"target": "task-script"`). Reference packager: `node scripts/pack.mjs` in `Agent2TaskPlugins`.
 - **Third-party community indexing (`#agent2api-plugin`) / GitHub direct install / Custom sources**:
   - Only packaged ZIP releases (`*-task-script.zip`, ≤ 2 MB) are indexed; loose single `.js` repositories remain local-import only.
@@ -194,23 +194,23 @@ export async function onSchedule(ctx) {
 ### After `3.7.7`: 7 New Interactive CAPTCHA Engines in `ctx.captcha.solve`
 
 - **What changed**: Expanded `ctx.captcha.solve(options)` from 3 engines to 10 engines by adding `tcaptcha` (Tencent TCaptcha CN/Global), `geetest4` (GeeTest v4), `yidun` (NetEase YiDun), `dingxiang` (DingXiang), `turnstile` (Cloudflare Turnstile), `recaptcha` (Google reCAPTCHA v2), and `hcaptcha` (hCaptcha) across desktop, web, and mobile clients. Origin-sensitive widgets run in dedicated host-served isolated pages (`/api/plugin-captcha/frame/{engine}`).
-- **Effective from**: First Agent2API release after `3.7.7` (built-in Skill `1.0.16`).
+- **Effective from**: First NaT反代 release after `3.7.7` (built-in Skill `1.0.16`).
 - **Compatibility & migration**: 100% backward-compatible with all existing task scripts and `.zip` packages. Scripts calling `ctx.captcha.solve` with any of the 7 new engines require upgrading the host past `3.7.7` (and may declare `"minAppVersion"` accordingly).
 
 ### After `3.7.6`: Optional `minAppVersion` / `min_app_version` Compatibility Guard
 
 - **What changed**: Scheduled task plugins now support optional `"minAppVersion"` (alias `"min_app_version"`) in both the `@agent2api-task-plugin` header and `pack.json`. Older hosts fail cleanly with an app-upgrade message before import/download. Store catalogs keep incompatible items visible with dedicated compatibility fields (`hostCompatible`, `upgradeAppRequired`, `compatibilityReason`), mark `updatable: false`, and exclude them from update counts and automatic updates.
-- **Effective from**: First Agent2API release after `3.7.6` (built-in Skill `1.0.15`).
+- **Effective from**: First NaT反代 release after `3.7.6` (built-in Skill `1.0.15`).
 - **Compatibility & migration**: 100% backward-compatible with all existing task scripts and `.zip` packages; no changes required unless you need to enforce a minimum host version.
 
 ### 2026-12 (after `3.6.6`): Interactive CAPTCHA Channel (`permissions.captcha` & `ctx.captcha.solve`)
 
 - **What changed**: Added `permissions.captcha` (default `false`, with per-plugin user toggle `captchaAllowed`) and `await ctx.captcha.solve(options)` in the QuickJS-NG task sandbox, backed by host-managed temporary verification leases (`/api/task-plugins/captcha/poll` & `/complete`) and native verification prompts across desktop, web, and mobile supporting Aliyun V2/V3, Geetest v3, and Alicom4.
-- **Effective from**: First Agent2API release after `3.6.6`.
-- **Compatibility & migration**: 100% backward-compatible with all existing task scripts and `.zip` packages (defaults to `captcha: false`). Scripts calling `ctx.captcha.solve(...)` require upgrading the Agent2API host to a version that supports `permissions.captcha`.
+- **Effective from**: First NaT反代 release after `3.6.6`.
+- **Compatibility & migration**: 100% backward-compatible with all existing task scripts and `.zip` packages (defaults to `captcha: false`). Scripts calling `ctx.captcha.solve(...)` require upgrading the NaT反代 host to a version that supports `permissions.captcha`.
 
 ### After `3.6.2-beta.2`: Unified Third-Party Distribution Support
 
 - **What changed**: Scheduled task plugins (`scheduled_task`) now support `#agent2api-plugin` GitHub topic auto-discovery, direct GitHub `owner/repo` installation (two-step permission preview), and `schemaVersion: 2` custom plugin sources via `*-task-script.zip` release packages.
-- **Effective from**: First Agent2API release after `3.6.2-beta.2` and unified community catalog (`community-plugins.json`, `schemaVersion: 2`).
+- **Effective from**: First NaT反代 release after `3.6.2-beta.2` and unified community catalog (`community-plugins.json`, `schemaVersion: 2`).
 - **Compatibility & migration**: Fully backward-compatible with existing local single-file `.js` and `.zip` task scripts. Existing single-file authors who want community auto-discovery or custom source distribution only need to package a `*-task-script.zip` with matching root `pack.json` (`"category": "scheduled_task"`, `"target": "task-script"`) and publish a formal GitHub Release.

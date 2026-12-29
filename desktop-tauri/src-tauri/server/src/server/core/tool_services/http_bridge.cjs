@@ -1,4 +1,4 @@
-// Agent2API MCP Streamable HTTP bridge
+// NaT反代 MCP Streamable HTTP bridge
 'use strict';
 
 const readline = require('node:readline');
@@ -79,7 +79,7 @@ async function forwardMessage(message) {
   const hasId = Boolean(message && typeof message === 'object' && !Array.isArray(message) && message.id !== undefined && message.id !== null);
   const id = hasId ? message.id : null;
   if (!ENDPOINT) {
-    rpcError(id, -32603, 'AGENT2API_MCP_ENDPOINT is missing; reinstall from the Agent2API panel.');
+    rpcError(id, -32603, 'AGENT2API_MCP_ENDPOINT is missing; reinstall from the NaT反代 panel.');
     return;
   }
 

@@ -22,9 +22,9 @@
 
 | 형태 | 산출물 | 인터페이스 | 설명 |
 | --- | --- | --- | --- |
-| **Windows 데스크톱**(권장) | `Agent2API_<버전>_x64-setup.exe` | 앱 창 | NSIS 설치 프로그램, 기본 설치 경로 `C:\Program Files\Agent2API`, 설치 시 관리자 권한 필요 |
-| **macOS 데스크톱** | `Agent2API_<버전>_universal.dmg` | 앱 창 | 유니버설 바이너리(Apple Silicon과 Intel을 각각 빌드해 병합). macOS 10.15 이상 |
-| **Linux 데스크톱** | `Agent2API_<버전>_amd64.deb` 또는 `Agent2API_<버전>_amd64.AppImage` | 앱 창 | deb는 시스템에 설치(webkit2gtk-4.1 / gtk3 필요), AppImage는 설치가 필요 없는 단일 파일로 모든 배포판에서 실행 |
+| **Windows 데스크톱**(권장) | `NaT反代_<버전>_x64-setup.exe` | 앱 창 | NSIS 설치 프로그램, 기본 설치 경로 `C:\Program Files\NaT反代`, 설치 시 관리자 권한 필요 |
+| **macOS 데스크톱** | `NaT反代_<버전>_universal.dmg` | 앱 창 | 유니버설 바이너리(Apple Silicon과 Intel을 각각 빌드해 병합). macOS 10.15 이상 |
+| **Linux 데스크톱** | `NaT反代_<버전>_amd64.deb` 또는 `NaT反代_<버전>_amd64.AppImage` | 앱 창 | deb는 시스템에 설치(webkit2gtk-4.1 / gtk3 필요), AppImage는 설치가 필요 없는 단일 파일로 모든 배포판에서 실행 |
 | **Windows 서버** (GUI 없음) | `agent2api-server-windows-amd64.zip` | **브라우저 패널** | 명령줄로 설치하고 Windows 서비스로 등록 —— [서버](#서버windows--linux-헤드리스) 참고 |
 | **Linux 서버** (GUI 없음) | `agent2api-server-linux-<arch>.tar.gz` | **브라우저 패널** | 명령줄로 설치하고 systemd 로 상주. 같은 패키지가 컨테이너 내 업데이트 페이로드도 겸합니다 |
 | **Docker** | `aimodcc/agent2api:latest` | **브라우저 패널** | amd64 / arm64 이미지, [Docker 배포](#docker) 참고 |
@@ -46,7 +46,7 @@
 
 창을 닫아도 기본적으로 트레이로 최소화될 뿐이며 게이트웨이는 백그라운드에서 계속 전달합니다. 완전히 종료하려면 트레이 아이콘을 오른쪽 클릭해 "종료"를 선택하세요.
 
-> **macOS 첫 실행 및 로컬 네트워크 권한**: dmg 안의 앱은 기본적으로 임시(ad-hoc) 서명을 사용하며 유료 Apple Developer ID 서명 및 공증은 적용되지 않아 Gatekeeper가 첫 실행을 차단합니다. "시스템 설정 → 개인정보 보호 및 보안"에서 한 번 수동으로 허용하세요. macOS 15 이상에서 LAN 서비스에 처음 연결할 때는 로컬 네트워크 권한 요청을 허용하면 되며, 임시 서명 지문은 버전 업데이트마다 달라지므로 덮어쓰기 업그레이드 후 LAN 연결이 차단되면 "시스템 설정 → 개인정보 보호 및 보안 → 로컬 네트워크"에서 Agent2API 스위치를 껐다가 다시 켜 주세요.
+> **macOS 첫 실행 및 로컬 네트워크 권한**: dmg 안의 앱은 기본적으로 임시(ad-hoc) 서명을 사용하며 유료 Apple Developer ID 서명 및 공증은 적용되지 않아 Gatekeeper가 첫 실행을 차단합니다. "시스템 설정 → 개인정보 보호 및 보안"에서 한 번 수동으로 허용하세요. macOS 15 이상에서 LAN 서비스에 처음 연결할 때는 로컬 네트워크 권한 요청을 허용하면 되며, 임시 서명 지문은 버전 업데이트마다 달라지므로 덮어쓰기 업그레이드 후 LAN 연결이 차단되면 "시스템 설정 → 개인정보 보호 및 보안 → 로컬 네트워크"에서 NaT反代 스위치를 껐다가 다시 켜 주세요.
 >
 > **Linux 데스크톱**: 트레이는 `libayatana-appindicator3`가 필요합니다(대부분의 데스크톱 환경에 포함). 아이콘이 보이지 않으면 `libayatana-appindicator3-1`을 설치하고 다시 실행하세요. AppImage는 첫 실행 전에 실행 권한이 필요합니다(`chmod +x`, "설치 프로그램 열기"를 선택하면 자동으로 부여됩니다). 업데이트: deb는 시스템 설치 프로그램을 거치고(설치 시 비밀번호를 한 번 묻습니다), AppImage는 파일을 교체하면 업그레이드됩니다.
 >
@@ -68,16 +68,16 @@ cd C:\agent2api-pkg
 .\install-service.ps1
 ```
 
-스크립트는 프로그램을 `C:\Agent2API` 에, 데이터를 `C:\ProgramData\Agent2API` 에 넣고, `Agent2API` 라는 Windows 서비스(`LocalSystem`, 부팅 시 자동 시작)를 등록하고 방화벽 인바운드 규칙을 추가한 뒤 서비스를 시작합니다.
+스크립트는 프로그램을 `C:\NaT反代` 에, 데이터를 `C:\ProgramData\NaT反代` 에 넣고, `NaT反代` 라는 Windows 서비스(`LocalSystem`, 부팅 시 자동 시작)를 등록하고 방화벽 인바운드 규칙을 추가한 뒤 서비스를 시작합니다.
 
 ```powershell
 # 위치와 포트 지정
 .\install-service.ps1 -InstallDir D:\apps\agent2api -DataDir D:\data\agent2api -Port 8080
 
 # 일상 관리
-Get-Service Agent2API
-Restart-Service Agent2API
-Stop-Service Agent2API
+Get-Service NaT反代
+Restart-Service NaT反代
+Stop-Service NaT反代
 
 # 제거(데이터 유지). -Purge 를 붙이면 프로그램과 데이터를 함께 삭제
 .\install-service.ps1 -Uninstall
@@ -91,7 +91,7 @@ Stop-Service Agent2API
 
 > **Windows 특유의 함정 두 가지는 스크립트가 이미 처리합니다**:
 > 서비스 프로세스의 작업 디렉터리는 exe 가 있는 폴더가 아니라 `C:\Windows\system32` 입니다 —— UI 디렉터리는 exe 경로로 찾으므로 영향이 없습니다. 데이터 디렉터리는 서비스 레지스트리의 `AGENT2API_PROXY_HOME` 에 명시적으로 기록합니다(설정하지 않으면 LocalSystem 의 `C:\Windows\system32\config\systemprofile` 아래로 떨어져 찾기 어렵습니다).
-> 서비스에는 콘솔이 없으므로 로그는 파일 `C:\ProgramData\Agent2API\logs\server.log` 에도 남습니다.
+> 서비스에는 콘솔이 없으므로 로그는 파일 `C:\ProgramData\NaT反代\logs\server.log` 에도 남습니다.
 
 ### Linux (systemd)
 
@@ -124,7 +124,7 @@ journalctl -u agent2api -f
 >
 > 이전 격리 계정 `agent2api`로 설치된 환경에서도 패널 원클릭 업데이트는 정상 동작합니다. 원격 클라이언트 기능을 쓰기 위해 현재 로그인 계정으로 자동 전환하려면 새 서버 패키지를 받아 `sudo bash install.sh --upgrade`를 한 번 실행하세요(모든 계정과 설정이 유지됩니다). 공식 관리 대상이 아닌 사용자 지정 서비스 계정이나 경로는 덮어쓰지 않으므로 기존 배포 절차를 사용하세요. `AGENT2API_SYSTEMD_UPDATE=0`으로 패널 기능을 끄거나 `agent2api-updater.socket`을 비활성화해 업데이트 구성 요소를 끌 수 있습니다. `AGENT2API_SELF_UPDATE`는 여전히 Docker 전용입니다.
 >
-> 업데이트 프로그램은 로컬 socket을 사용하며 네트워크 포트를 열지 않습니다. 출시 정책과 검증 정보는 공식 웹사이트에서만 가져옵니다. 독립 검증에 프록시가 필요하면 `/etc/agent2api/updater.env`에 `HTTPS_PROXY`를 설정할 수 있습니다. 교체 실패 시 이전 파일을 복구합니다. 새 서비스 시작을 확인하지 못하면 `/opt/agent2api/.before-update-*`에 복구 파일을 남기고 실패를 알리며 데이터베이스를 자동으로 되돌리지 않습니다.
+> 업데이트 프로그램은 로컬 socket을 사용하며 네트워크 포트를 열지 않습니다. 출시 정책과 검증 정보는 기본적으로 공식 웹사이트에서만 가져옵니다. `AGENT2API_UPDATE_SOURCE_URL`을 설정하면 자체 업데이트 소스에서만 가져옵니다(같은 변수를 `/etc/agent2api/updater.env`에도 써 넣지 않으면 원클릭 업데이트가 공식 웹사이트로 검증하다 실패합니다). 독립 검증에 프록시가 필요하면 `/etc/agent2api/updater.env`에 `HTTPS_PROXY`를 설정할 수 있습니다. 교체 실패 시 이전 파일을 복구합니다. 새 서비스 시작을 확인하지 못하면 `/opt/agent2api/.before-update-*`에 복구 파일을 남기고 실패를 알리며 데이터베이스를 자동으로 되돌리지 않습니다.
 
 ### 설치 후
 
@@ -168,6 +168,8 @@ http://<서버IP>:3065/
 | `AGENT2API_SAFEGUARDS_ENABLED` | Claude Code Auto 모드 서버 측 안전 검사 사용: 기본 `0`(꺼짐), `1`로 켜기(패널 「설정 → 게이트웨이 → Claude Code Auto 모드 안전 검사」에 저장된 설정이 환경 변수보다 우선) |
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Claude Code Auto 모드 안전 검토 모델(게이트웨이에서 활성화된 임의의 모델, 별칭 또는 라우트 그룹 지정, 경량 모델 권장; 패널 설정 우선) |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Claude Code Auto 모드 단일 안전 검토 시간 초과(초, 기본 `20`, 범위 5~120; 패널 설정 우선) |
+| `AGENT2API_UPDATE_SOURCE_URL` | 자체 업데이트 소스 기본 URL(선택. 비우면 공식 웹사이트; 공개 호스트는 HTTPS 필수, 루프백만 HTTP 허용). 설정하면 소프트웨어 버전 확인과 패키지 다운로드에 이 소스만 사용합니다. 배포 방법은 [자체 업데이트 소스](../update-source/README.md) 참고 |
+| `AGENT2API_UPDATE_SOURCE_REPOSITORY` | 자체 업데이트 소스의 저장소 식별자(기본 `self-hosted/agent2api`, 업데이트 소스 백엔드의 `UPDATE_SOURCE_REPOSITORY`와 일치해야 함) |
 
 **HTTPS**
 
@@ -234,7 +236,7 @@ services:
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Claude Code Auto 모드 안전 검토 모델(게이트웨이에서 활성화된 임의의 모델, 별칭 또는 라우트 그룹 지정, 경량 모델 권장; 패널 설정 우선) |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Claude Code Auto 모드 단일 안전 검토 시간 초과(초, 기본 `20`, 범위 5~120; 패널 설정 우선) |
 
-소프트웨어와 플러그인의 버전 확인 및 설치 파일 다운로드는 [Agent2API 공식 웹사이트](https://agent2api.dev/downloads)만 사용합니다. 사용자 지정 업데이트 소스와 GitHub 가속 소스는 더 이상 지원하지 않으며 GitHub 토큰도 필요하지 않습니다. 공식 웹사이트 연결에 사용할 프록시는 업데이트 설정에서 선택할 수 있습니다.
+소프트웨어 업데이트는 기본적으로 [NaT反代 공식 웹사이트](https://agent2api.dev/downloads)에서 버전 확인과 패키지 다운로드를 수행하며 GitHub 토큰이 필요 없고 GitHub 가속 소스도 지원하지 않습니다. 플러그인 업데이트는 계속 공식 카탈로그를 사용합니다. 소프트웨어 업데이트를 비공개로 배포하려면 Linux에 [자체 업데이트 소스](../update-source/README.md)를 배포하고 게이트웨이 환경(systemd는 `/etc/agent2api/updater.env`에도 추가)에 `AGENT2API_UPDATE_SOURCE_URL`을 설정하세요. 설정 후에는 버전 확인과 패키지 다운로드가 해당 소스만 사용합니다. 업데이트 소스 연결용 프록시는 계속 업데이트 설정에서 선택할 수 있습니다.
 
 소스에서 빌드하려면: 이 저장소를 클론한 뒤 `docker compose up -d --build`(이미지에는 게이트웨이와 패널만 들어가며 Rust 도구 체인은 포함되지 않습니다).
 
@@ -261,7 +263,7 @@ compose 사용자는 서비스에 `mem_limit: 1g` 한 줄을 추가하세요(`do
 
 ### 컨테이너 내 업데이트(선택)
 
-패널의 소프트웨어 업데이트 페이지에서 컨테이너 내부 업데이트를 적용할 수 있습니다. 공식 웹사이트에서 `agent2api-server-linux-<arch>.tar.gz`를 받아 웹사이트에 게시된 SHA-256을 확인한 뒤 실행 파일과 `ui/`를 교체합니다. 이후 프로세스가 정상 종료되면 `restart` 정책이 같은 컨테이너를 다시 실행합니다. `AGENT2API_SELF_UPDATE`로 제어하며(Dockerfile 기본값 `1`), `0`이면 수동 업그레이드만 사용합니다.
+패널의 소프트웨어 업데이트 페이지에서 컨테이너 내부 업데이트를 적용할 수 있습니다. 공식 웹사이트(또는 설정한 자체 업데이트 소스)에서 `agent2api-server-linux-<arch>.tar.gz`를 받아 해당 소스 매니페스트에 게시된 SHA-256을 확인한 뒤 실행 파일과 `ui/`를 교체합니다. 이후 프로세스가 정상 종료되면 `restart` 정책이 같은 컨테이너를 다시 실행합니다. `AGENT2API_SELF_UPDATE`로 제어하며(Dockerfile 기본값 `1`), `0`이면 수동 업그레이드만 사용합니다.
 
 같은 `agent2api-server-linux-<arch>.tar.gz` 는 [Linux 서버](#linux-systemd) 의 설치 패키지이기도 합니다: 안의 `agent2api-server` 와 `ui/` 가 이 업데이트 경로가 이름으로 가져가는 항목이고, `install.sh` / `agent2api.service` / `agent2api.env.example` 도 함께 들어 있습니다. 업데이트 경로는 앞의 두 항목만 읽고 나머지는 버리므로(`selfupdate::extract_bundle` 참고), 하나의 산출물이 두 용도를 겸합니다 —— 컨테이너에서는 풀어서 교체, 베어메탈에서는 풀어서 `install.sh` 실행.
 
@@ -376,8 +378,8 @@ location = /api/panel/events {
 | 형태 | 설치 방법 | 적합한 용도 |
 | --- | --- | --- |
 | **브라우저 / PWA** | 휴대폰 브라우저에서 `/m` 열기, "홈 화면에 추가" 가능 | 잠깐 보기, 아무것도 설치하지 않기, iPhone이라면 이게 가장 간편 |
-| **Android APK** | [공식 다운로드](https://agent2api.dev/downloads) 또는 Release에서 `Agent2API-<버전>.apk` 설치 | 아이콘, 전체 화면, 여러 서버 관리 |
-| **iOS IPA** | [공식 다운로드](https://agent2api.dev/downloads) 또는 Release에서 `Agent2API-<버전>.ipa` 설치(미서명, 직접 재서명 필요) | 아이콘, 전체 화면 |
+| **Android APK** | [공식 다운로드](https://agent2api.dev/downloads) 또는 Release에서 `NaT反代-<버전>.apk` 설치 | 아이콘, 전체 화면, 여러 서버 관리 |
+| **iOS IPA** | [공식 다운로드](https://agent2api.dev/downloads) 또는 Release에서 `NaT反代-<버전>.ipa` 설치(미서명, 직접 재서명 필요) | 아이콘, 전체 화면 |
 
 셋 다 같은 UI 코드입니다. 차이는 "누가 페이지를 제공하는가"입니다: PWA는 게이트웨이가 제공하므로("웹 관리 패널도 공개"가 필수) `/m`이 게이트웨이에서 나오고, APK / IPA는 UI를 패키지에 넣으므로(오프라인에서도 UI가 뜨고 그 스위치가 필요 없음) 동작이 다릅니다.
 
@@ -417,7 +419,7 @@ location = /api/panel/events {
 
 ### IPA 설치 (iOS)
 
-Release의 `Agent2API-<버전>.ipa`는 **기본이 미서명 패키지**입니다 — Apple은 개발자가 설치 가능한 앱을 자유롭게 배포하는 것을 허용하지 않으므로, 미서명 패키지는 자신의 Apple ID로 한 번 재서명해야 합니다. 세 가지 경로가 있습니다:
+Release의 `NaT反代-<버전>.ipa`는 **기본이 미서명 패키지**입니다 — Apple은 개발자가 설치 가능한 앱을 자유롭게 배포하는 것을 허용하지 않으므로, 미서명 패키지는 자신의 Apple ID로 한 번 재서명해야 합니다. 세 가지 경로가 있습니다:
 
 | 방법 | 필요한 것 | 유효 기간 |
 | --- | --- | --- |

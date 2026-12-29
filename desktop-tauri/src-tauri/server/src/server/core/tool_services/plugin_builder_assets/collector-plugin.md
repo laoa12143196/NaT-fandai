@@ -2,7 +2,7 @@
 
 ## 1. Hard Security Model
 
-Local usage collectors read logs and databases belonging to local AI clients, so Agent2API enforces the strictest sandbox boundaries:
+Local usage collectors read logs and databases belonging to local AI clients, so NaT反代 enforces the strictest sandbox boundaries:
 
 - **Zero network**: Any `http.*` or `websocket.*` capability is rejected by the host. Local conversation data never leaves the user's machine.
 - **Strictly read-only**: Only bounded read-only file calls and read-only SQLite snapshot queries are exposed.
@@ -43,7 +43,7 @@ Local usage collectors read logs and databases belonging to local AI clients, so
 ```
 
 - `category` **must** be `"local_collector"`, `protocol` **must** be `1`, and `collector.id` / `collector.name` are **required** (lowercase slug `a-z`, `0-9`, `-`). Third-party packages should not reuse official `agent2api-collector-*` IDs.
-- `min_app_version` (optional, alias `minAppVersion`): minimum Agent2API semver required. Unknown `collector.*` capabilities guide users to upgrade the app; any non-`collector.*` network/provider capability remains strictly rejected.
+- `min_app_version` (optional, alias `minAppVersion`): minimum NaT反代 semver required. Unknown `collector.*` capabilities guide users to upgrade the app; any non-`collector.*` network/provider capability remains strictly rejected.
 
 ### `wasm.json`
 
@@ -225,7 +225,7 @@ export_collector!(handle);
 
 ## 4. Build, Local Test & Third-Party Distribution
 
-Compile with `cargo build --release --target wasm32-unknown-unknown`, place `pack.json`, `wasm.json`, `mytool.wasm`, and `assets/` at ZIP root as `{id}-{version}-wasm32-unknown-unknown.zip`, and test via Agent2API **Plugins → More actions → Install from file** (or `node scripts/build.mjs <slug>` inside `Agent2LocalCollectors`).
+Compile with `cargo build --release --target wasm32-unknown-unknown`, place `pack.json`, `wasm.json`, `mytool.wasm`, and `assets/` at ZIP root as `{id}-{version}-wasm32-unknown-unknown.zip`, and test via NaT反代 **Plugins → More actions → Install from file** (or `node scripts/build.mjs <slug>` inside `Agent2LocalCollectors`).
 
 For third-party distribution: keep `pack.json` (`"category": "local_collector"`, `protocol: 1`, required `collector: { id, name }`) and `wasm.json` (`abi: 1`, zero `origins`, only read-only caps, non-empty `allowed_roots`) at the repository root, release `{id}-{version}-wasm32-unknown-unknown.zip` (≤ 16 MiB, ≤ 128 entries), and either add GitHub topic **`agent2api-plugin`**, share `owner/repo` for GitHub direct install, or list the entry in a `schemaVersion: 2` custom plugin source catalog.
 
@@ -234,18 +234,18 @@ For third-party distribution: keep `pack.json` (`"category": "local_collector"`,
 ### After `3.7.6`: Optional `min_app_version` & Local-Client Compatibility Precheck
 
 - **What changed**: Added optional `"min_app_version"` (alias `"minAppVersion"`) in `pack.json` and per-release `abi` / `requires` / `minAppVersion` catalog prechecks. Unknown `collector.*` capabilities prompt upgrading the app (without setting `error: true` or hiding store items); non-`collector.*` capabilities (e.g. `http.v1`) remain strictly rejected. In remote desktop mode, the desktop client re-validates compatibility against its own local version and capability list before display and download.
-- **Effective from**: First Agent2API release after `3.7.6` (built-in Skill `1.0.15`).
+- **Effective from**: First NaT反代 release after `3.7.6` (built-in Skill `1.0.15`).
 - **Compatibility & migration**: 100% backward-compatible; existing collector plugins require no changes.
 
 ### After `3.6.2-beta.2`: Unified Third-Party Distribution Support
 
 - **What changed**: Local usage collector plugins (`local_collector`) now support `#agent2api-plugin` GitHub topic auto-discovery, direct GitHub `owner/repo` installation, and `schemaVersion: 2` custom plugin sources (all showing offline read-only + `allowed_roots` permission previews before installation, with strict zero-`origins` and 4-capability enforcement).
-- **Effective from**: First Agent2API release after `3.6.2-beta.2` and unified community catalog (`community-plugins.json`, `schemaVersion: 2`).
+- **Effective from**: First NaT反代 release after `3.6.2-beta.2` and unified community catalog (`community-plugins.json`, `schemaVersion: 2`).
 - **Compatibility & migration**: Existing collector plugins (`protocol: 1`, `abi: 1`) continue working unchanged. Existing third-party collector repos keeping `pack.json` and `wasm.json` at repo root only need a formal GitHub Release + topic `agent2api-plugin` (or a `schemaVersion: 2` source entry) to distribute directly.
 
 ### 2026-11: Optional `ScanRecord.protocol` Field for Native Protocol Display
 
 - **What changed**: Added optional `protocol` string field (`camelCase`: `protocol`) to `ScanRecord` (e.g. `"gemini"`, `"anthropic"`, `"responses"`, `"chat_completions"`, `"proprietary"`), recorded on local-direct requests so Request Logs show the client's native protocol instead of `—`.
-- **Effective from**: First Agent2API release after `3.6.1` and updated `agent2api-collector-sdk`.
+- **Effective from**: First NaT反代 release after `3.6.1` and updated `agent2api-collector-sdk`.
 - **Compatibility**: Fully backward-compatible (`protocol: 1`, `abi: 1` unchanged). Existing collector plugins omitting `protocol` continue working unchanged (built-in Antigravity / Claude Code / Codex records automatically fall back to `gemini` / `anthropic` / `responses`; older hosts simply ignore the new field).
 - **Migration**: Update `agent2api-collector-sdk` and set `protocol` on each emitted `ScanRecord` if your collector targets a custom client not covered by built-in defaults.

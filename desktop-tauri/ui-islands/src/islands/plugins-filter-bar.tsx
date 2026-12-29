@@ -107,7 +107,7 @@ export const PluginProvidersFilterBar = React.memo(function PluginProvidersFilte
 }) {
   const ecoOptions: Array<{ value: ProviderEcosystemFilter; label: string; count: number }> = [
     { value: 'all', label: t('全部来源'), count: counts.total },
-    { value: 'agent2api', label: 'Agent2API', count: counts.agent2apiTotal },
+    { value: 'agent2api', label: 'NaT反代', count: counts.agent2apiTotal },
     ...(scriptsAvailable ? [{ value: 'magpie' as const, label: 'Magpie', count: counts.magpieTotal }] : []),
     ...(showCustomSources ? [{ value: 'custom' as const, label: t('自定义源'), count: counts.customTotal }] : []),
   ]
@@ -130,13 +130,13 @@ export const PluginProvidersFilterBar = React.memo(function PluginProvidersFilte
         <>
           <span className='plugins-filter-divider' aria-hidden='true' />
           <SegmentedControl<Agent2ApiTierFilter>
-            aria-label={t('Agent2API 来源分级')}
+            aria-label={t('NaT反代 来源分级')}
             value={filters.agent2apiTier}
             onValueChange={next => onChange({ agent2apiTier: next })}
             options={[
               { value: 'all', label: t('全部'), count: counts.agent2apiTotal },
               { value: 'official', label: t('官方'), count: counts.agent2apiOfficial },
-              { value: 'community', label: t('Agent2API 社区'), count: counts.agent2apiCommunity },
+              { value: 'community', label: t('NaT反代 社区'), count: counts.agent2apiCommunity },
             ]}
           />
         </>
@@ -241,7 +241,7 @@ export const PluginCategoryFilterBar = React.memo(function PluginCategoryFilterB
   const sourceOptions: Array<{ value: PluginSourceBucket; label: string; count: number }> = [
     { value: 'all', label: t('全部来源'), count: sourceCounts.total },
     { value: 'official', label: t('官方'), count: sourceCounts.official },
-    { value: 'community', label: t('Agent2API 社区'), count: sourceCounts.community },
+    { value: 'community', label: t('NaT反代 社区'), count: sourceCounts.community },
     ...(showCustomSources || sourceCounts.custom > 0
       ? [{ value: 'custom' as const, label: t('自定义源'), count: sourceCounts.custom }]
       : []),

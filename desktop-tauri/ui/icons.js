@@ -1,4 +1,4 @@
-/* Agent2API · 内联 SVG 图标集 */
+/* NaT反代 · 内联 SVG 图标集 */
 /* global wbIcons */
 
 /**

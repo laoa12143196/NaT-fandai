@@ -408,7 +408,7 @@ async fn refresh_community_wasm_inner(manual: bool, prefer_api: bool) -> Result<
     let fetched = fetch_community_catalog(prefer_api).await;
     match fetched {
         Ok(resp) if resp.status.is_success() => {
-            match parse_catalog_document(&resp.value, "community_wasm", None, Some("Agent2API 社区")) {
+            match parse_catalog_document(&resp.value, "community_wasm", None, Some("NaT反代 社区")) {
                 Ok((enabled, mut plugins)) => {
                     let prev = task_state::read(COMMUNITY_KEY).ok().and_then(|item| item.value);
                     hydrate_plugin_icons(&mut plugins, prev.as_ref(), true).await;
@@ -878,7 +878,7 @@ mod tests {
             &item,
             "community_wasm",
             None,
-            Some("Agent2API 社区"),
+            Some("NaT反代 社区"),
             crate::server::config::UpdateChannels { stable: true, beta: false },
         )
         .expect("should normalize");

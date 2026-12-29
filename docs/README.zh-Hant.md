@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agent2API
+# NaT反代
 
 **AI 路由閘道 + Agent 客戶端接管，統一管理模型介面與本機客戶端設定**
 
@@ -18,7 +18,7 @@
 
 ---
 
-Agent2API 是一個 **AI 路由閘道 + Agent 客戶端接管**專案。它將自訂 AI 供應商接入統一的模型介面，集中管理帳號選路、模型對應、閘道金鑰與請求報表；同時管理本機 Agent 客戶端的連線設定，支援設定匯入、切換與寫入預覽。
+NaT反代 是一個 **AI 路由閘道 + Agent 客戶端接管**專案。它將自訂 AI 供應商接入統一的模型介面，集中管理帳號選路、模型對應、閘道金鑰與請求報表；同時管理本機 Agent 客戶端的連線設定，支援設定匯入、切換與寫入預覽。
 
 ## ✨ 核心特性
 
@@ -40,23 +40,23 @@ Agent2API 是一個 **AI 路由閘道 + Agent 客戶端接管**專案。它將�
 <table>
 <tr>
 <td width="180" align="center"><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><img src="../desktop-tauri/ui/assets/providers/beichen.png" alt="北辰 API" width="64" /><br /><strong>北辰 API 中轉站</strong></a></td>
-<td><strong>一個介面，連接多家主流模型。</strong><br />北辰提供相容 OpenAI 協定的 AI 介面中轉服務，支援串流回應與長思考模型連線。可在 Agent2API「新增帳號 → API 範本」首張卡片中選用，預填接入位址後填寫自己的 API Key。<br /><br /><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><strong>註冊 / 取得 API Key ↗</strong></a></td>
+<td><strong>一個介面，連接多家主流模型。</strong><br />北辰提供相容 OpenAI 協定的 AI 介面中轉服務，支援串流回應與長思考模型連線。可在 NaT反代「新增帳號 → API 範本」首張卡片中選用，預填接入位址後填寫自己的 API Key。<br /><br /><a href="https://beichenapi.com/register?aff=QWJJYF7PT8SY"><strong>註冊 / 取得 API Key ↗</strong></a></td>
 </tr>
 <tr>
 <td width="180" align="center"><a href="https://www.ipwo.net/?code=LQW28BAYK"><img src="../desktop-tauri/ui/assets/sponsors/ipwo.png" alt="IPWO" width="140" /><br /><strong>IPWO 家庭住宅 IP</strong></a></td>
-<td><strong>動態、靜態與不限量住宅代理，依需求選擇網路出口。</strong><br />IPWO 提供多地區住宅 IP，支援國家及城市級定位，以及 HTTP(S) / SOCKS5 協定。取得代理位址後，可在 Agent2API「網路代理」中新增，供帳號與服務線路使用。<br /><br /><a href="https://www.ipwo.net/?code=LQW28BAYK"><strong>了解方案 / 取得住宅 IP ↗</strong></a></td>
+<td><strong>動態、靜態與不限量住宅代理，依需求選擇網路出口。</strong><br />IPWO 提供多地區住宅 IP，支援國家及城市級定位，以及 HTTP(S) / SOCKS5 協定。取得代理位址後，可在 NaT反代「網路代理」中新增，供帳號與服務線路使用。<br /><br /><a href="https://www.ipwo.net/?code=LQW28BAYK"><strong>了解方案 / 取得住宅 IP ↗</strong></a></td>
 </tr>
 </table>
 
 ## 💬 社群與支援
 
-- **QQ 群**：Agent2API 交流群，在 QQ 裡搜尋群號即可加入。
+- **QQ 群**：NaT反代 交流群，在 QQ 裡搜尋群號即可加入。
   - 群 1：`1127656296`
   - 群 2：`1130894674`
   - 群 3：`1108276647`
 - **Telegram 群**：<https://t.me/+9gM8YPvgRL02NGRl>
 - **🐛 問題回報與貢獻**：歡迎透過 [Issues](https://github.com/aimod-cc/Agent2API/issues) 回報 Bug 或討論新功能；提交 PR 前請先閱讀 [提 PR 指南](../.agents/skills/pr-guide/SKILL.md)（目標分支請選 `main`，新功能請先開 Issue 確認，單一供應商適配問題請前往對應插件倉庫）。
-- **💖 贊助**：如果 Agent2API 幫到了你，歡迎[請作者喝杯咖啡](./SPONSOR.md)；贊助完全自願，不解鎖任何功能。
+- **💖 贊助**：如果 NaT反代 幫到了你，歡迎[請作者喝杯咖啡](./SPONSOR.md)；贊助完全自願，不解鎖任何功能。
 - **🤝 贊助 / 商務合作**：想贊助本專案，或想讓你的產品出現在這裡？寄信到 [541675139@qq.com](mailto:541675139@qq.com)。
 
 ## 🚀 快速開始
@@ -65,7 +65,7 @@ Agent2API 是一個 **AI 路由閘道 + Agent 客戶端接管**專案。它將�
 
 | 形態 | 產物 | 介面 |
 | --- | --- | --- |
-| **桌面端**（Windows / macOS / Linux） | `Agent2API_<版本>_x64-setup.exe`、`_universal.dmg`、`_amd64.deb`、`_amd64.AppImage` | 應用程式視窗 |
+| **桌面端**（Windows / macOS / Linux） | `NaT反代_<版本>_x64-setup.exe`、`_universal.dmg`、`_amd64.deb`、`_amd64.AppImage` | 應用程式視窗 |
 | **伺服器端**（Windows Server / Linux，無 GUI） | `agent2api-server-windows-amd64.zip`、`agent2api-server-linux-<arch>.tar.gz` | 瀏覽器面板 |
 | **Docker** | `aimodcc/agent2api:latest`（amd64 / arm64） | 瀏覽器面板 |
 
@@ -92,7 +92,7 @@ docker run -d --name agent2api --restart unless-stopped -p 3065:3065 -v ./data:/
 
 三種形態裝完後都開啟面板（`http://127.0.0.1:3065/`，伺服器端與 Docker 換成主機 IP）註冊管理員帳號，再在「閘道 Key」頁建一把 Key。連線性自測：`curl http://127.0.0.1:3065/health`
 
-**手機端**：瀏覽器開啟 `http://<閘道IP>:3065/m` 即可（可「加入主畫面」變成全螢幕 PWA）；想要獨立圖示就裝 Release 裡的 `Agent2API-<版本>.apk`（Android）或 `Agent2API-<版本>.ipa`（iOS，未簽名，需自行重簽）。細節見[安裝與部署 → 手機端](install.zh-Hant.md#手機端)。
+**手機端**：瀏覽器開啟 `http://<閘道IP>:3065/m` 即可（可「加入主畫面」變成全螢幕 PWA）；想要獨立圖示就裝 Release 裡的 `NaT反代-<版本>.apk`（Android）或 `NaT反代-<版本>.ipa`（iOS，未簽名，需自行重簽）。細節見[安裝與部署 → 手機端](install.zh-Hant.md#手機端)。
 
 ## 📸 介面預覽與操作手冊
 
@@ -192,7 +192,7 @@ npm run tauri:build        # 建置桌面端安裝包
 npm run build:icon         # 產生圖示來源圖（改圖示設計後執行，再跑 tauri icon）
 ```
 
-打包產物為 `target/release/bundle/nsis/Agent2API_<版本>_x64-setup.exe`（3.0 版約 8.6 MB；`src-tauri/.cargo/config.toml` 把 cargo 的 `target-dir` 指到了專案根的 `target/`）。
+打包產物為 `target/release/bundle/nsis/NaT反代_<版本>_x64-setup.exe`（3.0 版約 8.6 MB；`src-tauri/.cargo/config.toml` 把 cargo 的 `target-dir` 指到了專案根的 `target/`）。
 
 macOS 的 `.dmg` **只能在 macOS 上建置**（`npm --prefix desktop-tauri run build -- --target universal-apple-darwin`），無法從 Windows 交叉編譯，因此正式產物由 CI 的 `build` 工作流產出（`macos-latest` + 雙目標合併）；Linux 桌面端包由同一工作流的 `linux-desktop` job 產出（deb + AppImage）；Docker 映像與容器內更新用的伺服器包由 `linux-server` job 產出（沿用 Dockerfile 的編譯路徑，包內執行檔與映像同源同工具鏈）。
 

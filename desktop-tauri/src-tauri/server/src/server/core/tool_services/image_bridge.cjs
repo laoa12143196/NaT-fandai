@@ -1,4 +1,4 @@
-// Agent2API image-generation bridge
+// NaT反代 image-generation bridge
 'use strict';
 
 const fs = require('node:fs/promises');

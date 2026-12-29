@@ -406,7 +406,7 @@
   "该账号没有可切换的完整凭证": "Esta conta não tem credenciais completas para a troca",
   "该账号没有可切换的完整凭证，请重新登录或导入完整凭证": "Esta conta não tem credenciais completas para a troca. Entre novamente ou importe credenciais completas",
   "该账号的独立窗口正在运行，继续将关闭并重启该独立窗口（不影响主窗口和其他窗口），请先保存未完成的内容": "A janela independente desta conta está em execução. Continuar fechará e reiniciará apenas esta janela, sem afetar a janela principal nem outras janelas. Salve seu trabalho antes",
-  "该账号缺少新版 Antigravity 所需的授权权限（aicode），切号后客户端会自动退出并要求重新登录，建议先在本软件中重新登录。": "Esta conta não possui a permissão de autorização exigida pelo novo Antigravity (aicode). Após a troca, o cliente sairá automaticamente e pedirá para entrar novamente. Entre novamente no Agent2API primeiro.",
+  "该账号缺少新版 Antigravity 所需的授权权限（aicode），切号后客户端会自动退出并要求重新登录，建议先在本软件中重新登录。": "Esta conta não possui a permissão de autorização exigida pelo novo Antigravity (aicode). Após a troca, o cliente sairá automaticamente e pedirá para entrar novamente. Entre novamente no NaT反代 primeiro.",
   "该账号缺少邮箱，无法准备本机客户端身份，请重新网页登录": "Esta conta não tem um e-mail para a identidade do cliente local. Entre novamente pelo navegador",
   "请在服务器运行 sudo bash install.sh --upgrade 迁移至当前登录账号": "Execute sudo bash install.sh --upgrade no servidor para migrar para sua conta de login atual",
   "请确认本次切换凭证并启动客户端": "Confirme a troca de credenciais e a inicialização do cliente",

@@ -2942,8 +2942,8 @@ mod reasoning_compat_tests {
         assert!(validate_headers(Some(&json!({"X-Bad": "a\r\nb"}))).is_err());
         assert!(validate_headers(Some(&json!({"X-Dup": "1", "x-dup": "2"}))).is_err());
         assert_eq!(
-            validate_headers(Some(&json!({"X-Title": "Agent2API"}))).unwrap(),
-            serde_json::from_value::<Map<String, Value>>(json!({"X-Title": "Agent2API"})).unwrap()
+            validate_headers(Some(&json!({"X-Title": "NaT反代"}))).unwrap(),
+            serde_json::from_value::<Map<String, Value>>(json!({"X-Title": "NaT反代"})).unwrap()
         );
     }
 

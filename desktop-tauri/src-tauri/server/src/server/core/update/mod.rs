@@ -148,7 +148,16 @@ pub struct UpdateManager {
 
 impl UpdateManager {
     pub fn new(directory: PathBuf) -> Self {
-        let app_index = index::cached();
+        let mut app_index = index::cached();
+        if website::custom_source_configured() {
+            let repository = website::custom_source_repository();
+            if app_index.repo != repository {
+                app_index = index::AppIndex {
+                    repo: repository,
+                    force_update: index::ForceUpdate::default(),
+                };
+            }
+        }
         let repository = app_index.repo.clone();
         Self {
             inner: Arc::new(Mutex::new(Inner {
@@ -294,7 +303,7 @@ impl UpdateManager {
         } else { systemd_task.clone() };
         json!({
             "updateCapability": capability,
-            "updateSource": "website",
+            "updateSource": website::update_source_key(),
             "serviceTask": service_task,
             "systemdTask": systemd_task,
             "forceUpdate": force_update,
@@ -500,7 +509,7 @@ static GLOBAL: std::sync::OnceLock<UpdateManager> = std::sync::OnceLock::new();
 /// 更新检查的排期按仓库隔离，缓存里的版本比较仍使用当前二进制版本。
 pub fn global_check_key() -> String {
     GLOBAL.get().map(UpdateManager::check_key)
-        .unwrap_or_else(|| format!("updateCheck:website:{DEFAULT_REPO}"))
+        .unwrap_or_else(|| format!("updateCheck:{}:{DEFAULT_REPO}", website::update_source_key()))
 }
 
 pub fn required_update() -> Option<Value> {

@@ -99,7 +99,7 @@ export function pluginDescription(id: string, description?: string | null): stri
     return t('为网关扩展多家 AI 提供商，支持账号登录与导入、模型调用、凭证续期、模型目录、余额查询和签到。具体能力以各提供商的支持情况为准。')
   }
   if (id === 'agent2api-web-providers') {
-    return t('为 Agent2API 扩展网页提供商，支持智谱清言的模型调用、访客与登录账号、凭证续期、模型目录、积分查询、签到和任务领取。')
+    return t('为 NaT反代 扩展网页提供商，支持智谱清言的模型调用、访客与登录账号、凭证续期、模型目录、积分查询、签到和任务领取。')
   }
   const trimmed = description?.trim()
   return trimmed ? t(trimmed) : t('作者尚未提供插件介绍。')

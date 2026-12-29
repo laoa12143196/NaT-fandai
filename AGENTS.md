@@ -28,7 +28,7 @@
 - **`AGENT2API_PROXY_PORT`**：必须指定未占用的临时端口（如 `13065`），避开正式版默认的 `3065`。
 - **`AGENT2API_HOST`**：拉起 `agent2api-server` 时显式设为 `127.0.0.1`，避免默认监听 `0.0.0.0` 对外暴露；纯本机临时接口验证若需跳过鉴权，仅在已隔离临时目录且绑定 `127.0.0.1` 时再配合 `AGENT2API_ALLOW_NO_KEY=1`。
 
-**原因**：开发机通常会常驻运行正式版 Agent2API 桌面客户端（占用 `~/.agent2api` 与 `3065` 端口）。若不隔离直接启动调试版网关，不仅会与正式版并发读写同一份 `agent2api.db` 和插件注册表文件，还会在启动阶段先拉起插件、紧接着因端口冲突退出并强行中止加载中的插件，把大量 `Wasm 插件已关闭` / `插件启动失败` 等假报错直接写进正式版日志库，污染正式环境并误导排查。
+**原因**：开发机通常会常驻运行正式版 NaT反代 桌面客户端（占用 `~/.agent2api` 与 `3065` 端口）。若不隔离直接启动调试版网关，不仅会与正式版并发读写同一份 `agent2api.db` 和插件注册表文件，还会在启动阶段先拉起插件、紧接着因端口冲突退出并强行中止加载中的插件，把大量 `Wasm 插件已关闭` / `插件启动失败` 等假报错直接写进正式版日志库，污染正式环境并误导排查。
 
 测试结束后务必停止临时拉起的进程并清理临时目录，不要遗留后台进程或临时文件。
 
@@ -54,7 +54,7 @@
 
 凡是对三类插件（**提供商插件（Agent / 网页）**、**定时任务插件**、**用量采集插件**）的协议、清单字段（`pack.json` / `wasm.json` / `@agent2api-task-plugin`）、宿主能力（`requires` / `origins` / `allowed_roots` / `ctx`）、SDK 契约、体积/资源上限或第三方分发收录规则（`#agent2api-plugin` / 自定义插件源 `schemaVersion`）做了调整，**必须同步更新以下四处，不得只改代码不改文档与 Skill**：
 
-1. **软件内置「Agent2API插件制作」Skill**：同步更新 `desktop-tauri/src-tauri/server/src/server/core/tool_services/plugin_builder_assets/` 下的 `SKILL.md` 及对应 `references/{provider,task,collector}-plugin.md`，并递增 `plugin_builder_skill.rs` 中的 `PLUGIN_BUILDER_SKILL_VERSION`，方便用户在「MCP & Skills」中一键更新覆盖旧版 Skill。
+1. **软件内置「NaT反代插件制作」Skill**：同步更新 `desktop-tauri/src-tauri/server/src/server/core/tool_services/plugin_builder_assets/` 下的 `SKILL.md` 及对应 `references/{provider,task,collector}-plugin.md`，并递增 `plugin_builder_skill.rs` 中的 `PLUGIN_BUILDER_SKILL_VERSION`，方便用户在「MCP & Skills」中一键更新覆盖旧版 Skill。
 2. **主项目 `docs/` 开发文档**：同步更新 `docs/plugin-development.md` 及对应类型的 `docs/{provider,task,collector}-plugins.md`。
 3. **对应插件仓库 `docs/` 开发文档**：同步更新 `plugin/Agent2Providers/docs/`、`plugin/Agent2WebProviders/docs/`、`plugin/Agent2TaskPlugins/docs/`、`plugin/Agent2LocalCollectors/docs/` 下受影响的中英文文档。
 4. **官网开发文档页（`Agent2API-Website`）**：同步更新 `/plugin-docs` 页面（`src/site/plugin-docs-content.ts` 模板与 `src/i18n/plugin-docs/` 六语内容）。

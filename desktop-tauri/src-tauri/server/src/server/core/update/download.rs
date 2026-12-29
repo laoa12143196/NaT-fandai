@@ -177,7 +177,7 @@ impl UpdateManager {
         if response.status().as_u16() != 200 {
             return Err(UpdateError::new(format!("下载失败：官网返回 HTTP {}", response.status().as_u16())));
         }
-        logging::log("[Update]", &format!("开始下载 {}（Agent2API 官网）", path.file_name().unwrap_or_default().to_string_lossy()));
+        logging::log("[Update]", &format!("开始下载 {}（NaT反代 官网）", path.file_name().unwrap_or_default().to_string_lossy()));
         self.write_response(response, path, &expected, cancel).await
     }
 

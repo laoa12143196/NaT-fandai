@@ -89,6 +89,49 @@ export function resolveInitialPage(): string {
   return resolved in FALLBACK_PAGE_LABELS ? resolved : DEFAULT_PAGE
 }
 
+type DesktopWindowBridge = {
+  platform?: string
+  windowMinimize?(): Promise<unknown>
+  windowToggleMaximize?(): Promise<unknown>
+  windowClose?(): Promise<unknown>
+  windowIsMaximized?(): Promise<boolean>
+  onWindowResize?(listener: () => void): unknown
+}
+
+function desktopWindowBridge(): DesktopWindowBridge | undefined {
+  return (window as unknown as { workbuddyDesktop?: DesktopWindowBridge }).workbuddyDesktop
+}
+
+function TopWindowIcon({ action, maximized = false }: { action: 'minimize' | 'maximize' | 'close'; maximized?: boolean }) {
+  return <svg viewBox='0 0 24 24' width={13} height={13} fill='none' stroke='currentColor' strokeWidth={1.8} strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+    {action === 'minimize' ? <path d='M5 12h14' /> : action === 'close' ? <path d='M6 6l12 12M18 6 6 18' /> : maximized ? <>
+      <rect x={8.5} y={4.5} width={11} height={11} rx={1.5} />
+      <rect x={4.5} y={8.5} width={11} height={11} rx={1.5} className='fill-sidebar' />
+    </> : <rect x={5.5} y={5.5} width={13} height={13} rx={1.5} />}
+  </svg>
+}
+
+/** Windows / Linux 主面板的窗口控制：与参考稿一样收进顶栏右端，不再单独占一条标题栏。 */
+function TopbarWindowControls() {
+  const api = desktopWindowBridge()
+  const [maximized, setMaximized] = React.useState(false)
+  const sync = React.useCallback(async () => {
+    try { if (api?.windowIsMaximized) setMaximized(await api.windowIsMaximized()) } catch { /* 窗口销毁期间不更新图标 */ }
+  }, [api])
+  React.useEffect(() => {
+    void sync()
+    const dispose = api?.onWindowResize?.(() => { void sync() })
+    return typeof dispose === 'function' ? dispose as () => void : undefined
+  }, [api, sync])
+  if (!api?.platform || api.platform === 'macos' || api.platform === 'web') return null
+  if (!api.windowMinimize && !api.windowToggleMaximize && !api.windowClose) return null
+  return <div className='topbar-window-controls'>
+    <button type='button' className='top-window-btn' title={t('最小化')} aria-label={t('最小化')} onClick={() => { void api.windowMinimize?.().catch(() => {}) }}><TopWindowIcon action='minimize' /></button>
+    <button type='button' className='top-window-btn' title={maximized ? t('还原') : t('最大化')} aria-label={maximized ? t('还原') : t('最大化')} onClick={async () => { try { await api.windowToggleMaximize?.(); await sync() } catch { /* 忽略窗口操作失败 */ } }}><TopWindowIcon action='maximize' maximized={maximized} /></button>
+    <button type='button' className='top-window-btn close' title={t('关闭')} aria-label={t('关闭')} onClick={() => { void api.windowClose?.().catch(() => {}) }}><TopWindowIcon action='close' /></button>
+  </div>
+}
+
 function initialLabelFor(key: string): string {
   const menuLabel = host().wbSidebarLayout?.menuOf?.(key)?.label
   return menuLabel || FALLBACK_PAGE_LABELS[key] || t('报表')
@@ -238,11 +281,12 @@ function Frame() {
               {isCollapsed ? t('展开侧边栏') : t('收起侧边栏')}
             </TooltipContent>
           </Tooltip> : null}
-          <div className='crumb min-w-0'><span className='max-w-[200px] truncate' title={branding.displayName}>{branding.displayName}</span><span className='sep'>/</span><span className='cur' id='crumb-page'>{label}</span></div>
+          <div className='crumb min-w-0' data-tauri-drag-region=''><span className='topbar-brand-logo' aria-hidden='true'><BrandLogo branding={branding} size={22} /></span><span className='topbar-brand-name max-w-[200px] truncate' title={branding.displayName}>{branding.displayName}</span><span className='sep' aria-hidden='true'>/</span><span className='cur' id='crumb-page'>{label}</span></div>
           <div className='spacer' />
           <TopbarModelTestCapsule />
           <div className='topbar-actions' id='topbar-status' title={title}><TopbarStatus /></div>
           <div id='page-refresh-actions' />
+          <TopbarWindowControls />
         </PageHeader>
         <RemoteCompatBanner />
         <div className='content'><div className='content-inner'>

@@ -1,13 +1,13 @@
 ﻿<#
 .SYNOPSIS
-    安装或升级 Agent2API Windows 服务。
+    安装或升级 NaT反代 Windows 服务。
 .DESCRIPTION
     在服务端发行包目录以管理员身份运行。已有安装默认保留程序目录、数据目录、
     端口、服务账号和环境配置；仅显式传入的参数覆盖原值。
 .PARAMETER InstallDir
-    新安装默认 C:\Agent2API；已有安装默认沿用登记的目录。
+    新安装默认 C:\NaT反代；已有安装默认沿用登记的目录。
 .PARAMETER DataDir
-    新安装默认 C:\ProgramData\Agent2API；已有安装保留数据位置。
+    新安装默认 C:\ProgramData\NaT反代；已有安装保留数据位置。
 .PARAMETER Port
     新安装默认 3065；已有安装保留原端口。
 .PARAMETER Uninstall
@@ -17,15 +17,15 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$InstallDir = "C:\Agent2API",
-    [string]$DataDir = "C:\ProgramData\Agent2API",
+    [string]$InstallDir = "C:\NaT反代",
+    [string]$DataDir = "C:\ProgramData\NaT反代",
     [ValidateRange(1, 65535)][int]$Port = 3065,
     [switch]$Uninstall,
     [switch]$Purge
 )
 
 $ErrorActionPreference = "Stop"
-$ServiceName = "Agent2API"
+$ServiceName = "NaT反代"
 $ExeName = "agent2api-server.exe"
 $regPath = "HKLM:\SYSTEM\CurrentControlSet\Services\$ServiceName"
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -103,7 +103,7 @@ if ($hadService) {
     elseif ($command -match '^(.+?\.exe)\s+--service\s*$') { $installedExe = $Matches[1] }
     else { throw "现有服务启动参数已自定义，未修改任何文件。请按原部署方式升级。" }
     if ([IO.Path]::GetFileName($installedExe) -ine $ExeName) {
-        throw "现有服务不是 Agent2API 服务端，未修改任何文件。"
+        throw "现有服务不是 NaT反代 服务端，未修改任何文件。"
     }
     if (-not $PSBoundParameters.ContainsKey('InstallDir')) { $InstallDir = Split-Path -Parent $installedExe }
     if (-not $PSBoundParameters.ContainsKey('DataDir')) {
@@ -220,8 +220,8 @@ try {
     if ($hadService) {
         Invoke-ServiceCommand @('config', $ServiceName, 'binPath=', $binPath)
     } else {
-        Invoke-ServiceCommand @('create', $ServiceName, 'binPath=', $binPath, 'start=', 'auto', 'DisplayName=', 'Agent2API 网关')
-        Invoke-ServiceCommand @('description', $ServiceName, 'Agent2API 无界面网关服务')
+        Invoke-ServiceCommand @('create', $ServiceName, 'binPath=', $binPath, 'start=', 'auto', 'DisplayName=', 'NaT反代 网关')
+        Invoke-ServiceCommand @('description', $ServiceName, 'NaT反代 无界面网关服务')
         Invoke-ServiceCommand @('failure', $ServiceName, 'reset=', '86400', 'actions=', 'restart/5000/restart/10000/restart/30000')
     }
 
@@ -260,7 +260,7 @@ try {
         Write-Warning '当前使用自定义服务账号或界面位置，保持原设置，不启用一键更新。'
     }
 
-    $ruleName = "Agent2API 网关 (TCP $Port)"
+    $ruleName = "NaT反代 网关 (TCP $Port)"
     if (-not (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue)) {
         New-NetFirewallRule -DisplayName $ruleName -Direction Inbound -Protocol TCP -LocalPort $Port -Action Allow -Profile Domain,Private | Out-Null
     }

@@ -247,7 +247,7 @@ mod tests {
         let mut doc = json!({});
         let mut profile = Profile::new(
             "p-gemini",
-            "Agent2API Gemini",
+            "NaT反代 Gemini",
             "gemini",
             "http://127.0.0.1:3065/v1beta",
         );
@@ -336,7 +336,7 @@ mod tests {
                     "providerRules": [
                         {
                             "providerId": "agent2api-p-1",
-                            "providerName": "Agent2API",
+                            "providerName": "NaT反代",
                             "enabled": true,
                             "config": {
                                 "group": "standard-personal",

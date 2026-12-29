@@ -153,7 +153,7 @@ fn create_window(app: &AppHandle) -> tauri::Result<tauri::WebviewWindow> {
         FLOAT_ISLAND_LABEL,
         WebviewUrl::App(island_url().into()),
     )
-    .title("Agent2API")
+    .title("NaT反代")
     .inner_size(STAGE_WIDTH, STAGE_HEIGHT)
     .decorations(false)
     .transparent(true)

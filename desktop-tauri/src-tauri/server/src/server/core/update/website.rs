@@ -28,6 +28,9 @@ pub const API_MODELS_METADATA_URL: &str = "https://agent2api.dev/api/providers/m
 pub const CDN_MODELS_CATALOG_URL: &str = "https://cdn.agent2api.dev/agent2api/feeds/providers/models-catalog.json";
 pub const API_MODELS_CATALOG_URL: &str = "https://agent2api.dev/api/providers/models-catalog";
 
+/// 自建更新源未设置仓库标识时的默认值，需与 update-source 后端的默认配置一致。
+const DEFAULT_CUSTOM_REPOSITORY: &str = "self-hosted/agent2api";
+
 pub struct JsonResponse {
     pub value: Value,
     pub status: reqwest::StatusCode,
@@ -63,7 +66,141 @@ fn percent_decode_segment(value: &str) -> Option<String> {
     String::from_utf8(out).ok()
 }
 
+fn is_loopback_host(host: &url::Host<&str>) -> bool {
+    match host {
+        url::Host::Domain(name) => *name == "localhost",
+        url::Host::Ipv4(ip) => ip.is_loopback(),
+        url::Host::Ipv6(ip) => ip.is_loopback(),
+    }
+}
+
+/// 部署级自建更新源根地址（`AGENT2API_UPDATE_SOURCE_URL`）；空或未设置表示继续使用官方源。
+/// 公网必须 https；只有本机回环地址允许 http（便于测试 / 本机反代）。
+pub fn custom_source_base() -> Option<String> {
+    let raw = std::env::var("AGENT2API_UPDATE_SOURCE_URL").ok()?;
+    let trimmed = raw.trim().trim_end_matches('/');
+    if trimmed.is_empty() {
+        return None;
+    }
+    let url = url::Url::parse(trimmed).ok()?;
+    let https = url.scheme() == "https";
+    let loopback_http = url.scheme() == "http" && url.host().is_some_and(|host| is_loopback_host(&host));
+    if !(https || loopback_http)
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return None;
+    }
+    Some(trimmed.to_string())
+}
+
+/// 是否显式配置了自建更新源（即便地址写错也算，调用方应报错而不是悄悄回退官网）。
+pub fn custom_source_configured() -> bool {
+    std::env::var("AGENT2API_UPDATE_SOURCE_URL")
+        .ok()
+        .is_some_and(|value| !value.trim().is_empty())
+}
+
+fn valid_repo_slug(value: &str) -> bool {
+    let mut parts = value.split('/');
+    let (Some(owner), Some(repo), None) = (parts.next(), parts.next(), parts.next()) else {
+        return false;
+    };
+    [owner, repo].iter().all(|part| {
+        !part.is_empty()
+            && *part != "."
+            && *part != ".."
+            && part
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.'))
+    })
+}
+
+/// 自建源清单里的 `repository`（与 `AGENT2API_UPDATE_SOURCE_REPOSITORY` 对齐）。
+pub fn custom_source_repository() -> String {
+    std::env::var("AGENT2API_UPDATE_SOURCE_REPOSITORY")
+        .ok()
+        .map(|value| value.trim().to_string())
+        .filter(|value| valid_repo_slug(value))
+        .unwrap_or_else(|| DEFAULT_CUSTOM_REPOSITORY.to_string())
+}
+
+pub fn custom_source_url(file: &str) -> Option<String> {
+    custom_source_base().map(|base| format!("{base}/{file}"))
+}
+
+/// 供界面与状态缓存标识「更新来自哪里」。
+pub fn update_source_key() -> &'static str {
+    if custom_source_configured() { "self-hosted" } else { "website" }
+}
+
+pub fn app_index_url() -> String {
+    custom_source_url("app.json").unwrap_or_else(|| CDN_APP_INDEX_URL.to_string())
+}
+
+/// 若 `value` 位于自建源 `base` 之下，返回去掉 base 后的路径（以 `/` 开头）。
+fn custom_relative_path(value: &str, base: &str) -> Option<String> {
+    let url = url::Url::parse(value).ok()?;
+    let base_url = url::Url::parse(base).ok()?;
+    if url.origin() != base_url.origin()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return None;
+    }
+    let base_path = base_url.path().trim_end_matches('/');
+    if base_path.is_empty() {
+        return Some(url.path().to_string());
+    }
+    if url.path() == base_path {
+        return Some("/".to_string());
+    }
+    let rest = url.path().strip_prefix(base_path)?;
+    rest.starts_with('/').then(|| rest.to_string())
+}
+
+fn custom_path_segments(value: &str, base: &str) -> Option<Vec<String>> {
+    let relative = custom_relative_path(value, base)?;
+    relative
+        .split('/')
+        .filter(|part| !part.is_empty())
+        .map(percent_decode_segment)
+        .collect()
+}
+
+/// 解析自建源下载地址：`{base}/downloads/{owner}/{repo}/{tag}/{name}`。
+pub fn parse_custom_installer_url(value: &str, base: &str) -> Option<InstallerTarget> {
+    let parts = custom_path_segments(value, base)?;
+    let parts: Vec<&str> = parts.iter().map(String::as_str).collect();
+    let [downloads, owner, repo, tag, name] = parts.as_slice() else {
+        return None;
+    };
+    if *downloads != "downloads"
+        || !valid_repo_part(owner)
+        || !valid_repo_part(repo)
+        || !valid_path_component(tag)
+        || !valid_path_component(name)
+    {
+        return None;
+    }
+    Some(InstallerTarget {
+        repository: format!("{owner}/{repo}"),
+        tag: tag.to_string(),
+        name: name.to_string(),
+        cdn_sha256: None,
+    })
+}
+
 pub fn trusted_url(value: &str) -> bool {
+    if let Some(base) = custom_source_base() {
+        if custom_relative_path(value, &base).is_some() {
+            return true;
+        }
+    }
     url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
         let allowed_origin = origin == ORIGIN
@@ -76,6 +213,11 @@ pub fn trusted_url(value: &str) -> bool {
 }
 
 pub fn api_url(value: &str) -> bool {
+    if let Some(base) = custom_source_base() {
+        if let Some(relative) = custom_relative_path(value, &base) {
+            return relative == "/app.json" || relative == "/releases.json";
+        }
+    }
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
         if origin == ORIGIN {
@@ -91,6 +233,11 @@ pub fn api_url(value: &str) -> bool {
 }
 
 pub fn download_url(value: &str) -> bool {
+    if let Some(base) = custom_source_base() {
+        if parse_custom_installer_url(value, &base).is_some() {
+            return true;
+        }
+    }
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
         let valid_path = if origin == ORIGIN {
@@ -131,9 +278,15 @@ pub fn community_plugins_download_url(value: &str) -> bool {
 }
 
 pub fn release_page(value: &str) -> String {
+    if let Some(base) = custom_source_base() {
+        if custom_relative_path(value, &base).is_some() {
+            return value.to_string();
+        }
+    }
     if url::Url::parse(value).is_ok_and(|url| {
         url.origin().ascii_serialization() == ORIGIN && url.username().is_empty() && url.password().is_none() && url.fragment().is_none()
     }) { value.to_string() }
+    else if let Some(base) = custom_source_base() { format!("{base}/") }
     else { format!("{ORIGIN}/downloads") }
 }
 
@@ -172,6 +325,11 @@ fn valid_path_component(part: &str) -> bool {
 }
 
 pub fn parse_installer_url(value: &str) -> Option<InstallerTarget> {
+    if let Some(base) = custom_source_base() {
+        if let Some(target) = parse_custom_installer_url(value, &base) {
+            return Some(target);
+        }
+    }
     if !download_url(value) {
         return None;
     }
@@ -223,7 +381,7 @@ pub async fn request(
     headers: &[(String, String)],
     timeout_ms: Option<u64>,
 ) -> Result<reqwest::Response, UpdateError> {
-    if !trusted_url(value) { return Err(UpdateError::new("更新只允许访问 Agent2API 官网")); }
+    if !trusted_url(value) { return Err(UpdateError::new("更新只允许访问 NaT反代 官网")); }
     let download = download_url(value);
     let valid: fn(&str) -> bool = if api_url(value) { api_url }
         else if plugin_download_url(value) { plugin_download_url }
@@ -391,5 +549,47 @@ mod tests {
         assert!(parse_installer_url(
             "https://agent2api.dev/downloads/Agent2Builder/agent2api-releases/..%2F/file.exe"
         ).is_none());
+    }
+
+    #[test]
+    fn parse_custom_installer_url_accepts_base_path_and_rejects_escape() {
+        let base = "https://updates.example.com/agent2api";
+        let url = "https://updates.example.com/agent2api/downloads/self-hosted/agent2api/v3.7.0/agent2api-server-linux-x86_64.tar.gz";
+        let target = parse_custom_installer_url(url, base).expect("custom url should parse");
+        assert_eq!(target.repository, "self-hosted/agent2api");
+        assert_eq!(target.tag, "v3.7.0");
+        assert_eq!(target.name, "agent2api-server-linux-x86_64.tar.gz");
+        assert_eq!(target.cdn_sha256, None);
+        assert_eq!(
+            custom_relative_path(url, base).as_deref(),
+            Some("/downloads/self-hosted/agent2api/v3.7.0/agent2api-server-linux-x86_64.tar.gz")
+        );
+
+        // 不同源 / 不同前缀 / 不存在下载路径段 / 编码斜杠都必须拒绝
+        assert!(parse_custom_installer_url(
+            "https://evil.example.com/agent2api/downloads/a/b/v1/x",
+            base
+        )
+        .is_none());
+        assert!(parse_custom_installer_url(
+            "https://updates.example.com/agent2api2/downloads/a/b/v1/x",
+            base
+        )
+        .is_none());
+        assert!(parse_custom_installer_url(
+            "https://updates.example.com/agent2api/files/a/b/v1/x",
+            base
+        )
+        .is_none());
+        assert!(parse_custom_installer_url(
+            "https://updates.example.com/agent2api/downloads/self-hosted/agent2api/v3.7.0/..%2Fevil",
+            base
+        )
+        .is_none());
+        assert!(parse_custom_installer_url(
+            "https://updates.example.com/agent2api/downloads/self-hosted/agent2api/v3.7.0/x?cache=1",
+            base
+        )
+        .is_none());
     }
 }

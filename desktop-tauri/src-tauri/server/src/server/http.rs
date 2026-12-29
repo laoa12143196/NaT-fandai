@@ -242,7 +242,7 @@ fn panel_router_inner(state: ServerState, include_health: bool) -> Router {
             "/api/config",
             get(api::config_api::get_config)
                 .post(api::config_api::post_config)
-                // PUT 是 Agent2API 改造新增的**别名**（架构文档 §5 的接口表写作
+                // PUT 是 NaT反代 改造新增的**别名**（架构文档 §5 的接口表写作
                 // GET/PUT）：走同一个处理函数，行为逐字一致。既有前端只发 POST，
                 // 多注册一个方法不影响它；新前端按 §5 发 PUT 也能用。
                 .put(api::config_api::post_config),
@@ -3833,13 +3833,13 @@ mod body_limit_tests {
                                     Response::builder()
                                         .status(200)
                                         .header(header::CONTENT_TYPE, "text/plain; charset=utf-8")
-                                        .body(Body::from("你好，Agent2API"))
+                                        .body(Body::from("你好，NaT反代"))
                                         .unwrap()
                                 } else {
                                     Response::builder()
                                         .status(200)
                                         .header(header::CONTENT_TYPE, "application/json")
-                                        .body(Body::from(r#"{"text":"你好，Agent2API"}"#))
+                                        .body(Body::from(r#"{"text":"你好，NaT反代"}"#))
                                         .unwrap()
                                 }
                             }
@@ -3965,7 +3965,7 @@ mod body_limit_tests {
                         .unwrap();
                     assert_eq!(asr_resp.status(), StatusCode::OK);
                     let asr_json = json_body(asr_resp).await;
-                    assert_eq!(asr_json["text"], json!("你好，Agent2API"));
+                    assert_eq!(asr_json["text"], json!("你好，NaT反代"));
                     let sent = captured.lock().unwrap().clone();
                     assert!(sent.contains(&("model".to_string(), "whisper-1".to_string())));
                     assert!(sent.contains(&("languages[]".to_string(), "zh".to_string())));
@@ -3994,7 +3994,7 @@ mod body_limit_tests {
                     let text_bytes = axum::body::to_bytes(text_resp.into_body(), 1024 * 1024)
                         .await
                         .unwrap();
-                    assert_eq!(std::str::from_utf8(&text_bytes).unwrap(), "你好，Agent2API");
+                    assert_eq!(std::str::from_utf8(&text_bytes).unwrap(), "你好，NaT反代");
 
                     server_task.abort();
                 });

@@ -365,7 +365,7 @@ pub async fn prepare(payload: &Value) -> Result<Value, String> {
                 Some(spec.category),
                 source,
                 spec.repository,
-                "Agent2API 社区".to_string(),
+                "NaT反代 社区".to_string(),
                 spec.release_notes,
                 spec.release_page,
                 spec.published_at,

@@ -31,7 +31,11 @@ impl UpdateManager {
     }
 
     fn check_key_for(&self, current: &str) -> String {
-        let base = format!("updateCheck:website:{}", self.repository());
+        let base = format!(
+            "updateCheck:{}:{}",
+            super::website::update_source_key(),
+            self.repository()
+        );
         self.force_update(current).and_then(|value| value["targetVersion"].as_str().map(|target| format!("{base}:required:{target}"))).unwrap_or(base)
     }
 
@@ -255,7 +259,7 @@ impl UpdateManager {
                     };
                     let raw = json!({
                         "provider": "agent2api",
-                        "providerLabel": "Agent2API 软件",
+                        "providerLabel": "NaT反代 软件",
                         "accountName": channel_label,
                         "status": "refreshed",
                         "message": message,
@@ -292,7 +296,7 @@ impl UpdateManager {
                 if let Some(recorder) = recorder {
                     let raw = json!({
                         "provider": "agent2api",
-                        "providerLabel": "Agent2API 软件",
+                        "providerLabel": "NaT反代 软件",
                         "accountName": channel_label,
                         "status": "failed",
                         "message": error.message,
@@ -357,6 +361,61 @@ impl UpdateManager {
         let repository = self.resolve_repository().await;
         let beta = channels.beta;
         let target = required.and_then(|rule| rule["targetVersion"].as_str());
+
+        // 自建更新源：只读取部署时配置的源，不回落官方 CDN / GitHub API。
+        if super::website::custom_source_configured() {
+            let base = super::website::custom_source_base().ok_or_else(|| {
+                UpdateError::new(
+                    "自建更新源地址无效：AGENT2API_UPDATE_SOURCE_URL 必须是无查询串的 https 地址（本机回环可用 http）",
+                )
+            })?;
+            let repository = self.resolve_repository().await;
+            let response = super::website::fetch_json(
+                &format!("{base}/releases.json"),
+                REQUEST_TIMEOUT_MS,
+            )
+            .await?;
+            if !response.status.is_success() {
+                return Err(UpdateError::new(format!(
+                    "自建更新源返回 HTTP {}",
+                    response.status.as_u16()
+                )));
+            }
+            if response.value.get("schema").and_then(Value::as_u64) != Some(1) {
+                return Err(UpdateError::new("自建更新源清单格式无效（schema 必须为 1）"));
+            }
+            if response.value.get("repository").and_then(Value::as_str) != Some(repository.as_str()) {
+                return Err(UpdateError::new(
+                    "自建更新源清单的 repository 与 AGENT2API_UPDATE_SOURCE_REPOSITORY 不一致",
+                ));
+            }
+            let items = response
+                .value
+                .get("releases")
+                .and_then(Value::as_array)
+                .ok_or_else(|| UpdateError::new("自建更新源清单缺少 releases"))?;
+            let picked = if let Some(target) = target {
+                let matched = items
+                    .iter()
+                    .find(|item| {
+                        item["draft"] != true
+                            && version::compare_versions(
+                                item["tag_name"].as_str().unwrap_or(""),
+                                target,
+                            ) == Some(0)
+                    })
+                    .cloned();
+                if matched.is_none() {
+                    return Err(UpdateError::new(
+                        "自建更新源中找不到强制更新指定的版本，请稍后重试",
+                    ));
+                }
+                matched
+            } else {
+                version::pick_listed_release(&Value::Array(items.clone()), channels).cloned()
+            };
+            return Ok(into_fetched_release(picked, repository));
+        }
 
         if let Ok(feed) = super::website::fetch_json(super::website::CDN_RELEASES_URL, REQUEST_TIMEOUT_MS).await {
             if feed.status.is_success()

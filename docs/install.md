@@ -20,9 +20,9 @@
 
 | 形态 | 产物 | 界面 | 说明 |
 | --- | --- | --- | --- |
-| **Windows 桌面端** | `Agent2API_<版本>_x64-setup.exe` | 应用窗口 | NSIS 安装包，默认装到 `C:\Program Files\Agent2API`，安装时需要管理员授权 |
-| **macOS 桌面端** | `Agent2API_<版本>_universal.dmg` | 应用窗口 | 通用二进制（Apple Silicon 与 Intel 各编一遍再合并），最低 macOS 10.15 |
-| **Linux 桌面端** | `Agent2API_<版本>_amd64.deb` 或 `Agent2API_<版本>_amd64.AppImage` | 应用窗口 | deb 装进系统（依赖 webkit2gtk-4.1 / gtk3）；AppImage 免安装单文件，任意发行版可用 |
+| **Windows 桌面端** | `NaT反代_<版本>_x64-setup.exe` | 应用窗口 | NSIS 安装包，默认装到 `C:\Program Files\NaT反代`，安装时需要管理员授权 |
+| **macOS 桌面端** | `NaT反代_<版本>_universal.dmg` | 应用窗口 | 通用二进制（Apple Silicon 与 Intel 各编一遍再合并），最低 macOS 10.15 |
+| **Linux 桌面端** | `NaT反代_<版本>_amd64.deb` 或 `NaT反代_<版本>_amd64.AppImage` | 应用窗口 | deb 装进系统（依赖 webkit2gtk-4.1 / gtk3）；AppImage 免安装单文件，任意发行版可用 |
 | **Windows 服务端**（无 GUI） | `agent2api-server-windows-amd64.zip` | **浏览器面板** | 命令行安装、注册成 Windows 服务，见 [服务端](#服务端windows--linux无界面) |
 | **Linux 服务端**（无 GUI） | `agent2api-server-linux-<arch>.tar.gz` | **浏览器面板** | 命令行安装、systemd 托管，同一个包也是容器内更新载荷 |
 | **Docker** | `aimodcc/agent2api:latest` | **浏览器面板** | amd64 / arm64 双架构，见 [Docker](#docker) |
@@ -44,7 +44,7 @@
 
 关闭窗口默认最小化到托盘，网关继续在后台转发；彻底退出请在托盘图标右键选「退出」。
 
-> **macOS 首次打开与局域网权限**：dmg 里的应用默认采用临时签名（ad-hoc），未做付费 Apple Developer ID 签名与公证，Gatekeeper 会拦下首次启动 —— 到「系统设置 → 隐私与安全性」里手动放行一次即可。macOS 15+ 首次连接局域网服务时会弹出本地网络权限提示，允许即可；由于临时签名指纹随版本变化，覆盖升级后若局域网连接被拦截，可在「系统设置 → 隐私与安全性 → 本地网络」把 Agent2API 开关先关闭再重新打开。
+> **macOS 首次打开与局域网权限**：dmg 里的应用默认采用临时签名（ad-hoc），未做付费 Apple Developer ID 签名与公证，Gatekeeper 会拦下首次启动 —— 到「系统设置 → 隐私与安全性」里手动放行一次即可。macOS 15+ 首次连接局域网服务时会弹出本地网络权限提示，允许即可；由于临时签名指纹随版本变化，覆盖升级后若局域网连接被拦截，可在「系统设置 → 隐私与安全性 → 本地网络」把 NaT反代 开关先关闭再重新打开。
 >
 > **Linux 桌面端**：托盘依赖 `libayatana-appindicator3`（多数桌面环境已自带）；若桌面环境下托盘图标不显示，装 `libayatana-appindicator3-1` 后重开即可。AppImage 首次运行前需要可执行位（`chmod +x`，程序在「打开安装包」时会自动补）。更新方式：deb 走系统安装器（装的时候会问一次密码），AppImage 是换文件即升级。
 >
@@ -69,17 +69,17 @@ cd C:\agent2api-pkg
 .\install-service.ps1
 ```
 
-脚本会：装程序到 `C:\Agent2API`、数据落到 `C:\ProgramData\Agent2API`、注册名为
-`Agent2API` 的 Windows 服务（`LocalSystem`，开机自启）、加防火墙入站规则，然后启动。
+脚本会：装程序到 `C:\NaT反代`、数据落到 `C:\ProgramData\NaT反代`、注册名为
+`NaT反代` 的 Windows 服务（`LocalSystem`，开机自启）、加防火墙入站规则，然后启动。
 
 ```powershell
 # 自定义位置与端口
 .\install-service.ps1 -InstallDir D:\apps\agent2api -DataDir D:\data\agent2api -Port 8080
 
 # 日常管理
-Get-Service Agent2API
-Restart-Service Agent2API
-Stop-Service Agent2API
+Get-Service NaT反代
+Restart-Service NaT反代
+Stop-Service NaT反代
 
 # 卸载（保留数据）；加 -Purge 连程序与数据一起删
 .\install-service.ps1 -Uninstall
@@ -96,7 +96,7 @@ Stop-Service Agent2API
 > exe 路径定位，不受影响；数据目录则由脚本显式写入服务注册表的
 > `AGENT2API_PROXY_HOME`（不设的话会落到 LocalSystem 的
 > `C:\Windows\system32\config\systemprofile` 下，几乎不可能找到）。
-> 服务没有控制台，所以日志同时落文件 `C:\ProgramData\Agent2API\logs\server.log`。
+> 服务没有控制台，所以日志同时落文件 `C:\ProgramData\NaT反代\logs\server.log`。
 
 ### Linux（systemd）
 
@@ -131,7 +131,7 @@ journalctl -u agent2api -f
 >
 > 早期以隔离账号 `agent2api` 安装的机器，面板仍可正常一键更新；若需自动迁移到当前登录账号以解锁远程客户端功能，下载新版服务端包后在解压目录执行一次 `sudo bash install.sh --upgrade` 即可（保留全部账号与配置）。非官方受管的自定义服务账号或安装路径不会被脚本强行改写，继续使用原部署方式升级。`AGENT2API_SYSTEMD_UPDATE=0` 可关闭面板入口；停用 `agent2api-updater.socket` 可停用升级组件。`AGENT2API_SELF_UPDATE` 仍为 Docker 专用，不要在裸机开启。
 >
-> 更新组件通过本机 socket 工作，不开放网络端口。发布策略与校验信息只从官网取得；独立校验需要代理时，可在 `/etc/agent2api/updater.env` 设置 `HTTPS_PROXY`。替换失败会还原；新版启动未确认成功时保留 `/opt/agent2api/.before-update-*` 恢复文件并报告失败，不自动回退数据库。
+> 更新组件通过本机 socket 工作，不开放网络端口。发布策略与校验信息默认只从官网取得；配置了 `AGENT2API_UPDATE_SOURCE_URL` 时只从自建源取得（该变量也需写入 `/etc/agent2api/updater.env`，否则一键更新仍按官网校验而失败）。独立校验需要代理时，可在 `/etc/agent2api/updater.env` 设置 `HTTPS_PROXY`。替换失败会还原；新版启动未确认成功时保留 `/opt/agent2api/.before-update-*` 恢复文件并报告失败，不自动回退数据库。
 
 ### 装完之后
 
@@ -245,8 +245,10 @@ services:
 | `AGENT2API_SAFEGUARDS_ENABLED` | 开启 Claude Code Auto mode 服务器端安全检查：默认 `0` 关闭，置 `1` 开启（面板「设置 → 网关 → Claude Code 自动模式安全检查」保存的配置优先于环境变量） |
 | `AGENT2API_SAFEGUARDS_CLASSIFIER_MODEL` | Claude Code Auto mode 安全审核模型（填网关内任意已启用模型、别名或路由组，建议轻量模型；面板保存的配置优先于环境变量） |
 | `AGENT2API_SAFEGUARDS_TIMEOUT_SECS` | Claude Code Auto mode 单次安全审核超时（秒，默认 `20`，范围 5~120；面板保存的配置优先于环境变量） |
+| `AGENT2API_UPDATE_SOURCE_URL` | 自建更新源根地址（可选，留空走官网；公网必须 HTTPS，本机回环可用 HTTP）。设置后软件版本检查与安装包下载只访问该源，部署见 [自建更新源说明](../update-source/README.md) |
+| `AGENT2API_UPDATE_SOURCE_REPOSITORY` | 自建更新源的仓库标识（默认 `self-hosted/agent2api`，需与更新源后端的 `UPDATE_SOURCE_REPOSITORY` 一致） |
 
-软件与插件更新只通过 [Agent2API 官网](https://agent2api.dev/downloads) 检查版本和下载安装包，不再支持自定义更新源或 GitHub 加速源，也不需要 GitHub 令牌。连接官网的出网代理仍可在「更新设置」中选择。
+软件更新默认通过 [NaT反代 官网](https://agent2api.dev/downloads) 检查版本和下载安装包，不需要 GitHub 令牌，也不支持 GitHub 加速源；插件更新仍使用官网目录。需要私有分发软件更新时，可按 [自建更新源说明](../update-source/README.md) 在 Linux 上部署更新源，并在网关环境（systemd 另需写入 `/etc/agent2api/updater.env`）设置 `AGENT2API_UPDATE_SOURCE_URL`；设置后软件的版本检查与安装包下载只访问该源。连接更新源的出网代理仍可在「更新设置」中选择。
 
 从源码构建：克隆本仓库后 `docker compose up -d --build`（镜像里只有网关与面板，不含 Rust 工具链）。
 
@@ -273,7 +275,7 @@ compose 用户在服务里加一行 `mem_limit: 1g`（`docker-compose.yml` 里�
 
 ### 容器内更新（可选）
 
-面板的「软件更新」页在容器里能直接「下载并更新」：从官网获取 `agent2api-server-linux-<arch>.tar.gz`，核对官网发布的 SHA-256 校验值后替换可执行文件与 `ui/`，再让进程优雅退出，由 `restart` 策略拉起同一个容器。由 `AGENT2API_SELF_UPDATE` 控制（Dockerfile 默认 `1`），置 `0` 则只走手动升级。
+面板的「软件更新」页在容器里能直接「下载并更新」：从官网（或配置的自建更新源）获取 `agent2api-server-linux-<arch>.tar.gz`，核对该源清单发布的 SHA-256 校验值后替换可执行文件与 `ui/`，再让进程优雅退出，由 `restart` 策略拉起同一个容器。由 `AGENT2API_SELF_UPDATE` 控制（Dockerfile 默认 `1`），置 `0` 则只走手动升级。
 
 同一个 `agent2api-server-linux-<arch>.tar.gz` 也是 [Linux 服务端](#linuxsystemd) 的安装包：包内的 `agent2api-server` 与 `ui/` 是这条更新链按名取的条目，另外还带着 `install.sh` / `agent2api.service` / `agent2api.env.example`。容器更新链只认前两个条目（其余读完即丢，见 `selfupdate::extract_bundle`），所以一份产物同时服务两种用途 —— 容器里解包替换，裸机上解包跑 `install.sh`。
 
@@ -388,8 +390,8 @@ location = /api/panel/events {
 | 形态 | 怎么装 | 适合 |
 | --- | --- | --- |
 | **浏览器 / PWA** | 手机浏览器打开 `/m`，可「添加到主屏幕」 | 临时看、不想装东西、iPhone 首选 |
-| **Android APK** | 从[官网下载页](https://agent2api.dev/downloads)或 Release 装 `Agent2API-<版本>.apk` | 要图标、要全屏、要管多台服务器 |
-| **iOS IPA** | 从[官网下载页](https://agent2api.dev/downloads)或 Release 装 `Agent2API-<版本>.ipa`（未签名，需自行重签） | 要图标、要全屏 |
+| **Android APK** | 从[官网下载页](https://agent2api.dev/downloads)或 Release 装 `NaT反代-<版本>.apk` | 要图标、要全屏、要管多台服务器 |
+| **iOS IPA** | 从[官网下载页](https://agent2api.dev/downloads)或 Release 装 `NaT反代-<版本>.ipa`（未签名，需自行重签） | 要图标、要全屏 |
 
 三者的界面是同一份代码，区别在「谁提供页面」：PWA 由网关出（所以必须开「同时开放网页管理面板」），APK / IPA 把界面打进包里（所以离线也能起界面，且不需要那个开关）。
 
@@ -429,7 +431,7 @@ location = /api/panel/events {
 
 ### 安装 IPA（iOS）
 
-Release 里的 `Agent2API-<版本>.ipa` **默认是未签名包** —— 苹果不允许开发者随意分发可安装的 App，未签名包需要用户用自己的 Apple ID 重签一次。三条路：
+Release 里的 `NaT反代-<版本>.ipa` **默认是未签名包** —— 苹果不允许开发者随意分发可安装的 App，未签名包需要用户用自己的 Apple ID 重签一次。三条路：
 
 | 方式 | 需要 | 有效期 |
 | --- | --- | --- |

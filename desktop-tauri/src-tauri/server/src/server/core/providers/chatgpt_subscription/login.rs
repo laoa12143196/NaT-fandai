@@ -154,7 +154,7 @@ pub(super) async fn start(options: Value) -> Result<LoginStart, GatewayError> {
             .append_pair("code_challenge", &challenge)
             .append_pair("code_challenge_method", "S256");
         if registration.is_none() {
-            query.append_pair("agent_name_hint", "Agent2API");
+            query.append_pair("agent_name_hint", "NaT反代");
         }
     }
     let flow = Arc::new(Flow {
