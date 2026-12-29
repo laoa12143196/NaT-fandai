@@ -1,5 +1,4 @@
 import { t } from '../i18n'
-import type { AboutTab } from './about-tab-state'
 import { hasServerSettings, target } from './desktop-connection'
 import { CATEGORIES, shared } from './settings-model'
 import type { SettingsSnapshot } from './settings-state'
@@ -19,8 +18,6 @@ export type SettingsSearchEntry = {
   selector?: string
   /** 按卡片标题兜底定位（无固定 id 的卡片） */
   heading?: string
-  /** 跳转到「关于与更新」时自动切换对应的分段 */
-  aboutTab?: AboutTab
   /** 跳转到「插件」页并自动打开对应提供商所属插件的详情弹窗（空串仅打开插件页） */
   pluginProvider?: string
   /** 是否在当前运行环境可见；省略表示始终可见 */
@@ -531,38 +528,6 @@ export const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     heading: t('版本信息'),
   },
 
-  // ── 关于与更新 ──
-  {
-    id: 'about-client-update',
-    category: 'about',
-    aboutTab: 'client',
-    title: t('桌面客户端'),
-    summary: t('检查并更新当前桌面客户端版本、切换 beta 通道与查看更新日志'),
-    keywords: '桌面客户端 客户端更新 升级 版本 beta 预发布 desktop client update upgrade',
-    selector: '#desktop-client-update-card',
-    heading: t('桌面客户端'),
-    visible: () => Boolean(target()),
-  },
-  {
-    id: 'about-update',
-    category: 'about',
-    aboutTab: 'server',
-    title: target() ? t('远端服务器') : t('软件更新'),
-    summary: t('检查新版本、更新桌面客户端或远端服务端、配置更新通道与代理或加入交流群'),
-    keywords: '关于 更新 升级 检查更新 自动更新 beta 预发布 代理 下载 客户端 服务端 远端版本 远端服务器更新 交流群 qq群 telegram 开源仓库 github 手机端 移动端 官网 官方网站 二维码 扫码 android ios app star update upgrade about client server website mobile',
-    selector: '#update-panel-card',
-    heading: target() ? t('远端服务器') : t('软件更新'),
-  },
-  {
-    id: 'about-feedback',
-    category: 'about',
-    aboutTab: 'feedback',
-    title: t('反馈与需求'),
-    summary: t('前往 GitHub 提交问题反馈、功能建议或申请新提供商与模型支持'),
-    keywords: '反馈 bug 报错 建议 需求 issue github 申请提供商 申请模型 feedback',
-    selector: '#settings-feedback-card',
-    heading: t('反馈与需求'),
-  },
 ]
 
 export function splitSearchTokens(raw: string): string[] {

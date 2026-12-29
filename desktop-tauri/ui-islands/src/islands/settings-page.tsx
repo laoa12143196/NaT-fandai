@@ -5,7 +5,6 @@ import { Button, NavItem, NavList, cn } from '@ui'
 import { mountOnPage } from '../island-lazy'
 import { IslandErrorBoundary } from '../island-error-boundary'
 import { t } from '../i18n'
-import { setAboutTab } from './about-tab-state'
 import { hasServerSettings } from './desktop-connection'
 import { DesktopServers } from './desktop-servers'
 import { openPluginDetailsForProvider } from './plugins-navigation'
@@ -158,7 +157,6 @@ function SettingsPage() {
       openPluginDetailsForProvider(entry.pluginProvider)
       return
     }
-    if (entry.aboutTab) setAboutTab(entry.aboutTab)
     setPendingTarget(prev => ({ entry, seq: (prev?.seq ?? 0) + 1 }))
     selectCategory(entry.category)
     setMobileDetail(true)
@@ -244,7 +242,6 @@ function SettingsPage() {
         </div>
         {/* 独立岛挂载点（system-info-pane.tsx 与 update-panel.tsx）：保持空宿主元素不变 */}
         <div className={paneClass('system')} data-cat='system' />
-        <div className={paneClass('about')} data-cat='about' />
         {searching ? (
           <SettingsSearchResults
             query={searchQuery}

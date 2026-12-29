@@ -428,7 +428,7 @@ export function DesktopServers() {
                     client: status.probe.compatibility.clientVersion,
                     server: status.probe.compatibility.serverVersion || '',
                   })
-                  : t('当前桌面客户端 v{client}，服务器 v{server}。可在「关于与更新」中升级远端服务端。', {
+                  : t('当前桌面客户端 v{client}，服务器 v{server}。请升级远端服务端。', {
                     client: status.probe.compatibility.clientVersion,
                     server: status.probe.compatibility.serverVersion || '',
                   })}

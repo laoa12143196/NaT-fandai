@@ -644,7 +644,6 @@ export const CATEGORIES = [
   // 「版本信息」：软件版本 / 运行环境 / 路径 / 开关状态 / 关键计数，可一键
   // 复制成纯文本（面板在 system-info-pane.tsx）。
   { id: 'system', label: t('版本信息'), icon: 'info' },
-  { id: 'about', label: t('关于与更新'), icon: 'download' },
 ] as const
 
 /**
