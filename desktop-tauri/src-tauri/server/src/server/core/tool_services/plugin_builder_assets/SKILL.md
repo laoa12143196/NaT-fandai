@@ -3,7 +3,7 @@ name: agent2api-plugin-builder
 description: "Guide for building, packaging, testing, and publishing NaT反代 third-party plugins across all three sandboxed plugin types: Provider Plugins (Agent & Web standalone WASM), Scheduled Task Plugins (QuickJS-NG single-file JS), and Local Usage Collector Plugins (offline read-only WASM). Use whenever the user wants to create, modify, debug, package, or publish an NaT反代 plugin, provider adapter, check-in/keep-alive task script, or local client usage collector."
 metadata:
   author: NaT反代
-  version: "1.0.16"
+  version: "1.0.17"
 ---
 
 # NaT反代 Plugin Builder
