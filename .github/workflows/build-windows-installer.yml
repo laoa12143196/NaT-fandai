@@ -7,6 +7,10 @@ on:
         description: '已有构建 Artifact ID（填写后跳过编译，直接上传到 Release）'
         required: false
         type: string
+      artifact_run_id:
+        description: '产物所属的工作流运行 ID'
+        required: false
+        type: string
       release_tag:
         description: '要挂接该安装包的 Release tag'
         required: false
@@ -72,7 +76,7 @@ jobs:
           if-no-files-found: error
 
   publish-artifact:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && inputs.artifact_id != '' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && inputs.artifact_id != '' && inputs.artifact_run_id != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -83,6 +87,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ inputs.artifact_id }}
+          run-id: ${{ inputs.artifact_run_id }}
           path: release-asset
           github-token: ${{ github.token }}
 
