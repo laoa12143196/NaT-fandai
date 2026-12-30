@@ -2,12 +2,22 @@ name: Build Windows Installer
 
 on:
   workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: '已有构建 Artifact ID（填写后跳过编译，直接上传到 Release）'
+        required: false
+        type: string
+      release_tag:
+        description: '要挂接该安装包的 Release tag'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   windows-installer:
+    if: ${{ inputs.release_tag == '' }}
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
@@ -60,3 +70,30 @@ jobs:
           name: NaT-fandai-windows-installer
           path: target/release/bundle/nsis/*.exe
           if-no-files-found: error
+
+  publish-artifact:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && inputs.artifact_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download existing installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ inputs.artifact_id }}
+          path: release-asset
+          github-token: ${{ github.token }}
+
+      - name: Upload installer to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          asset="$(find release-asset -type f -name '*.exe' | head -n 1)"
+          test -n "$asset"
+          ls -lh "$asset"
+          gh release upload "$RELEASE_TAG" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
