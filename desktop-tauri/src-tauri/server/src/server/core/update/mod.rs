@@ -157,6 +157,8 @@ impl UpdateManager {
                     force_update: index::ForceUpdate::default(),
                 };
             }
+        } else if app_index.repo != version::DEFAULT_REPO {
+            app_index = index::AppIndex::default();
         }
         let repository = app_index.repo.clone();
         Self {

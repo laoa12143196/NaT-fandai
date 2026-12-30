@@ -17,10 +17,10 @@ use serde_json::Value;
 use crate::server::config::UpdateChannels;
 
 /// 官网发布策略尚未取得时使用的产物标识；所有查询仍通过官网。
-pub const DEFAULT_REPO: &str = "Agent2Builder/agent2api-releases";
+pub const DEFAULT_REPO: &str = "laoa12143196/NaT-fandai";
 
 /// 项目主页与开源链接不属于更新来源。
-pub const SOURCE_REPO: &str = "aimod-cc/Agent2API";
+pub const SOURCE_REPO: &str = "laoa12143196/NaT-fandai";
 
 pub fn api_base() -> &'static str {
     super::website::API_BASE

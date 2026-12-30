@@ -72,14 +72,7 @@ pub async fn resolve() -> AppIndex {
         return index;
     }
     let previous = cached();
-    let fallback = format!("{}/app.json", super::website::API_BASE);
-    let response = match super::website::fetch_json_with_fallback(super::website::CDN_APP_INDEX_URL, &fallback, 15_000).await {
-        Ok(response) if response.status.is_success() => response,
-        _ => return previous,
-    };
-    let Some(index) = parse(&response.value) else { return previous; };
-    let _ = task_state::store_value(TRUSTED_KEY, json!(index));
-    index
+    if previous.repo == DEFAULT_REPO { previous } else { AppIndex::default() }
 }
 
 fn parse(value: &Value) -> Option<AppIndex> {

@@ -7,7 +7,10 @@ use crate::server::core::egress;
 use super::{client, UpdateError};
 
 pub const ORIGIN: &str = "https://agent2api.dev";
-pub const API_BASE: &str = "https://agent2api.dev/api/updates";
+pub const GITHUB_ORIGIN: &str = "https://github.com";
+pub const GITHUB_API_ORIGIN: &str = "https://api.github.com";
+pub const RELEASE_REPOSITORY: &str = "laoa12143196/NaT-fandai";
+pub const API_BASE: &str = "https://api.github.com";
 pub const PLUGIN_BASE: &str = "https://agent2api.dev/api/plugins";
 pub const CDN_ORIGIN: &str = "https://cdn.agent2api.dev";
 pub const CDN_FEEDS_BASE: &str = "https://cdn.agent2api.dev/agent2api/feeds";
@@ -195,6 +198,14 @@ pub fn parse_custom_installer_url(value: &str, base: &str) -> Option<InstallerTa
     })
 }
 
+fn is_github_release_repo(owner: &str, repo: &str) -> bool {
+    format!("{owner}/{repo}") == RELEASE_REPOSITORY
+}
+
+fn is_github_repo_path(path: &str, prefix: &str) -> bool {
+    path == prefix || path.starts_with(&format!("{prefix}/"))
+}
+
 pub fn trusted_url(value: &str) -> bool {
     if let Some(base) = custom_source_base() {
         if custom_relative_path(value, &base).is_some() {
@@ -203,7 +214,15 @@ pub fn trusted_url(value: &str) -> bool {
     }
     url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
-        let allowed_origin = origin == ORIGIN
+        let github_path = if origin == GITHUB_ORIGIN {
+            format!("/{RELEASE_REPOSITORY}/releases")
+        } else if origin == GITHUB_API_ORIGIN {
+            format!("/repos/{RELEASE_REPOSITORY}/releases")
+        } else {
+            String::new()
+        };
+        let github_allowed = !github_path.is_empty() && is_github_repo_path(url.path(), &github_path);
+        let allowed_origin = github_allowed || origin == ORIGIN
             || (origin == CDN_ORIGIN && (url.path().starts_with("/agent2api/") || url.path().starts_with("/advertisements/")));
         allowed_origin
             && url.username().is_empty()
@@ -220,7 +239,11 @@ pub fn api_url(value: &str) -> bool {
     }
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
-        if origin == ORIGIN {
+        if origin == GITHUB_API_ORIGIN {
+            let prefix = format!("/repos/{RELEASE_REPOSITORY}/releases");
+            is_github_repo_path(url.path(), &prefix)
+                && (url.query().is_none() || url.query() == Some("per_page=30"))
+        } else if origin == ORIGIN {
             url.path().starts_with("/api/updates/")
                 || url.path().starts_with("/api/plugins/")
                 || url.path().starts_with("/api/providers/")
@@ -232,11 +255,29 @@ pub fn api_url(value: &str) -> bool {
     })
 }
 
+fn github_release_download_url(url: &url::Url) -> bool {
+    let origin = url.origin().ascii_serialization();
+    if origin == GITHUB_ORIGIN {
+        let Some(parts) = decoded_segments(url) else { return false; };
+        let list = parts.iter().map(String::as_str).collect::<Vec<_>>();
+        return matches!(list.as_slice(), [owner, repo, "releases", "download", tag, name]
+            if is_github_release_repo(*owner, *repo) && valid_path_component(tag) && valid_path_component(name))
+            && url.query().is_none();
+    }
+    if origin == "https://release-assets.githubusercontent.com" || origin == "https://objects.githubusercontent.com" {
+        return url.scheme() == "https" && url.username().is_empty() && url.password().is_none() && url.fragment().is_none();
+    }
+    false
+}
+
 pub fn download_url(value: &str) -> bool {
     if let Some(base) = custom_source_base() {
         if parse_custom_installer_url(value, &base).is_some() {
             return true;
         }
+    }
+    if let Ok(url) = url::Url::parse(value) {
+        if github_release_download_url(&url) { return true; }
     }
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
@@ -284,7 +325,11 @@ pub fn release_page(value: &str) -> String {
         }
     }
     if url::Url::parse(value).is_ok_and(|url| {
-        url.origin().ascii_serialization() == ORIGIN && url.username().is_empty() && url.password().is_none() && url.fragment().is_none()
+        let origin = url.origin().ascii_serialization();
+        let github_release = origin == GITHUB_ORIGIN
+            && url.path().starts_with(&format!("/{RELEASE_REPOSITORY}/releases/"))
+            && url.username().is_empty() && url.password().is_none() && url.fragment().is_none();
+        (origin == ORIGIN && url.username().is_empty() && url.password().is_none() && url.fragment().is_none()) || github_release
     }) { value.to_string() }
     else if let Some(base) = custom_source_base() { format!("{base}/") }
     else { format!("{ORIGIN}/downloads") }
@@ -336,7 +381,14 @@ pub fn parse_installer_url(value: &str) -> Option<InstallerTarget> {
     let url = url::Url::parse(value).ok()?;
     let origin = url.origin().ascii_serialization();
     let parts = decoded_segments(&url)?;
-    let (owner, repo, tag, name, cdn_sha256) = if origin == CDN_ORIGIN {
+    let (owner, repo, tag, name, cdn_sha256) = if origin == GITHUB_ORIGIN {
+        match parts.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+            [owner, repo, "releases", "download", ptag, pname] if is_github_release_repo(*owner, *repo) => {
+                (*owner, *repo, *ptag, *pname, None)
+            }
+            _ => return None,
+        }
+    } else if origin == CDN_ORIGIN {
         match parts.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
             ["agent2api", "installers", owner, repo, ptag, hash, pname] if is_sha256_hex(hash) => {
                 (*owner, *repo, *ptag, *pname, Some(hash.to_ascii_lowercase()))
@@ -591,5 +643,31 @@ mod tests {
             base
         )
         .is_none());
+    }
+
+    #[test]
+    fn github_release_urls_and_api_are_trusted_for_nat_fandai_repository() {
+        let asset = "https://github.com/laoa12143196/NaT-fandai/releases/download/v3.7.8/NaT._3.7.8_x64-setup.exe";
+        let target = parse_installer_url(asset).expect("github release asset should parse");
+        assert_eq!(target.repository, "laoa12143196/NaT-fandai");
+        assert_eq!(target.tag, "v3.7.8");
+        assert_eq!(target.name, "NaT._3.7.8_x64-setup.exe");
+        assert!(installer_url(
+            asset,
+            "laoa12143196/NaT-fandai",
+            "v3.7.8",
+            "NaT._3.7.8_x64-setup.exe",
+        ));
+        assert!(download_url("https://release-assets.githubusercontent.com/github-production-release-asset/x?sig=1"));
+        assert!(!download_url("https://github.com/other/repo/releases/download/v1.0.0/app.exe"));
+
+        assert!(api_url("https://api.github.com/repos/laoa12143196/NaT-fandai/releases/latest"));
+        assert!(api_url("https://api.github.com/repos/laoa12143196/NaT-fandai/releases?per_page=30"));
+        assert!(api_url("https://api.github.com/repos/laoa12143196/NaT-fandai/releases/tags/v3.7.8"));
+        assert!(!api_url("https://api.github.com/repos/laoa12143196/NaT-fandai/releases?per_page=30&page=2"));
+        assert_eq!(
+            release_page("https://github.com/laoa12143196/NaT-fandai/releases/tag/v3.7.8"),
+            "https://github.com/laoa12143196/NaT-fandai/releases/tag/v3.7.8"
+        );
     }
 }
