@@ -148,7 +148,8 @@ pub struct AppSettings {
     /// macOS 最小化/隐藏到托盘时是否同时隐藏底部程序坞（Dock）图标（默认 false；仅显示托盘时生效）
     #[serde(default)]
     pub hide_dock_when_minimized: bool,
-    /// 旧版保存的网页会话；保留字段以兼容已有设置，本机壳不再读取它。
+    /// 桌面端“记住登录”状态（7 天内免登录）；令牌以 `enc1:` 密文保存，
+    /// 退出登录或到期后清空。
     #[serde(default)]
     pub panel_session: PanelSession,
 }
@@ -157,7 +158,7 @@ fn default_true() -> bool {
     true
 }
 
-/// 面板会话的持久化形态（两者都是 `enc1:` 信封；空串 = 没有）。
+/// 面板“记住登录”状态的持久化形态（access/refresh 都是 `enc1:` 密文；空串 = 没有）。
 ///
 /// 分开存而不是打包成一个 JSON：access 会频繁轮换（每 2 小时），refresh 只在
 /// 轮换时更新 —— 两个字段各自替换，读侧不必解析一层嵌套。
@@ -171,9 +172,19 @@ pub struct PanelSession {
     /// access 的到期时刻（Unix 毫秒；0 = 不知道）。
     ///
     /// 明文存即可：它不是凭据，只回答「这个请求发出前要不要先续期」。
-    /// `serde(default)` 让升级前的设置（没有这个字段）按「不知道」读入 ——
-    /// 那种情况退回「401 → 续期」的老路径，行为与改造前一致。
     pub expires_at: i64,
+    /// 记住登录的截止时刻（Unix 毫秒；0 = 不记住 / 旧版残留）。
+    ///
+    /// 到期后即便 refresh token 本身仍在 30 天有效期内，也不再自动登录本机。
+    pub remember_until: i64,
+}
+
+impl PanelSession {
+    /// 是否保存过可尝试恢复的会话（旧版只有 access/refresh、没有 remember_until，
+    /// 也视为存在；恢复入口会用 remember_until 判断是否已过期）。
+    pub fn is_present(&self) -> bool {
+        !self.access.is_empty() || !self.refresh.is_empty()
+    }
 }
 
 impl Default for AppSettings {

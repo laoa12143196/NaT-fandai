@@ -287,6 +287,15 @@ pub(crate) fn reveal_existing_main_window(app: &AppHandle) {
 /// 为避免先闪出未最大化且未着色的默认尺寸小窗再跳到最大化，建窗一律以
 /// `visible(false)` 起步；`show_on_ready` 为 `true` 时等待前端首屏绘制完成后
 /// 再展示（并带兜底超时），为 `false`（开机自启）则维持后台隐藏。
+/// 本地模式未登录时先加载登录页；远端模式沿用其已有登录路由。
+fn initial_page() -> String {
+    if !crate::remote::remote() && !crate::panel_session::is_unlocked() {
+        "login.html".into()
+    } else {
+        crate::remote::page()
+    }
+}
+
 fn create_main_window(app: &AppHandle, show_on_ready: bool) -> tauri::Result<tauri::WebviewWindow> {
     // ── 窗口装饰：两个平台各走一条，差别只在这一处 ────────────────
     // 共同点是**都保留 32px 自绘标题条**（titlebar.js 动态创建，与界面同一套
@@ -331,7 +340,7 @@ fn create_main_window(app: &AppHandle, show_on_ready: bool) -> tauri::Result<tau
     #[cfg(target_os = "windows")]
     let browser_args = graphics::windows_browser_args(true);
     #[cfg(target_os = "windows")]
-    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(remote::page().into()))
+    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(initial_page().into()))
         .decorations(false)
         // WebView2 的原生拖拽与网页拖拽互斥，主窗口的文件上传使用网页拖拽。
         .disable_drag_drop_handler()
@@ -343,7 +352,7 @@ fn create_main_window(app: &AppHandle, show_on_ready: bool) -> tauri::Result<tau
     // `hidden_title` 只隐藏系统画的标题文字（不影响窗口标题本身，它仍供系统
     // 的窗口菜单 / 任务切换使用），不隐藏三键。
     #[cfg(target_os = "macos")]
-    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(remote::page().into()))
+    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(initial_page().into()))
         .decorations(true)
         .title_bar_style(tauri::TitleBarStyle::Overlay)
         .hidden_title(true)
@@ -360,7 +369,7 @@ fn create_main_window(app: &AppHandle, show_on_ready: bool) -> tauri::Result<tau
         .traffic_light_position(tauri::LogicalPosition::new(20.0, 16.0));
 
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(remote::page().into()))
+    let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::App(initial_page().into()))
         .decorations(false);
 
     let placement = window_state::plan_for_app(app);

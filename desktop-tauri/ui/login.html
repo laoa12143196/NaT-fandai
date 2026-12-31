@@ -306,15 +306,26 @@
         if (oauthOidcBtn) oauthOidcBtn.disabled = disabled;
       }
 
-      function completeLoginSuccess(data) {
+      function loginErrorMessage(error) {
+        if (!error) return '登录失败，请重试';
+        if (typeof error === 'string') return error;
+        return error.message || '登录失败，请重试';
+      }
+      function applyLoginSession(data) {
         var hasTokens = data && typeof data.accessToken === 'string' && data.accessToken
           && typeof data.refreshToken === 'string' && data.refreshToken;
+        if (desktop) {
+          if (!hasTokens || typeof desktop.panelSessionStore !== 'function') {
+            return Promise.reject(new Error('登录响应缺少桌面会话令牌'));
+          }
+          // 桌面壳必须等登录闸门真正解锁后才允许进入主界面。
+          return desktop.panelSessionStore(data.accessToken, data.refreshToken, data.expiresIn)
+            .then(function () {
+              storePanelTokens(data.accessToken, data.refreshToken, data.expiresIn);
+            });
+        }
         if (headerMode && hasTokens) {
           storePanelTokens(data.accessToken, data.refreshToken, data.expiresIn);
-          if (desktop && typeof desktop.panelSessionStore === 'function') {
-            desktop.panelSessionStore(data.accessToken, data.refreshToken, data.expiresIn)
-              .catch(function () {});
-          }
         } else if (data && Number(data.expiresIn) > 0) {
           try {
             localStorage.setItem(PANEL_AUTH, JSON.stringify({
@@ -322,7 +333,12 @@
             }));
           } catch (e) {}
         }
-        window.location.href = postLoginTarget();
+        return Promise.resolve();
+      }
+      function completeLoginSuccess(data) {
+        return applyLoginSession(data).then(function () {
+          window.location.href = postLoginTarget();
+        });
       }
 
       var initialParams = (function () {
@@ -355,7 +371,9 @@
             });
           }).then(function (res) {
             if (res.ok && res.payload && res.payload.data) {
-              completeLoginSuccess(res.payload.data);
+              completeLoginSuccess(res.payload.data).catch(function (error) {
+                errorEl.textContent = loginErrorMessage(error);
+              });
             } else {
               var msg = res.payload && res.payload.error;
               if (msg && typeof msg === 'object') msg = msg.message;
@@ -499,37 +517,15 @@
           return resp.json().then(function (payload) { return { ok: resp.ok, payload: payload }; });
         }).then(function (result) {
           if (result.ok) {
-            // 响应体里有没有令牌由服务端按我们的标记决定：中转模式才有。
-            // 有就先存进 localStorage 再跳面板（面板与登录页同源，读得到
-            // 同一份）；纯 cookie 模式下 body 里没有令牌，这里不落任何东西，
-            // 会话只存在于 HttpOnly cookie。
+            // 桌面壳必须等 panelSessionStore 成功解锁后才跳转；失败时留在
+            // 登录页并显示原因，不能吞掉错误直接进主界面。
             var data = result.payload && result.payload.data;
-            var hasTokens = data && typeof data.accessToken === 'string' && data.accessToken
-              && typeof data.refreshToken === 'string' && data.refreshToken;
-            if (hasTokens) {
-              storePanelTokens(data.accessToken, data.refreshToken, data.expiresIn);
-              // 桌面形态：令牌同时交给壳（加密落盘），之后每个管理请求由壳自动
-              // 带上 —— 浏览器 localStorage 在 tauri:// 下也读得到，但壳重启后
-              // 只有它自己存的那份还在（见 panel_session）。
-              if (desktop && typeof desktop.panelSessionStore === 'function') {
-                desktop.panelSessionStore(data.accessToken, data.refreshToken, data.expiresIn)
-                  .catch(function () { /* 存不进：本次会话仍可用，下次启动重新登录 */ });
-              }
-            } else if (data && Number(data.expiresIn) > 0) {
-              // 纯 cookie 模式：令牌不落任何地方（这正是我们想保住的性质），
-              // 但**到期时刻要记**——面板页靠它判断何时该主动续期。不记的话
-              // 直连环境登录后第一次过期仍要等一条 401，那正是本次要消掉的噪音。
-              try {
-                localStorage.setItem(PANEL_AUTH, JSON.stringify({
-                  expiresAt: Date.now() + Number(data.expiresIn) * 1000,
-                }));
-              } catch (e) { /* 隐私模式：退回「401 → 续期」的老路径，不影响可用性 */ }
-            }
-            // `from=login` 的作用见上面「已登录探测」那段：中转环境里会话只在
-            // localStorage 的请求头里，顶层导航带不上，服务端据此放行这一趟。
-            // 手机端来的请求带 `?next=/m`，回手机面板（见 postLoginTarget）。
-            // 桌面壳内没有服务端那道导航判定（页面来自 tauri://），直接回主界面。
-            window.location.href = postLoginTarget();
+            completeLoginSuccess(data).catch(function (error) {
+              errorEl.textContent = loginErrorMessage(error);
+              button.disabled = false;
+              captchaPayload = null;
+              if (captchaRequired) widget.reset();
+            });
             return;
           }
           var detail = result.payload && (result.payload.error || result.payload);
@@ -610,7 +606,11 @@
                     return resp.json().then(function (p) { return { ok: resp.ok, payload: p }; });
                   }).then(function (ex) {
                     if (ex.ok && ex.payload && ex.payload.data) {
-                      completeLoginSuccess(ex.payload.data);
+                      completeLoginSuccess(ex.payload.data).catch(function (error) {
+                        oauthBusy = false;
+                        setOauthDisabled(false);
+                        errorEl.textContent = loginErrorMessage(error);
+                      });
                     } else {
                       oauthBusy = false;
                       setOauthDisabled(false);

@@ -149,6 +149,8 @@ body {
   box-shadow: var(--ui-shadow-1);
 }
 
+.shell .sidebar .dock-toggle { display: none; }
+
 /* ─── 桌面端新壳层：悬浮顶栏 + 底部 Dock ─── */
 @media (min-width: 768px) {
   :root {
@@ -480,6 +482,52 @@ body {
     border-radius: 999px;
     font-size: 9.5px;
     line-height: 16px;
+  }
+
+  .shell .sidebar .dock-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: #514e4a;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .shell .sidebar .dock-toggle:hover {
+    background: rgba(28, 27, 25, 0.045);
+    color: #171614;
+  }
+
+  .shell .sidebar .dock-toggle:focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+
+  .shell[data-sidebar-collapsed='true'] .sidebar {
+    width: 60px;
+    height: 52px;
+    padding: 6px;
+    gap: 0;
+    border-radius: 999px;
+    justify-content: center;
+  }
+
+  .shell[data-sidebar-collapsed='true'] .sidebar .nav {
+    display: none;
+  }
+
+  .shell[data-sidebar-collapsed='true'] .sidebar .dock-toggle {
+    margin-left: 0;
+    width: 40px;
+    height: 40px;
   }
 }
 

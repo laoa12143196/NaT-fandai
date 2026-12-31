@@ -1,7 +1,7 @@
 import { t } from '../i18n'
 import { hasServerSettings, target } from './desktop-connection'
 import { CATEGORIES, shared } from './settings-model'
-import type { SettingsSnapshot } from './settings-state'
+import { canPanelLogout, type SettingsSnapshot } from './settings-state'
 
 export type SettingsSearchContext = {
   snap: SettingsSnapshot
@@ -94,11 +94,11 @@ export const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     id: 'account-panel-logout',
     category: 'account',
     title: t('面板登录'),
-    summary: t('退出当前浏览器的管理员登录会话，不影响其他已登录设备'),
+    summary: t('退出当前设备的管理员登录会话并清除 7 天免登录记录，不影响其他已登录设备'),
     keywords: '退出登录 登出 注销 会话 切换账号 面板登录 logout sign out session',
     selector: '#panel-login-section',
     heading: t('面板登录'),
-    visible: ctx => ctx.snap.panelLogin,
+    visible: ctx => ctx.snap.panelLogin || canPanelLogout(),
   },
   {
     id: 'account-captcha',

@@ -370,18 +370,26 @@ pub async fn panel_register(username: String, password: String) -> Result<Value,
 // ── 本机管理会话 ────────────────────────────────────────────
 // 桌面壳始终使用独立会话；网页管理员的注册状态不决定桌面端是否需要登录。
 
-/// 后端与本机会话准备好后返回状态；连接失败原样上报，不能当成未登录。
+/// 返回桌面登录闸门状态；未登录时不能访问本机会话。
 #[tauri::command]
 pub async fn panel_session_status() -> Result<Value, String> {
     crate::startup::wait().await?;
+    let registered = crate::server::access::admin_registered();
+    if !crate::panel_session::is_unlocked() {
+        return Ok(json!({
+            "registered": registered,
+            "authenticated": false,
+        }));
+    }
+    // 已解锁时再向网关确认本机会话仍有效；连接失败原样上报。
     crate::gateway::call("GET", "/api/session", None).await?;
     Ok(json!({
-        "registered": crate::server::access::admin_registered(),
+        "registered": registered,
         "authenticated": true,
     }))
 }
 
-/// 兼容旧页面的令牌保存入口；网页令牌不再作为本机壳的管理凭证。
+/// 登录页验证成功后，校验服务端签发的 access token 并解锁本机壳。
 #[tauri::command]
 pub async fn panel_session_store(
     access_token: String,
@@ -392,16 +400,20 @@ pub async fn panel_session_store(
     if access_token.is_empty() || refresh_token.is_empty() {
         return Err("令牌为空".to_string());
     }
-    let _ = expires_in;
-    crate::panel_session::ensure_local_access()?;
+    if !crate::server::access::session_token_valid(&access_token) {
+        return Err("登录会话无效或已过期，请重新登录".to_string());
+    }
+    // 先写入 7 天记住登录状态，再解锁本机管理会话。
+    crate::panel_session::remember(&access_token, &refresh_token, expires_in.unwrap_or(0))?;
+    crate::panel_session::unlock()?;
     Ok(json!({ "saved": true }))
 }
 
-/// 撤销本机壳的会话；下一次管理操作会自动建立新的本机会话。
+/// 退出登录：撤销服务端会话、清除 7 天记住登录状态并重新锁上登录闸门。
 #[tauri::command]
 pub async fn panel_session_clear() -> Result<Value, String> {
     crate::startup::wait().await?;
-    crate::panel_session::clear();
+    crate::panel_session::logout();
     Ok(json!({ "cleared": true }))
 }
 

@@ -168,6 +168,12 @@ function SidebarToggleIcon({ collapsed }: { collapsed: boolean }) {
   </svg>
 }
 
+function DockToggleIcon({ collapsed }: { collapsed: boolean }) {
+  return <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+    {collapsed ? <path d='m6 14 6-6 6 6' /> : <path d='m6 10 6 6 6-6' />}
+  </svg>
+}
+
 function Navigation({ collapsed }: { collapsed: boolean }) {
   React.useSyncExternalStore(listener => { listeners.add(listener); return () => listeners.delete(listener) }, () => revision)
   return <>
@@ -255,6 +261,9 @@ function Frame() {
       const item = (event.target as Element).closest<HTMLElement>('.nav-item[data-page]')
       if (item?.dataset.page) host().wbApp?.showPage(item.dataset.page)
     }}><Navigation collapsed={isCollapsed} /></NavList>
+    <button type='button' className='dock-toggle' aria-label={isCollapsed ? t('展开侧边栏') : t('收起侧边栏')} title={isCollapsed ? t('展开侧边栏') : t('收起侧边栏')} aria-expanded={!isCollapsed} onClick={toggleCollapsed}>
+      <DockToggleIcon collapsed={isCollapsed} />
+    </button>
     <SidebarFooter className='sidebar-foot'>
       <div className='sidebar-status' id='sidebar-status' title={t('本地网关监听状态')} />
     </SidebarFooter>

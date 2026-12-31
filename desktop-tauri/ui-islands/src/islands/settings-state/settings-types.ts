@@ -352,9 +352,18 @@ export type DbRestoreProgress = {
 /** 注册步的状态：busy 时按钮转圈，error 非空时红字显示在表单里 */
 export type LanRegister = { busy: boolean; error: string } | null
 
-/** 是否网页端（桌面壳的面板跟着应用走，没有「登录面板」的概念） */
+/** 是否网页端（用于隐藏仅桌面端有意义的启动 / 网络访问设置） */
 export function readPanelLogin(): boolean {
   return shared().workbuddyDesktop?.platform === 'web'
+}
+
+/** 当前界面是否应显示本地“退出登录”入口：网页端或本机桌面端。 */
+export function canPanelLogout(): boolean {
+  const api = shared().workbuddyDesktop
+  if (!api) return false
+  if (api.platform === 'web') return true
+  // 远端桌面连接有自己的服务器退出入口，不混用本机登录退出。
+  return !(window as unknown as { wbServerConnection?: string }).wbServerConnection
 }
 
 /** 首屏值：各面板都是「检测中…」，与静态骨架逐字一致 */

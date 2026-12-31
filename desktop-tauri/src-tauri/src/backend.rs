@@ -140,6 +140,9 @@ async fn start_once(app: &AppHandle, start: &lifecycle::Startup) -> Result<(), S
 
     // 访问控制与桌面壳使用同一份进程内会话状态。
     server::access::attach_db(state.db().cloned());
+    // 桌面壳的“7 天记住登录”需要校验 / 轮换库里持久化的会话令牌。
+    server::access::load_access_tokens();
+    server::access::load_refresh_tokens();
     server::access::load_ip_blacklist();
     server::access::load_ip_whitelist();
     server::access::load_safe_entry();
@@ -226,8 +229,10 @@ async fn start_once(app: &AppHandle, start: &lifecycle::Startup) -> Result<(), S
     while std::time::Instant::now() < deadline {
         if start.until_closing(is_ready(port)).await? {
             start.check_open()?;
-            crate::panel_session::ensure_local_access().map_err(StartupFailure::other)?;
-            start.check_open()?;
+            // 有 7 天内有效的“记住登录”状态则自动恢复；否则保持锁定等待登录页。
+            if crate::panel_session::restore_remembered() {
+                server::logging::log("[Security]", "✅ 已恢复 7 天内的桌面登录状态");
+            }
             let scope = if lan.lan_access { "，网络访问已开启" } else { "" };
             server::logging::log("[Server]", &format!("服务已就绪（127.0.0.1:{port}{scope}）"));
             // 保留原升级清理行为；最终ready在独立启动任务的同一关闭门内发布。

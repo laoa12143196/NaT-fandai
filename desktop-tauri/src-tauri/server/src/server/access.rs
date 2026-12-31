@@ -36,7 +36,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use axum::http::HeaderMap;
+use axum::http::{HeaderMap, HeaderValue};
 
 use crate::server::db::Db;
 use crate::server::logging;
@@ -936,6 +936,57 @@ pub fn session_valid(headers: &HeaderMap) -> bool {
         .any(|token| table.contains_key(&sha256_hex(token)))
 }
 
+/// 校验调用方显式给出的面板 access token（不经过 HTTP 头解析）。
+///
+/// 同时接受本机壳会话与网页管理员会话，语义与 [`session_valid`] 一致；
+/// 供桌面壳在登录页把刚签发的令牌换取本机管理会话时使用。
+pub fn session_token_valid(token: &str) -> bool {
+    if token.is_empty() || token.len() > 512 {
+        return false;
+    }
+    if local_session::valid(token) {
+        return true;
+    }
+    let now = now_ms();
+    let mut table = match access_tokens().lock() {
+        Ok(table) => table,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    table.retain(|_, (_, expiry)| *expiry > now);
+    table.contains_key(&sha256_hex(token))
+}
+
+/// 用显式给出的 refresh token 轮换出一组新令牌（供桌面端“记住登录”恢复使用）。
+///
+/// 语义与 HTTP `/api/panel/refresh` 相同：旧 refresh 标记为已轮换，返回的新
+/// access/refresh 必须由调用方持久化。无效 / 已过期 / 已撤销返回 None。
+pub fn rotate_session_token(refresh_token: &str) -> Option<IssuedSession> {
+    if refresh_token.is_empty() || refresh_token.len() > 512 {
+        return None;
+    }
+    let mut headers = HeaderMap::new();
+    headers.insert("x-panel-refresh", HeaderValue::from_str(refresh_token).ok()?);
+    rotate_session(&headers)
+}
+
+/// 用显式给出的 access / refresh token 撤销对应会话链（桌面端退出登录使用）。
+pub fn revoke_session_tokens(access: &str, refresh: &str) {
+    let mut headers = HeaderMap::new();
+    if !access.is_empty() && access.len() <= 512 {
+        if let Ok(value) = HeaderValue::from_str(access) {
+            headers.insert("x-panel-token", value);
+        }
+    }
+    if !refresh.is_empty() && refresh.len() <= 512 {
+        if let Ok(value) = HeaderValue::from_str(refresh) {
+            headers.insert("x-panel-refresh", value);
+        }
+    }
+    if !headers.is_empty() {
+        revoke_session(&headers);
+    }
+}
+
 /// 请求里是否带了**任何**凭证候选（会话 cookie 的任一段、`x-panel-token`、
 /// `x-panel-refresh`、`Authorization: Bearer`、`x-api-key`）。
 ///
@@ -1692,5 +1743,36 @@ mod session_lifecycle_tests {
         // 两段各归各位：第一段撑 access，第二段撑轮换
         assert!(session_valid(&cookie_header(&cookie_value(&issued))));
         assert!(rotate_session(&cookie_header(&cookie_value(&issued))).is_some());
+    }
+
+    /// 桌面登录页把登录响应里的 access token 显式交给壳，壳据此换取本机管理会话。
+    /// 校验函数必须认 access、拒绝 refresh 与空值，并跟随本机会话的撤销状态。
+    #[test]
+    fn standalone_token_validation_accepts_only_live_access_tokens() {
+        let issued = IssuedSession::new_session();
+        assert!(session_token_valid(&issued.access_token));
+        assert!(!session_token_valid(&issued.refresh_token));
+        assert!(!session_token_valid(""));
+        assert!(!session_token_valid(&"x".repeat(513)));
+
+        let local = local_session::issue().unwrap();
+        assert!(session_token_valid(&local.access_token));
+        local_session::revoke(&local.access_token);
+        assert!(!session_token_valid(&local.access_token));
+    }
+
+    /// 桌面端“记住登录”恢复会用 refresh 直接轮换；退出登录会用保存的令牌撤销整链。
+    #[test]
+    fn explicit_session_tokens_can_rotate_and_revoke() {
+        let issued = IssuedSession::new_session();
+        let rotated = rotate_session_token(&issued.refresh_token).expect("refresh 应可轮换");
+        assert_ne!(rotated.access_token, issued.access_token);
+        assert_ne!(rotated.refresh_token, issued.refresh_token);
+        assert!(session_token_valid(&rotated.access_token));
+
+        revoke_session_tokens(&rotated.access_token, &rotated.refresh_token);
+        assert!(!session_token_valid(&rotated.access_token));
+        assert!(!session_token_valid(&issued.access_token), "撤销应按会话链清掉旧 access");
+        assert!(rotate_session_token(&rotated.refresh_token).is_none(), "撤销后 refresh 不应再可用");
     }
 }

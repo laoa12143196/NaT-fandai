@@ -39,6 +39,7 @@ import {
   type ApiKeyManagementState,
 } from '../settings-model'
 import {
+  canPanelLogout,
   exportAccounts,
   importAccounts,
   openPasswordDialog,
@@ -273,7 +274,7 @@ function storageBadge(state: StorageState): React.ReactNode {
 }
 
 /**
- * 「账户」分类：管理员账号（改密码与重置说明）、面板登录（网页端退出登录）、
+ * 「账户」分类：管理员账号（改密码与重置说明）、面板登录（网页端 / 本地桌面端退出登录）、
  * 机器人校验（两端各一张开关）、第三方登录（OAuth）。
  *
  * ── 为什么登录开关做成只读 ────────────────────────────────────
@@ -392,8 +393,8 @@ export function AccountPane({ snap }: { snap: SettingsSnapshot }) {
         </CardContent>
       </Card>
 
-      {/* 面板登录：仅网页端（桌面壳的面板跟着应用走，没有「登录面板」的概念） */}
-      {snap.panelLogin ? (
+      {/* 面板登录：网页端与本机桌面端显示退出入口；远端桌面连接不混用。 */}
+      {snap.panelLogin || canPanelLogout() ? (
         <Card render={<section />} className='panel' id='panel-login-section'>
           <CardHeader>
             <CardTitle>{t('面板登录')}</CardTitle>
