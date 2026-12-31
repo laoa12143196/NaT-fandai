@@ -166,7 +166,7 @@ export function DesktopServers() {
   const sync = React.useCallback(async () => {
     const s = await action<ServerState>('state')
     if (!alive.current) return
-    setState(s)
+    setState(s && Array.isArray(s.servers) ? s : undefined)
     const info = (await connectionBridge()?.getBackendStatus?.()) as Status | undefined
     if (alive.current) {
       setStatus(info)
