@@ -141,11 +141,15 @@ export function applyUnits(on: boolean): void {
  */
 export async function panelLogout(): Promise<boolean> {
   try {
-    await shared().workbuddyDesktop?.panelLogout()
-    // 桌面壳里壳自己也存着一份令牌（panel_session），必须一并清掉 ——
-    // 只撤销服务端会话而不清本地，下次启动壳仍会拿着死令牌去试，
-    // 表现为「每次开机都要多绕一次登录页」。
-    await shared().workbuddyDesktop?.panelSessionClear?.()
+    const bridge = shared().workbuddyDesktop
+    // 各形态的登出入口：本机桌面壳的 panelLogout 会通过 panel_session_clear
+    // 一并撤销服务端会话、清除 7 天记住登录并锁定界面；网页 / 远端沿用
+    // panelLogout。旧版桌面壳缺少 panelLogout 时退回 panelSessionClear。
+    if (typeof bridge?.panelLogout === 'function') {
+      await bridge.panelLogout()
+    } else {
+      await bridge?.panelSessionClear?.()
+    }
     // 桌面窗口的页面来自 tauri://，站内路径 `/login` 不存在（那是 headless
     // 静态托管的路径）。两种形态各回各的登录页。
     const desktop = shared().workbuddyDesktop?.platform !== 'web'

@@ -1264,6 +1264,8 @@ const BRIDGE_JS: &str = r#"
         refreshToken: String(refreshToken || ''),
         expiresIn: Number.isFinite(Number(expiresIn)) ? Number(expiresIn) : 0,
       }),
+    // panelLogout 是渲染层统一入口；本机壳的完整登出由 panel_session_clear 完成
+    panelLogout: () => invoke('panel_session_clear'),
     panelSessionClear: () => invoke('panel_session_clear'),
     changeLanAccess: (enabled, panel) =>
       invoke('change_lan_access', { enabled: enabled === true, panel: panel === true }),
