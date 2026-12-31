@@ -88,7 +88,7 @@ describe('island-lazy 多子面板按需挂载', () => {
     expect(mounted).toEqual(['settings', 'system', 'about'])
   })
 
-  it('真实设置页在远端模式下按最坏分片到达顺序加载时，关于与更新和版本信息均能正常渲染', async () => {
+  it('真实设置页在远端模式下按最坏分片到达顺序加载时，版本信息与网关面板均能正常渲染', async () => {
     vi.resetModules()
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ adminPanels: [] }), {
@@ -119,16 +119,15 @@ describe('island-lazy 多子面板按需挂载', () => {
     const lazy = await import('./island-lazy')
     dispatchPage('settings')
 
-    // 模拟真实体积顺序：system-info-pane (34KB) -> update-panel (45KB) -> settings-page (248KB)
+    // 模拟真实体积顺序：system-info-pane (34KB) -> settings-page (248KB)
     await import('./islands/system-info-pane')
-    await import('./islands/update-panel')
     await import('./islands/settings-page')
     await flushMutations()
 
     const win = window as unknown as {
       wbSettingsPanel?: { showCategory(category?: string | null): void }
     }
-    win.wbSettingsPanel?.showCategory('about')
+    win.wbSettingsPanel?.showCategory('system')
     await flushMutations()
 
     const aboutPane = document.querySelector<HTMLElement>('.settings-pane[data-cat="about"]')
@@ -137,10 +136,8 @@ describe('island-lazy 多子面板按需挂载', () => {
     expect(lazy.getActivePage()).toBe('settings')
     expect(document.querySelector('.settings-mode-switch')).toBeNull()
     expect(gatewayPane?.textContent).toBe('')
-    expect(aboutPane?.classList.contains('active')).toBe(true)
-    expect(aboutPane?.textContent).toContain('桌面客户端')
-    expect(aboutPane?.textContent).toContain('远端服务器')
-    expect(aboutPane?.textContent).toContain('关于作者')
+    expect(aboutPane).toBeNull()
+    expect(systemPane?.classList.contains('active')).toBe(true)
     expect((systemPane?.textContent || '').trim().length).toBeGreaterThan(0)
 
     win.wbSettingsPanel?.showCategory('gateway')
