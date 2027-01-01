@@ -2,7 +2,7 @@
  * 「软件更新」面板（update-panel.tsx）与「更新设置」弹窗（update-settings.tsx）
  * 共用的**类型与桥读取**（非岛：`.ts` 不被 import.meta.glob 当岛加载）。
  *
- * 拆这个文件的原因：面板与两个弹窗（update-settings / update-modal）是几棵
+ * 拆这个文件的原因：面板与「更新设置」弹窗（update-settings）是几棵
  * React 树（弹窗经 Portal 挂到 body），但读同一批 window 桥。若各 declare 一份
  * `SharedWindow` / `UpdateBridge`，接口合并会因同名属性类型不一致直接报 TS2717
  * （账号页拆 accounts-shared.ts 是同一个理由）。这里**只此一份**：类型、桥读取、
@@ -399,16 +399,15 @@ export function handleExternalClick(event: React.MouseEvent<HTMLElement>): void 
 }
 
 /**
- * 把**最近一次检查结果**转交给更新面板：点亮「设置」导航项上的「新」，并在该弹的
- * 时候弹出「检测到更新」弹窗（含更新日志与「去更新」）。读的是后端缓存
- * （`/api/update/status`），不自己打 GitHub。
+ * 把**最近一次检查结果**转交给更新面板：点亮「设置」导航项上的「新」，并把读数
+ * 铺进面板（不弹「检测到更新」普通弹窗）。读的是后端缓存（`/api/update/status`），
+ * 不自己打 GitHub。
  *
  * ── 为什么收在这里 ──────────────────────────────────────
  * 定时任务页的「软件版本检查 · 立即执行」与 app.js 的 20 秒轮询（`pollUpdateStatus`，
  * 「定时任务到期 → 查到新版本」那条路）是**同一个出口**：走 app.js 的
- * `updateUpdateBadge`，弹与不弹的判定（跳过此次更新 / 本会话已弹过 / 人已在设置页）
- * 连同弹窗本体都在 update-modal.tsx。放在本文件是为了让「非更新家族的岛」也能拿到
- * 同一条路，而不必各自 declare 一份桥、各写一份判定（那种写法迟早漂移）。
+ * `updateUpdateBadge` 同时更新导航徽标与面板读数。放在本文件是为了让「非更新家族的岛」
+ * 也能拿到同一条路，而不必各自 declare 一份桥（那种写法迟早漂移）。
  *
  * 失败（后端不可用 / 读不到）只记控制台：调用方（如一次「立即执行」）自己已经把
  * 结论播报过了，不该因为这一下转发失败把它报成失败。

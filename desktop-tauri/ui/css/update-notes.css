@@ -202,7 +202,7 @@
   white-space: nowrap;
 }
 
-/* 正文滚动区：限高与「检测到更新」弹窗的 .update-modal-notes 一致取 46vh；
+/* 正文滚动区：限高取 46vh；
    overscroll-behavior 拦住滚动链 —— 正文滚到底后继续滚，不会带动外层设置页一起跳 */
 .rel-note-body {
   padding: 10px 12px 12px;

@@ -96,7 +96,7 @@ registerLazyGlobal('wbZcodePlans', loadZcodePlansModal, ['open'])
 registerLazyGlobal(
   'wbUpdatePanel',
   loadUpdatePanel,
-  ['load', 'check', 'syncFromCache', 'applyStatus', 'showUpdateModal', 'openAndDownload', 'selectTab'],
+  ['load', 'check', 'syncFromCache', 'applyStatus', 'openAndDownload', 'selectTab'],
 )
 
 // ─── 页面面板首次入页指令缓冲 ────────────────────────────────

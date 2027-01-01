@@ -116,7 +116,7 @@ export type AssetProbe = {
  * 「为什么没有可下载的包」——toast / 弹窗 / 面板状态行共用这一处口径。
  *
  * 返回的是一句能独立看懂的**原因**，由调用方拼进自己的句子里（桌面与容器的
- * 前半句不同，见 update-panel 与 update-modal）。取不到诊断时退化成「本机要
+ * 前半句不同，见 update-panel）。取不到诊断时退化成「本机要
  * 什么」这一层 —— 至少让排查有方向，而不是只丢一句「没有包」。
  */
 export function assetMissingReason(

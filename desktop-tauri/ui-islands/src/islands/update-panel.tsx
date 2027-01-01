@@ -8,7 +8,6 @@ import {
   missingAssetReasonFor, OFFICIAL_WEBSITE_URL, shared, toast, openExternal, serviceUpdateTask,
   type DownloadTask, type UpdateInfo,
 } from './update-shared'
-import { showUpdateModal } from './update-modal'
 import {
   confirmInstallIfActive,
   formatInstallProgress,
@@ -460,7 +459,7 @@ function renderCheckResult(): void {
  *
  * 调用点：app.js 的 60 秒轮询（pollUpdateStatus）与定时任务页的「立即执行」——它们读到
  * 后端缓存后经 `wbApp.updateUpdateBadge` 转到这里；本文件的 syncFromCache 也用它（读数从
- * 缓存来，同样是「结果已经在手上」）。导航徽标与「检测到更新」弹窗归那条出口自己管，
+ * 缓存来，同样是「结果已经在手上」）。导航徽标归那条出口自己管，
  * 本函数只管面板的读数（版本号 / 更新日志 / 检查时刻），也**不要**回调 updateUpdateBadge
  * ——那是兜圈子。从前没有这一条时，后端定时任务刚查到的东西在面板上完全看不到，得用户
  * 自己再点一次「检查更新」：功能都有，只是没串起来。
@@ -917,7 +916,6 @@ async function check(): Promise<UpdateInfo | null> {
   // 而那份结论并没有变（面板上同样保留着它）。旧实现转发 null 是因为失败会清空
   // 整份结果，两者必须一起消失；现在两者都不清，导航也要跟着一致。
   if (result) shared().wbApp?.updateUpdateBadge?.(result)
-  showUpdateModal(result, openAndDownload)
   return result
 }
 
@@ -950,8 +948,6 @@ async function syncFromCache(): Promise<void> {
   if (cached && cached.checked !== false) {
     // 导航提示与 check() 同一出口：定时任务查到新版本时也能亮起来
     shared().wbApp?.updateUpdateBadge?.(cached)
-    // 首屏这条路径正是「定时任务发现新版本 → 弹一次提示」的唯一入口（旧 app.js 同）
-    showUpdateModal(cached, openAndDownload)
     return
   }
   // 还没有成功过的检查结果（或读失败）：当前版本仍可以从这份缓存里取 ——
@@ -1101,12 +1097,12 @@ async function load(): Promise<void> {
 }
 
 /**
- * 「检测到更新」弹窗点「去更新」时进入：带着弹窗已有的检查结果进来，并把界面铺好之后
+ * 强制更新流程（update-required.tsx）等外部入口带着已有的检查结果进入：铺好界面后
  * **直接开始下载**。
  *
- * 为什么不在这里再调一次 check()：弹窗里的版本号、更新日志就是那次 checkUpdate 的结果，
- * 再查一次既多一次网络往返，又可能出现「弹窗说有新版、面板却查到没有」的不一致。直接
- * 把结果交进来，两边永远同源。
+ * 为什么不在这里再调一次 check()：调用方手里的版本号、更新日志就是那次 checkUpdate
+ * 的结果，再查一次既多一次网络往返，又可能出现「调用方说有一版、面板却查到另一版」的
+ * 不一致。直接把结果交进来，两边永远同源。
  *
  * 已有遗留任务 / 已下载完成时不重复下载，交给 load() 的既有逻辑接管 —— 重复触发下载会
  * 把正在下的任务顶掉。
@@ -1129,8 +1125,6 @@ async function openAndDownload(checkedInfo?: UpdateInfo | null): Promise<void> {
     if (checkedInfo.sourceRepository) applySourceRepository(checkedInfo.sourceRepository)
     renderCheckResult()
     shared().wbApp?.updateUpdateBadge?.(checkedInfo)
-    // 此刻人已被「去更新」带到设置页，这次调用会被「人已在设置页」挡住（旧路径同）
-    showUpdateModal(checkedInfo, openAndDownload)
   }
   await load()
   // 已有下载在跑或安装包已就绪：那两种状态下按钮分别是「取消下载」与「安装并重启」，
@@ -1478,17 +1472,11 @@ declare global {
       check(): Promise<UpdateInfo | null>
       /** 首屏读后端缓存回填（不打网络） */
       syncFromCache(): Promise<void>
-      /** 弹窗「去更新」/ 定时检查发现新版本后：铺面板并直接开始下载 */
+      /** 强制更新等外部入口：带着已有检查结果铺面板并直接开始下载 */
       openAndDownload(info?: UpdateInfo | null): Promise<void>
       /** 外部拿到的检查结果（app.js 的 60 秒轮询、定时任务页「立即执行」）：原样铺进
        *  面板。不请求、不弹窗、不碰导航徽标 —— 那几件事归调用方那条出口 */
       applyStatus(info?: UpdateInfo | null): void
-      /** 本文件新增（旧实现里这段在 app.js 的 maybeShowUpdateModal）：内部已含「跳过
-       *  版本 / 本会话已弹过 / 人已在设置页」的全部判定，调用方把 checkUpdate /
-       *  getUpdateStatus 的结果直接转发进来即可。app.js 的定时轮询（pollUpdateStatus）
-       *  若仍走 wbApp.updateUpdateBadge，需要在那边改成转发到这里，否则「取消后再弹
-       *  一轮」会失效 */
-      showUpdateModal(info?: UpdateInfo | null): void
       /** 切换「关于与更新」内部分段视图 */
       selectTab(tab: AboutTab): void
     }
@@ -1496,7 +1484,5 @@ declare global {
 }
 
 window.wbUpdatePanel = {
-  load, check, syncFromCache, openAndDownload, applyStatus,
-  showUpdateModal: (info) => showUpdateModal(info, openAndDownload),
-  selectTab: setAboutTab,
+  load, check, syncFromCache, openAndDownload, applyStatus, selectTab: setAboutTab,
 }
