@@ -1,6 +1,6 @@
 [package]
 name = "workbuddy-proxy-desktop"
-version = "3.7.12"
+version = "3.7.13"
 description = "NaT反代 桌面端 — AI 路由网关与 Agent 客户端接管"
 authors = ["NaT反代"]
 edition = "2021"
